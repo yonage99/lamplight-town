@@ -744,7 +744,7 @@ function pause(){
   $('qmsg').onclick=e=>{const b=e.target.closest('[data-sw]');if(b){api.set(b.dataset.sw,1);$('qmsg').hidden=true;pause()}};
 }
 $('qpause').onclick=pause;$('qbag').onclick=()=>counter('use');$('qshop').onclick=()=>visit(W?.stand?.k);
-$('qask').onclick=e=>{const k=e.target.closest('[data-qc]')?.dataset.qc,p=$('qask');if(k=='fold'||p.classList.contains('fold')){p.classList.toggle('fold');fit();return}if(k=='say'&&W.q){const q=W.q.q;api.speak(q.q+'. '+q.opts.map((o,i)=>LET[i]+'. '+o).join('. '));return}if(k=='read'&&W.q&&!W.hold){const g=W.q.gone||[];ask(W.q);g.forEach(i=>$('qo'+i)?.classList.add('out'));return}const b=e.target.closest('[data-u]');if(b&&!b.disabled)use(b.dataset.u)};
+$('qask').onclick=e=>{const k=e.target.closest('[data-qc]')?.dataset.qc,p=$('qask');if(k=='fold'||p.classList.contains('fold')){p.classList.toggle('fold');fit();return}if(k=='say'&&W.q){const q=W.q;api.speak(q.q+'. '+q.opts.map((o,i)=>LET[i]+'. '+o).join('. '));return}if(k=='read'&&W.q&&!W.hold){const g=W.q.gone||[];ask(W.q);g.forEach(i=>$('qo'+i)?.classList.add('out'));return}const b=e.target.closest('[data-u]');if(b&&!b.disabled)use(b.dataset.u)};
 addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 new ResizeObserver(size).observe(cv);
 // hand over the 3D painter once its library has arrived
