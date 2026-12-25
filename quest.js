@@ -16,7 +16,7 @@ const has=k=>!!R().sk[k];
 const gemOf=id=>R().sock[id], elPow=g=>g?(.22+.1*g[1])*(has('l2')?1.4:1):0;
 function stats(){
   const r=R(),w=RPG.weapons[r.w]||RPG.weapons.w0,a=RPG.armour[r.a]||RPG.armour.a0,k=r.c,wp=r.path[r.w],ap=r.path[r.a],g=gemOf(r.w),ag=gemOf(r.a);
-  return{hp:Math.round((90+r.lv*14+a[1]*(1+up(r.a)*.12))*(has('g1')?1.12:1)),def:Math.round(a[2]*(1+up(r.a)*.15)*(ap=='hard'?1.25:1)),atk:Math.round((8+r.lv*2+w[2]*(1+up(r.w)*.18))*(k=='c7'?1.12:1)),
+  return{hp:Math.round((api.kid()?1.5:1)*(90+r.lv*14+a[1]*(1+up(r.a)*.12))*(has('g1')?1.12:1)),def:Math.round(a[2]*(1+up(r.a)*.15)*(ap=='hard'?1.25:1)),atk:Math.round((8+r.lv*2+w[2]*(1+up(r.w)*.18))*(k=='c7'?1.12:1)),
     sp:w[3],rng:w[4],kind:w[1],type:RPG.type[w[1]],col:w[5],crit:.08+(k=='c0'?.12:0)+(has('b2')?.08:0)+(wp=='keen'?.1:0),run:215*(k=='c3'?1.1:1),jump:JUMP*(k=='c3'?1.06:1),coin:k=='c1'?1.3:1,xp:k=='c6'?1.2:1,regen:(k=='c2'?.012:0)+(ag?.[0]=='light'?.004+.003*ag[1]:0),steal:k=='c5'?.04:0,mp:r.w=='w8'?9:5,wise:r.a=='a4'?.55:.35,
     st:100+(has('b3')?30:0)+(ap=='light'?25:0),back:34*(ag?.[0]=='storm'?1.2+ag[1]*.1:1),cost:RPG.stam[w[1]],po:RPG.stag[w[1]]*(wp=='heavy'?1.5:1),el:g?g[0]:'',elp:elPow(g),ael:ag?ag[0]:'',cast:has('l1')?.8:1,spell:has('l5')?1.4:1,win:has('g2')?.32:.2,arm:r.a};
 }
@@ -306,6 +306,7 @@ const say=(x,y,s,col='#fff',l=.8,z=17)=>W.txt.push({x,y,s:String(s),c:col,l,z});
 const drop=(x,y,n,heart)=>{for(let i=0;i<n;i++)W.sparks.push({x,y:y-12,vx:(Math.random()-.5)*220,vy:-180-Math.random()*160,floor:y-9,v:1});if(heart)W.sparks.push({x,y:y-14,vx:0,vy:-220,floor:y-11,heart:1})};
 const foeHit=()=>Math.max(1,8+W.L*2.6);
 function hurt(raw,from=0,src=null,kind=''){
+  if(api.kid())raw*=.6;
   const f=W.fox;if(f.safe>0||f.roll>0||W.over)return;
   if(f.guard>0&&(!from||f.face==-from)&&W.stm>0){
     if(f.guard<W.st.win){ // perfect
@@ -430,7 +431,7 @@ function riddle(p){
   const mix=api.mix,r=n=>Math.floor(Math.random()*n),pick=a=>a[r(a.length)];
   const hard=W.L>6||R().lv>7,I=(a,b)=>a+r(b-a+1),four=f=>{for(;;){const q=[f(),f(),f(),f()],v=q.map(x=>x[1]).sort((a,b)=>a-b);if(new Set(q.map(x=>x[0])).size==4&&v.every((x,i)=>!i||x-v[i-1]>Math.max(.004,Math.abs(x)*.03))){const n=x=>parseFloat(x[0].replace(/[$(]/g,'')),A=[...q].sort((a,b)=>a[1]-b[1]).map(n);if(A.some((x,i)=>i&&x<A[i-1])&&A.some((x,i)=>i&&x>A[i-1]))return q}}},
     rank=(f,clue,how,down)=>{const q=four(f);return[q.map(x=>x[0]),clue,[...q].sort((a,b)=>down?b[1]-a[1]:a[1]-b[1]).map(x=>x[0]),null,how]};
-  if(p.k=='lever'){const n=p.at.length,all=[...Array(1<<n).keys()].filter(m=>[...Array(n).keys()].filter(i=>m>>i&1).length>=(hard?3:2)),m=pick(all);p.lit=Array(n).fill(1);for(let i=0;i<n;i++)if(m>>i&1)flip(p,i);p.clue='Light all four. Each lever flips its own lamp and the ones beside it.';p.lab=p.lit.map(()=>'');p.more='The end lamp only listens to two levers. Pulling a lever twice changes nothing, so you never need any lever more than once.';return}
+  if(p.k=='lever'){const n=p.at.length,all=[...Array(1<<n).keys()].filter(m=>[...Array(n).keys()].filter(i=>m>>i&1).length>=(api.kid()?1:hard?3:2)),m=pick(all);p.lit=Array(n).fill(1);for(let i=0;i<n;i++)if(m>>i&1)flip(p,i);p.clue='Light all four. Each lever flips its own lamp and the ones beside it.';p.lab=p.lit.map(()=>'');p.more='The end lamp only listens to two levers. Pulling a lever twice changes nothing, so you never need any lever more than once.';return}
   const T=[
     ()=>rank(()=>{const a=I(4,24)*10,d=pick(hard?[15,20,30,35,40,45,60]:[10,20,25,50]);return[`$${a} -${d}%`,a*(100-d)/100]},'Each price has a discount. Ring the final prices from lowest to highest.','Take 10% of the price first, then scale it up to the discount.'),
     ()=>rank(()=>{const n=I(3,12),c=I(5,30);return[`${n} for $${c}`,c/n]},'Ring the deals from best value to worst.','Divide the price by how many you get.'),
@@ -446,6 +447,14 @@ function riddle(p){
       for(;;){const S=pick(P),K=mix([0,1,2,3].flatMap(i=>[0,1,2,3].filter(j=>j!=i).map(j=>{const a=S[i],b=S[j],t=r(4);return t==0&&i==j+1?[`${a} comes right after ${b}.`,l=>l.indexOf(a)==l.indexOf(b)+1]:t==1&&i>j?[`${a} comes some time after ${b}.`,l=>l.indexOf(a)>l.indexOf(b)]:t==2?[`${a} is not ${N[j]}.`,l=>l.indexOf(a)!=j]:t==3&&Math.abs(i-j)>1&&i>j?[`${a} and ${b} are not next to each other.`,l=>Math.abs(l.indexOf(a)-l.indexOf(b))>1]:null})).filter(Boolean)).slice(0,3);
         if(K.length==3&&P.filter(l=>K.every(k=>k[1](l))).length==1&&K.every((k,i)=>P.filter(l=>K.every((q,j)=>j==i||q[1](l))).length>1))return[mix(C),'Ring all four in order. '+K.map(k=>k[0]).join(' '),S,null,'Find a bell that can only go in one place, and start there.']}}];
   T[5]=()=>rank(()=>{const k=r(3),d=pick([3,5,6,7,8,9]),n=I(1,d-1),h=I(12,88);return k==0?[`${n}/${d}`,n/d]:k==1?['0.'+h,h/100]:[h+'%',h/100]},'Ring them from smallest to largest.','Turn each one into a percent. 1/8 is 12.5%.');
+  if(api.kid()){ // gentler bells for children
+    const set=f=>{const m=new Map();while(m.size<4){const[a,b]=f();if(![...m.values()].includes(b))m.set(a,b)}return[...m]},line=(f,c)=>{const q=set(f);return[mix(q.map(x=>x[0])),c,[...q].sort((a,b)=>a[1]-b[1]).map(x=>x[0]),null,'Work out each one, then find the smallest.']},big=api.kid()>1;
+    const t=pick([()=>line(()=>{const n=I(3,big?99:20);return[''+n,n]},'Ring the numbers from smallest to biggest.'),
+      ()=>line(()=>{const a=I(1,big?12:5),b=I(1,big?12:5);return[a+'+'+b,a+b]},'Work out each sum. Ring them from smallest to biggest.'),
+      ()=>{const n=big?20:10;for(;;){const a=I(1,n/2-1),o=mix([a,n-a,...mix([...Array(n-1)].map((_,i)=>i+1).filter(x=>x!=a&&x!=n-a)).slice(0,2)]);if(o[0]+o[1]+o[2]+o[3]-n!=n)return[o.map(String),`Ring the two numbers that make ${n}.`,null,[''+a,''+(n-a)],'Pick one, then count up to '+n+'.']}},
+      ()=>{const k=big?pick([3,4,5,6]):pick([1,2,5]),a=k*I(1,4),q=[0,1,2,3].map(i=>a+i*k);return[mix(q.map(String)),`Count up by ${k}. Start with ${a}.`,q.map(String),null,`Add ${k} each time.`]},
+      ()=>{const C=mix(['Red','Blue','Gold','Green']);return[mix(C),`Ring ${C[0]} first. Then ${C[1]}, then ${C[2]}, then ${C[3]}.`,C,null,'Say the colors out loud first.']}])();
+    p.lab=t[0];p.clue=t[1];p.seq=t[2];p.set=t[3];p.got=[];p.more=t[4]+(p.seq?` Start with ${p.seq[0]}.`:` ${p.set[0]} is one of them.`);return}
   const h=R();if(!(h.pt?.length))h.pt=mix(T.map((_,i)=>i));const at=p.type??h.pt.pop();api.save();let t;do t=T[at]();while(!t);
   p.lab=t[0].map(String);p.clue=t[1];p.seq=t[2]?.map(String);p.set=t[3]?.map(String);p.got=[];p.more=t[4]+(p.seq?` Start with ${p.seq[0]}.`:` ${p.set[0]} is one of them.`);
 }
@@ -473,7 +482,7 @@ function tip(p){const e=$('qtip');if(!p||p.done){e.hidden=true;return}if(!p.clue
 /* ---------- questions and talk ---------- */
 function ask(q){
   W.q=q;const p=$('qask');p.hidden=!q;if(!q)return;
-  p.className='';p.style.cssText='';p.innerHTML='<div class="qc"><button data-qc="read" aria-label="Stop and get help">?</button><button data-qc="fold" aria-label="Hide the question"></button></div>'+`<b>${esc(q.q)}</b>`+(q.seq?'<p id="qtry"></p>':'')+q.opts.map((o,i)=>`<div id="qo${i}"><i style="background:${COL[i]}">${LET[i]}</i><span>${esc(o)}</span></div>`).join('')+(q.seq?`<small>Read them first. Then jump into the lanterns in order, first step first. You can slip twice.</small>`:'<small>Read it first. Then jump into the lantern with your answer.</small>')+'<div id="qtools"></div><button class="big" id="qready" disabled>Ready</button>';tools();
+  p.className='';p.style.cssText='';p.innerHTML='<div class="qc">'+(api.kid()&&api.speak?'<button data-qc="say" aria-label="Read it to me">🔊</button>':'')+'<button data-qc="read" aria-label="Stop and get help">?</button><button data-qc="fold" aria-label="Hide the question"></button></div>'+`<b>${esc(q.q)}</b>`+(q.seq?'<p id="qtry"></p>':'')+q.opts.map((o,i)=>`<div id="qo${i}"><i style="background:${COL[i]}">${LET[i]}</i><span>${esc(o)}</span></div>`).join('')+(q.seq?`<small>Read them first. Then jump into the lanterns in order, first step first. You can slip twice.</small>`:'<small>Read it first. Then jump into the lantern with your answer.</small>')+'<div id="qtools"></div><button class="big" id="qready" disabled>Ready</button>';tools();
   if(q.seq)marks(q);
   // everything stands still until Ready, and the lanterns only wake once the hero is back on the ground
   W.hold=1;W.armed=0;release();W.fox.vx=0;W.fox.buf=0;W.fox.atk=0;const b=$('qready'),g=()=>{if(!b.isConnected||!W)return;b.disabled=false;b.focus({preventScroll:true})};setTimeout(g,700);
@@ -735,7 +744,7 @@ function pause(){
   $('qmsg').onclick=e=>{const b=e.target.closest('[data-sw]');if(b){api.set(b.dataset.sw,1);$('qmsg').hidden=true;pause()}};
 }
 $('qpause').onclick=pause;$('qbag').onclick=()=>counter('use');$('qshop').onclick=()=>visit(W?.stand?.k);
-$('qask').onclick=e=>{const k=e.target.closest('[data-qc]')?.dataset.qc,p=$('qask');if(k=='fold'||p.classList.contains('fold')){p.classList.toggle('fold');fit();return}if(k=='read'&&W.q&&!W.hold){const g=W.q.gone||[];ask(W.q);g.forEach(i=>$('qo'+i)?.classList.add('out'));return}const b=e.target.closest('[data-u]');if(b&&!b.disabled)use(b.dataset.u)};
+$('qask').onclick=e=>{const k=e.target.closest('[data-qc]')?.dataset.qc,p=$('qask');if(k=='fold'||p.classList.contains('fold')){p.classList.toggle('fold');fit();return}if(k=='say'&&W.q){const q=W.q.q;api.speak(q.q+'. '+q.opts.map((o,i)=>LET[i]+'. '+o).join('. '));return}if(k=='read'&&W.q&&!W.hold){const g=W.q.gone||[];ask(W.q);g.forEach(i=>$('qo'+i)?.classList.add('out'));return}const b=e.target.closest('[data-u]');if(b&&!b.disabled)use(b.dataset.u)};
 addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 new ResizeObserver(size).observe(cv);
 // hand over the 3D painter once its library has arrived
