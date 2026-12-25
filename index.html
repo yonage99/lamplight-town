@@ -212,6 +212,10 @@ svg{display:block;max-width:100%}
 #nav button{flex:1;max-width:120px;min-height:52px;border-radius:14px;font-size:13px;font-weight:800;display:grid;justify-items:center;align-content:center;gap:2px}#nav [aria-current]{background:#ffe08a}
 .step{display:grid;grid-template-columns:1fr 48px 62px 48px;gap:8px;align-items:center;margin-top:10px;font-weight:700}.step button{background:var(--ink);color:#fff;border-radius:14px;min-height:46px;font-size:24px;font-weight:800}.step input{width:100%;text-align:center;font-size:19px;font-weight:800;border:3px solid var(--ink);border-radius:14px;min-height:46px;background:#fff;-moz-appearance:textfield}.step input::-webkit-inner-spin-button{appearance:none}
 textarea.field{font-family:inherit;font-weight:600;resize:vertical}#say1{background:var(--soft)}
+.sg{display:block;width:100%;height:auto}.sgb{width:132px;margin:14px auto 0;padding:14px;border-radius:22px;background:#fff;box-shadow:0 0 0 3px var(--soft)}
+.opts.pics .opt{text-align:center;background:#fff;box-shadow:0 0 0 3px #bcd8cc;padding:12px 10px}.opts.pics .sg{width:84px;margin:0 auto}.opts.pics small{display:block;margin-top:8px;font-weight:800;font-size:14px}.opts.pics .good{background:#c9efce;box-shadow:0 0 0 3px #23803c}.opts.pics .bad{background:#fbd0c7;box-shadow:0 0 0 3px #c4311b}.opts.pics{gap:12px}
+.game .pic.sgp{background:#fff;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px;align-items:center}.game .pic.sgp svg{width:100%;height:auto;position:static}
+.sgl>div{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:center;background:var(--paper);border-radius:18px;padding:12px 14px;margin-top:10px}.sgl p{line-height:1.35}.sgl .ok{font-size:13px;font-weight:800;color:#17652c}
 .lab{display:block;font-weight:800;margin-top:22px}.lab+.field{margin-top:8px}.sets{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin-top:10px}.sets>button:first-child{background:var(--paper);border-radius:18px;padding:12px 16px;text-align:left;font-weight:800;overflow-wrap:anywhere}.sets small{display:block;font-weight:600;font-size:14px}.sets>button+button{min-width:48px;min-height:48px;font-weight:800;border-radius:14px;background:#fffdf8b8}
 </style>
 <div class="wrap"><button class="round" id="home" aria-label="Back to town"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4 6 11l7 7"/></svg></button><div id="body"></div></div>
@@ -222,6 +226,7 @@ textarea.field{font-family:inherit;font-weight:600;resize:vertical}#say1{backgro
 <script src="questions.js"></script>
 <script src="more.js"></script>
 <script src="rooms.js"></script>
+<script src="signs.js"></script>
 <script src="sound.js"></script>
 <script src="rpgdata.js"></script>
 <script src="quest.js"></script>
@@ -235,7 +240,7 @@ const day=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,
 const dayNo=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
 
 /* ---------- pictures ---------- */
-const ART=Object.assign({},...DISTRICTS.map(d=>d.a),...[...KIDS,...TORAH].map(t=>({[t.id]:t.art})),...TESTS.flatMap((g,i)=>g[1].filter(t=>t[0]).map(t=>({['ts'+t[0]]:[['english','castle','home','money','science','world'][i],i%4]}))));
+const ART=Object.assign({},...DISTRICTS.map(d=>d.a),...SG.map((t,i)=>({['sg'+t.id]:[['castle','home','english','money','stage','science'][i%6],i%4]})),...[...KIDS,...TORAH].map(t=>({[t.id]:t.art})),...TESTS.flatMap((g,i)=>g[1].filter(t=>t[0]).map(t=>({['ts'+t[0]]:[['english','castle','home','money','science','world'][i],i%4]}))));
 const PAL=[{},
  {'#d8513b':'#3f7f9c','#b03a28':'#2f6480','#23636a':'#8a4a6b','#17474d':'#6b3552','#ffeccf':'#fff0e6','#d9705a':'#6d8fb0','#b85541':'#527292','#9c4433':'#405d7a','#a8543f':'#3f7f9c'},
  {'#d8513b':'#e0a02f','#b03a28':'#b87c1c','#23636a':'#a8432f','#17474d':'#823121','#f6b6a0':'#bfd6b0','#dc917c':'#9fbb8e','#d9705a':'#7e9c6b','#b85541':'#5f7d50','#9c4433':'#4b6540','#a8543f':'#5f7d50','#5fa79a':'#c98a6a','#3b857c':'#a56a4c'},
@@ -305,6 +310,11 @@ TOPICS.forEach(t=>t.q=t.q.map((r,i)=>{const x=load(t,r,i);return Q[x.id]=x}));
 const T=Object.fromEntries(TOPICS.map(t=>[t.id,t]));
 // rooms outside the town. Their questions never enter the town's games, windows or daily five
 const SIDE={}, ROOM={kid:KIDS,torah:TORAH,test:TESTS.flatMap(g=>g[1]).filter(t=>t[0]).map(t=>({id:'ts'+t[0],name:t[1],secs:t[2].split('|'),q:TESTQ[t[0]]}))};
+for(const t of SG){const id='sg'+t.id;t.id=id;t.room='sign';SIDE[id]=t;t.items=t.q; // one question per picture; signAsk below varies how it is asked
+  t.q=t.items.map(([n,m,f],i)=>Q[id+'.'+i]={id:id+'.'+i,t:id,k:'mc',q:'What is this called?',a:n,w:t.items.filter(x=>x[0]!=n).slice(0,3).map(x=>x[0]),why:[n,m,f].filter(Boolean).map(x=>/[.?!]$/.test(x)?x:x+'.').join(' '),i})}
+const KIDSIGNS=['road','place','weather','shape','music','media','braille','chess','space'].map(x=>'sg'+x);
+const signTopics=()=>KID?SG.filter(t=>KIDSIGNS.includes(t.id)):SG;
+SIDE.sgmix={id:'sgmix',name:'A mix of signs',room:'sign',get q(){return signTopics().flatMap(t=>t.q)}};
 for(const k in ROOM)for(const t of ROOM[k]){t.room=k;SIDE[t.id]=t;t.q=t.q.map((x,i)=>{const q=load(t,x,i);return Q[q.id]=q})}
 const usd=n=>'$'+(Number.isInteger(n)?n.toLocaleString('en-US'):n.toFixed(2));
 function sum(){ // endless fresh math
@@ -454,7 +464,14 @@ let G=null, clock=0;
 function start(title,qs,x={}){G={title,qs,i:0,marks:[],miss:[],got:0,redo:0,before:x.t?lights(T[x.t]):total(),...x};ask()}
 let place=null; // where the back arrow leads
 const learned=l=>l.filter(q=>S.s[q.id]?.[2]>0).length;
-function side(id){const t=SIDE[id];place=t.room=='test'?()=>testPage(id):t.room=='kid'?null:()=>room(t.room);let qs=choose([...t.q,...(t.x||[])],t.room=='test'?10:8);if(id=='kmath')qs=mix([...qs.slice(0,5),sum(),sum(),sum()]);start(t.name,qs,{side:id,room:t.room})}
+function signAsk(q){ // ask for the name, for the meaning, or for the picture
+  const t=SIDE[q.t],[n,m,,d]=t.items[q.i],near=mix(t.items.filter(x=>x[0]!=n)),plain=/^sg(maps|pack)$/.test(t.id);
+  const way=pick(m?(plain?['mean','mean','find']:['name','mean','find']):['name','find']);
+  if(way=='name')return{...q,pic:d,w:near.slice(0,3).map(x=>x[0])};
+  if(way=='mean')return{...q,q:'What does this mean?',pic:d,a:m,w:near.slice(0,3).map(x=>x[1])};
+  const four=near.slice(0,3);return{...q,q:plain?`Find the picture that means this: ${m}`:`Find this one: ${n}`,a:n,w:four.map(x=>x[0]),pics:Object.fromEntries([t.items[q.i],...four].map(x=>[x[0],x[3]]))};
+}
+function side(id){const t=SIDE[id];place=t.room=='test'?()=>testPage(id):t.room=='sign'?()=>id=='sgmix'?signs():signPage(id):t.room=='kid'?null:()=>room(t.room);let qs=choose([...t.q,...(t.x||[])],t.room=='test'||t.room=='sign'?10:8);if(t.room=='sign')qs=qs.map(signAsk);if(id=='kmath')qs=mix([...qs.slice(0,5),sum(),sum(),sum()]);start(t.name,qs,{side:id,room:t.room})}
 const visit=id=>{const t=T[id];let qs=choose(t.q,id=='math'?6:8);if(id=='math')qs=mix([...qs,sum(),sum(),sum()]);start(t.name,qs,{t:id})};
 function walk(){const back=mix(ALL.filter(q=>S.s[q.id]?.[0]===0&&due(q))).slice(0,3), seen=new Set(back.map(q=>q.t));
   start("Today's walk",mix([...back,...mix(TOPICS.filter(t=>!seen.has(t.id))).slice(0,10-back.length).map(t=>choose(t.q,1)[0])]),{walk:1})}
@@ -482,12 +499,14 @@ function ask(){
   show('play');lamps();stage('',q.t||'english');
   const label=G.run?`${G.got} right. Your best is ${S.run}`:[G.daily?'Daily five':again?'One more look':(T[q.t]||SIDE[q.t])?.name||G.title,G.qs.length-G.redo>20&&!again?`${G.i+1} of ${G.qs.length-G.redo}`:'',KIND[q.k]].filter(Boolean).join('. ');
   G.t0=Date.now();
-  c.innerHTML=`<p class="kind">${E(label)}</p>${KID&&canSpeak?'<button class="plain" id="say1" style="margin-bottom:10px">Read it to me</button>':''}<h2 id="qq" tabindex="-1" style="outline:0;box-shadow:none">${E(q.q)}</h2><div class="opts" id="opts"></div><div id="out"></div>`;
+  c.innerHTML=`<p class="kind">${E(label)}</p>${KID&&canSpeak?'<button class="plain" id="say1" style="margin-bottom:10px">Read it to me</button>':''}<h2 id="qq" tabindex="-1" style="outline:0;box-shadow:none">${E(q.q)}</h2>${q.pic?`<div class="sgb" role="img" aria-label="A picture of the sign">${pic(q.pic)}</div>`:''}<div class="opts" id="opts"></div><div id="out"></div>`;
   const O=$('opts');if($('say1'))$('say1').onclick=()=>speak(q.q+'. '+[...O.children].map(b=>b.textContent).join('. '));if(q.q.length>170)$('qq').style.fontSize='20px';
   if(q.k=='mc'||q.k=='tf'){
     const list=q.k=='tf'?['True','False']:mix([q.a,...q.w]), ans=q.k=='tf'?(q.a?'True':'False'):q.a;
-    O.innerHTML=list.map((o,i)=>`<button class="opt" data-i="${i}">${E(o)}</button>`).join('');
+    if(q.pics)O.classList.add('two','pics');
+    O.innerHTML=list.map((o,i)=>`<button class="opt" data-i="${i}" ${q.pics?`aria-label="Picture ${i+1}"`:''}>${q.pics?pic(q.pics[o]):E(o)}</button>`).join('');
     O.onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const ok=list[b.dataset.i]===ans;
+      if(q.pics)[...O.children].forEach((x,i)=>{x.setAttribute('aria-label',list[i]);x.insertAdjacentHTML('beforeend',`<small>${E(list[i])}</small>`)});
       [...O.children].forEach((x,i)=>{x.disabled=true;x.classList.add(list[i]===ans?'good':x==b?'bad':'dim')});finish(ok)};
   }else if(q.k=='ord'){
     let list=mix(q.a);while(list.join()==q.a.join())list=mix(q.a);
@@ -549,7 +568,7 @@ function end(){
   $('body').innerHTML=`<div class="hero">${g.t?house(g.t,now):fox('happy')}<h1>${R1&&!g.run?(g.got==n?'A perfect round':g.got>=n/2?'Well learned':'A good start'):head}</h1></div>
   <div class="nums">${g.run?`<div><b>${g.got}</b>right</div><div><b>${S.run}</b>your best</div>`:`<div><b>${g.got}/${n}</b>right first time</div><div><b>${g.miss.length}</b>new to learn</div>`}${bank?`<div><b>${learned(bank)}/${bank.length}</b>learned here</div>`:R1?'':`<div><b>${now}/${g.t?5:FULL}</b>windows lit</div>`}</div>${news}
   <button class="big" id="more" style="width:100%;margin-top:16px">${g.own?'Make another quiz':g.run?'Run again':'Keep going'}</button>
-  ${!WEB&&(g.t||g.side)?`<button class="plain" id="new" style="width:100%;margin-top:14px">Fresh questions from Claude</button>`:''}${place?`<button class="plain" id="bk" style="width:100%;margin-top:14px">Back to ${R1=='torah'?'the Beis Medrash':R1=='test'?'the test':R1=='kid'?'the children\'s room':'the library'}</button>`:''}
+  ${!WEB&&(g.t||g.side)&&R1!='sign'?`<button class="plain" id="new" style="width:100%;margin-top:14px">Fresh questions from Claude</button>`:''}${place?`<button class="plain" id="bk" style="width:100%;margin-top:14px">Back to ${R1=='torah'?'the Beis Medrash':R1=='sign'?(g.side=='sgmix'?'all the signs':'this set'):R1=='test'?'the test':R1=='kid'?'the children\'s room':'the library'}</button>`:''}
   ${g.miss.length?`<h2>Worth remembering</h2>${g.miss.map(note).join('')}`:''}`;
   show('page');
   if($('bk'))$('bk').onclick=()=>place?.();
@@ -557,7 +576,7 @@ function end(){
   if($('new'))$('new').onclick=()=>maker(g.side?{room:R1,subj:SIDE[g.side].name,secs:SIDE[g.side].secs}:{subj:T[g.t].name});
 }
 const answer=q=>q.k=='tf'?(q.a?'True':'False'):q.k=='ord'?q.a.join(', then '):q.k=='mat'?q.a.map(p=>p.join(': ')).join('. '):q.a;
-const note=q=>`<div class="note"><b>${E(q.q)}</b><p class="ans">${E(answer(q))}</p><p>${E(q.why)}</p></div>`;
+const note=q=>`<div class="note">${q.pic||q.pics?`<div style="width:64px;float:right;margin-left:12px">${pic(q.pic||q.pics[q.a])}</div>`:''}<b>${E(q.q)}</b><p class="ans">${E(answer(q))}</p><p>${E(q.why)}</p></div>`;
 
 /* ---------- math sprint ---------- */
 function sprint(){
@@ -618,11 +637,11 @@ function games(){
   g('sprint','math',5,'#7f9f5f','Math sprint','As many sums as you can in 60 seconds.',S.best?`Best is ${S.best}`:'One minute')+
   g('walk','home',5,'#c76f74',"Today's walk",'Ten questions from all over town, with the ones you missed mixed in.',S.walk==day()?'Done today':'Ready to play')+
   g('any','english',5,'#4c6f9b','The Great Library',WEB?'Find any subject in town and take its quiz.':'Claude writes a quiz on any subject.',WEB?`${TOPICS.length} subjects`:`${Object.values(LIBRARY).join('|').split('|').length} subjects, or your own`);
-  $('body').querySelector('.jump').insertAdjacentHTML('afterend',g('test','castle',5,'#4c6f9b','Big tests','SAT, ACT, LSAT, MCAT, Regents and many more.',`${TESTS.flatMap(x=>x[1]).length} tests`)+g('kids','tree',5,'#7f9f5f',"Children's mode",'A gentler game with its own questions and its own hero.','Ages 5 to 12'));
+  $('body').querySelector('.jump').insertAdjacentHTML('afterend',g('test','castle',5,'#4c6f9b','Big tests','SAT, ACT, LSAT, MCAT, Regents and many more.',`${TESTS.flatMap(x=>x[1]).length} tests`)+g('sign','sgroad',5,'#256582','Signs and symbols','Road signs, app buttons, laundry labels, Morse code and more.',`${learned(SIDE.sgmix.q)} of ${SIDE.sgmix.q.length} learned`)+g('kids','tree',5,'#7f9f5f',"Children's mode",'A gentler game with its own questions and its own hero.','Ages 5 to 12'));
   $('body').insertAdjacentHTML('beforeend',`<h2>Torah</h2>`+g('torah','english',5,'#3a4f86','Beis Medrash','Tanakh, Gemara, halacha and more. Kept apart from everything else.',`${learned(TORAH.flatMap(t=>t.q))} of ${TORAH.flatMap(t=>t.q).length} learned`));
   show('page','games');
 }
-const PLAY={test:()=>room('test'),torah:()=>room('torah'),kids:()=>kidDoor(),town,daily,run,year,sprint,walk,any:()=>library()};
+const PLAY={sign:()=>signs(),test:()=>room('test'),torah:()=>room('torah'),kids:()=>kidDoor(),town,daily,run,year,sprint,walk,any:()=>library()};
 
 /* ---------- lantern quest ---------- */
 // flips a switch, or just reads it
@@ -847,13 +866,13 @@ function library(msg=''){
   ${tabs.length?`<div class="chips" id="sh">${tabs.map(t=>`<button type="button" data-sh="${t[0]}" class="${t[0]==shelf?'sel':''}">${t[1]}</button>`).join('')}</div>`:''}
   <form id="f"><input class="field" id="topic" maxlength="120" aria-label="Subject" placeholder="What are you curious about?" autocomplete="off"></form>
   <p class="small" id="msg" role="status">${E(msg)}</p><div id="hits"></div>`;
-  const town=(l)=>(KID?[{name:"Children's topics",ts:KIDS}]:DISTRICTS.map(d=>({name:d.name,ts:Object.keys(d.a).map(i=>T[i])}))).map(d=>[d.name,d.ts.filter(t=>!l||t.name.toLowerCase().includes(l))]).filter(x=>x[1].length);
+  const town=(l)=>(KID?[{name:"Children's topics",ts:KIDS}]:DISTRICTS.map(d=>({name:d.name,ts:Object.keys(d.a).map(i=>T[i])}))).concat({name:'Signs and symbols',ts:signTopics()}).map(d=>[d.name,d.ts.filter(t=>!l||t.name.toLowerCase().includes(l))]).filter(x=>x[1].length);
   const draw=()=>{const q=$('topic').value.trim(),l=q.toLowerCase();$('f').hidden=shelf=='mine';
-    const places=t=>town(l).map(([n,a])=>`<h2>${E(t||n)}</h2><div class="chips">${a.map(t=>`<button data-p="${t.id}">${E(t.name)}</button>`).join('')}</div>`).join('');
+    const places=()=>town(l).map(([n,a])=>`<h2>${E(n)}</h2><div class="chips">${a.map(t=>`<button data-p="${t.id}">${E(t.name)}</button>`).join('')}</div>`).join('');
     if(WEB){$('hits').innerHTML=places()||'<p class="small">Nothing by that name. Try a shorter word.</p>';return}
     if(shelf=='mine'){$('hits').innerHTML=setRows('')||'<div class="note"><b>No quizzes yet</b><p>Every quiz Claude writes for you is kept here, so you can play it again without using more of your plan.</p></div>';return}
     if(shelf=='test'){$('hits').innerHTML=testRows(l)||`<button class="big" id="mk" style="width:100%;margin-top:16px;overflow-wrap:anywhere">Make a quiz for ${E(q)}</button>`;if($('mk'))$('mk').onclick=()=>maker({room:'test',subj:q});return}
-    $('hits').innerHTML=(q?`<button class="big" id="mk" style="width:100%;margin-top:16px;overflow-wrap:anywhere">Make a quiz on ${E(q)}</button>`:'')+(l||KID?places(KID?"Ready to play":'Places in town'):'')+(KID?(setRows('kid')?`<h2>My quizzes</h2>${setRows('kid')}`:''):'')+groups(KID?KSHELF:LIBRARY,l);
+    $('hits').innerHTML=(q?`<button class="big" id="mk" style="width:100%;margin-top:16px;overflow-wrap:anywhere">Make a quiz on ${E(q)}</button>`:'')+(l||KID?places():'')+(KID?(setRows('kid')?`<h2>My quizzes</h2>${setRows('kid')}`:''):'')+groups(KID?KSHELF:LIBRARY,l);
     if($('mk'))$('mk').onclick=()=>maker({room:rm,subj:q})};
   draw();show('page','library');
   $('topic').oninput=draw;
@@ -970,10 +989,25 @@ function room(k){
   $('body').onclick=e=>{if(!$('tl')&&!e.target.closest('[data-side]'))return;if(setTap(e,()=>room(k)))return;const b=e.target.closest('[data-side],[data-pick],[data-test],[data-typed]');if(!b)return;if(b.dataset.side)return k=='test'?testPage(b.dataset.side):side(b.dataset.side);if(b.dataset.test)return openTest(b.dataset.test);
     maker({room:k,subj:b.dataset.typed?$('tf').value.trim():b.dataset.pick})};
 }
+function signs(){
+  place=()=>signs();const ts=signTopics(),gs=[...new Set(ts.map(t=>t.group))];
+  $('body').innerHTML=`<h1>Signs and symbols</h1><p style="margin-top:8px">Learn what the little pictures around you are called, and what they mean. Pick a set, or mix them all.</p>
+  <button class="big" data-sg="sgmix" style="width:100%;margin-top:16px">Mix them all</button>
+  ${gs.map(g=>`<h2>${E(g)}</h2>${ts.filter(t=>t.group==g).map(t=>`<button class="game" data-sg="${t.id}"><span class="pic sgp">${[0,1,2,3].map(i=>pic(t.items[Math.floor(i*(t.items.length-1)/3)][3])).join('')}</span><span style="margin:0"><b>${E(t.name)}</b><i>${learned(t.q)} of ${t.q.length} learned</i></span></button>`).join('')}`).join('')}
+  <p class="small">Signs can look a little different from country to country.</p>`;
+  show('page','games');$('body').onclick=e=>{const b=e.target.closest('[data-sg]');if(b)b.dataset.sg=='sgmix'?side('sgmix'):signPage(b.dataset.sg)};
+}
+function signPage(id){
+  const t=SIDE[id];place=()=>signPage(id);
+  $('body').innerHTML=`<h1>${E(t.name)}</h1><p style="margin-top:8px">${learned(t.q)} of ${t.q.length} learned</p><button class="big" id="pr" style="width:100%;margin-top:16px">Play</button><button class="plain" id="bt" style="width:100%;margin-top:14px">All signs</button>
+  <h2>Look them over</h2><div class="sgl">${t.items.map(([n,m,f,d],i)=>`<div>${pic(d)}<p><b>${E(n)}</b>${S.s[t.q[i].id]?.[2]>0?' <span class="ok">Learned</span>':''}${m?`<br>${E(m)}.`:''}${f?`<br><small>${E(f)}</small>`:''}</p></div>`).join('')}</div>`;
+  show('page','games');$('pr').onclick=()=>side(id);$('bt').onclick=signs;
+}
 function kidGames(){
   const g=(id,art,bg,t,d,x)=>`<button class="game" data-g="${id}"><span class="pic" style="background:${bg};margin:0">${house(art,5)}</span><span style="margin:0"><b>${t}</b><span>${d}</span><i>${x}</i></span></button>`;
   $('body').innerHTML=`<h1>Let's play</h1>${KIDS.map((t,i)=>`<button class="game" data-side="${t.id}"><span class="pic" style="background:${['#6db29d','#b4565f','#dd9a63','#5aa5b8','#7f9f5f','#4c6f9b'][i%6]};margin:0">${house(t.id,Math.floor(learned(t.q)*5/t.q.length))}</span><span style="margin:0"><b>${E(t.name)}</b><i>${learned(t.q)} of ${t.q.length} learned</i></span></button>`).join('')}
   <h2>More games</h2>${g('sprint','kmath','#7f9f5f','Number race','How many sums can you do in one minute?',S.best?`Best is ${S.best}`:'Ready to play')}${g('run','kworld','#256582','Lantern run','Keep going until three lanterns go out.',S.run?`Best is ${S.run}`:'Ready to play')}
+  ${g('sign','sgroad','#256582','Signs and symbols','What do all those pictures mean?',`${learned(SIDE.sgmix.q)} of ${SIDE.sgmix.q.length} learned`)}
   <h2>Torah</h2>${g('torah','trstart','#5d74ad','Beis Medrash','First steps, Chumash, Shabbos and more.',`${learned(TORAH.flatMap(t=>t.q))} learned`)}
   <button class="plain" id="kx" style="width:100%;margin-top:24px">For grown-ups</button>`;
   show('page','games');$('kx').onclick=kidExit;
