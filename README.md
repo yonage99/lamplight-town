@@ -1,6 +1,6 @@
 # Lamplight Town
 
-A learning RPG for your phone. You play a fox hero in Lantern Quest: fight monsters, solve puzzles, upgrade your gear and light the lamps with what you know. The Games tab has the town, a daily five, a math sprint and more.
+A learning RPG for your phone. You play a fox hero in Lantern Quest: fight monsters, solve puzzles, upgrade your gear and light the lamps with what you know. In Hearthhold you build and defend a village. Right answers power everything. The Quizzes tab has the town, a daily five, a math sprint and more.
 
 **Play it:** https://yonage99.github.io/lamplight-town/
 

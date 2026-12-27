@@ -436,5 +436,5 @@ function portrait(who){
   c.position.set(x,y+d*.06,d);c.lookAt(x,y,0);rp.render(s,c);const u=rp.domElement.toDataURL('image/webp',.92);uRim.value.copy(rim);return pcache[key]=u;
 }
 function regear(){if(!S)return;const o=S.hero.root;S.hg.remove(o);o.traverse(x=>x.geometry?.dispose?.());S.hero=heroRig();S.hg.add(S.hero.root);S.hu=own(S.hg)}
-return{regear,begin,frame,size,portrait,get level(){return lvl},get info(){return r3.info.render},end(){S=null}};
+return{regear,begin,frame,size,portrait,kit:{V3,HALF,C,mixc,rnd,fbm,mat,M,FUR,LAND,GRASS,LEAF,U,kit,grp,own,walker,heroRig,petRig,foeRig,FOLK,TH,house,leaves,treeKit,envFor,halo,soft,uT,uRim,uGlow,NOISE,SEA},get level(){return lvl},get info(){return r3.info.render},end(){S=null}};
 }

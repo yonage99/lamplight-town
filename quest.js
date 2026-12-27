@@ -15,6 +15,8 @@ const need=v=>80+v*70;
 const has=k=>!!R().sk[k];
 const gemOf=id=>R().sock[id], elPow=g=>g?(.22+.1*g[1])*(has('l2')?1.4:1):0;
 function stats(){
+  const o=stats0(),b=run&&W?.bl;if(b){o.atk=Math.round(o.atk*(1+(b.atk||0)));o.hp=Math.round(o.hp*(1+(b.hp||0)));o.coin*=1+(b.coin||0);o.soft=1-Math.min(.6,b.def||0)}return o}
+function stats0(){
   const r=R(),w=RPG.weapons[r.w]||RPG.weapons.w0,a=RPG.armour[r.a]||RPG.armour.a0,k=r.c,wp=r.path[r.w],ap=r.path[r.a],g=gemOf(r.w),ag=gemOf(r.a);
   return{hp:Math.round((api.kid()?1.5:1)*(90+r.lv*14+a[1]*(1+up(r.a)*.12))*(has('g1')?1.12:1)),def:Math.round(a[2]*(1+up(r.a)*.15)*(ap=='hard'?1.25:1)),atk:Math.round((8+r.lv*2+w[2]*(1+up(r.w)*.18))*(k=='c7'?1.12:1)),
     sp:w[3],rng:w[4],kind:w[1],type:RPG.type[w[1]],col:w[5],crit:.08+(k=='c0'?.12:0)+(has('b2')?.08:0)+(wp=='keen'?.1:0),run:215*(k=='c3'?1.1:1),jump:JUMP*(k=='c3'?1.06:1),coin:k=='c1'?1.3:1,xp:k=='c6'?1.2:1,regen:(k=='c2'?.012:0)+(ag?.[0]=='light'?.004+.003*ag[1]:0),steal:k=='c5'?.04:0,mp:r.w=='w8'?9:5,wise:r.a=='a4'?.55:.35,
@@ -306,7 +308,7 @@ const say=(x,y,s,col='#fff',l=.8,z=17)=>W.txt.push({x,y,s:String(s),c:col,l,z});
 const drop=(x,y,n,heart)=>{for(let i=0;i<n;i++)W.sparks.push({x,y:y-12,vx:(Math.random()-.5)*220,vy:-180-Math.random()*160,floor:y-9,v:1});if(heart)W.sparks.push({x,y:y-14,vx:0,vy:-220,floor:y-11,heart:1})};
 const foeHit=()=>Math.max(1,8+W.L*2.6);
 function hurt(raw,from=0,src=null,kind=''){
-  if(api.kid())raw*=.6;
+  if(api.kid())raw*=.6;raw*=W.st.soft||1;
   const f=W.fox;if(f.safe>0||f.roll>0||W.over)return;
   if(f.guard>0&&(!from||f.face==-from)&&W.stm>0){
     if(f.guard<W.st.win){ // perfect
@@ -481,12 +483,12 @@ function tip(p){const e=$('qtip');if(!p||p.done){e.hidden=true;return}if(!p.clue
 
 /* ---------- questions and talk ---------- */
 function ask(q){
-  W.q=q;const p=$('qask');p.hidden=!q;if(!q)return;
-  p.className='';p.style.cssText='';p.innerHTML='<div class="qc">'+(api.kid()&&api.speak?'<button data-qc="say" aria-label="Read it to me">🔊</button>':'')+'<button data-qc="read" aria-label="Stop and get help">?</button><button data-qc="fold" aria-label="Hide the question"></button></div>'+`<b>${esc(q.q)}</b>`+(q.seq?'<p id="qtry"></p>':'')+q.opts.map((o,i)=>`<div id="qo${i}"><i style="background:${COL[i]}">${LET[i]}</i><span>${esc(o)}</span></div>`).join('')+(q.seq?`<small>Read them first. Then jump into the lanterns in order, first step first. You can slip twice.</small>`:'<small>Read it first. Then jump into the lantern with your answer.</small>')+'<div id="qtools"></div><button class="big" id="qready" disabled>Ready</button>';tools();
+  if(q&&W.q!=q)W.qT=0;W.q=q;const p=$('qask');p.hidden=!q;if(!q)return;const t0=performance.now();
+  p.className='';p.style.cssText='';p.innerHTML='<div class="qc">'+(api.bm?api.bm(q.src):'')+(api.kid()&&api.speak?'<button data-qc="say" aria-label="Read it to me">🔊</button>':'')+'<button data-qc="read" aria-label="Stop and get help">?</button><button data-qc="fold" aria-label="Hide the question"></button></div>'+`<b>${esc(q.q)}</b>`+(q.seq?'<p id="qtry"></p>':'')+q.opts.map((o,i)=>`<div id="qo${i}"><i style="background:${COL[i]}">${LET[i]}</i><span>${esc(o)}</span></div>`).join('')+(q.seq?`<small>Read them first. Then jump into the lanterns in order, first step first. You can slip twice.</small>`:'<small>Read it first. Then jump into the lantern with your answer.</small>')+'<div id="qtools"></div><button class="big" id="qready" disabled>Ready</button>';tools();
   if(q.seq)marks(q);
   // everything stands still until Ready, and the lanterns only wake once the hero is back on the ground
   W.hold=1;W.armed=0;release();W.fox.vx=0;W.fox.buf=0;W.fox.atk=0;const b=$('qready'),g=()=>{if(!b.isConnected||!W)return;b.disabled=false;b.focus({preventScroll:true})};setTimeout(g,700);
-  b.onclick=()=>{b.remove();p.className='play';fit();W.hold=0;W.armed=.01;last=0};
+  b.onclick=()=>{W.qT+=(performance.now()-t0)/1000;b.remove();p.className='play';fit();W.hold=0;W.armed=.01;last=0};
   $('say').textContent=q.q+' '+q.opts.map((o,i)=>LET[i]+', '+o).join('. ');
 }
 function deal(qs=W.qs,i=W.qi++){if(qs==W.qs&&i>=qs.length)W.qs=qs=[...qs,...api.questions(W.id,6)];const q=qs[i%qs.length];api.asked(q);const tf=q.k=='tf', right=tf?(q.a?'True':'False'):q.a, w=tf?[]:api.mix(q.w).slice(0,R().c=='c4'?1:2);return{src:q,q:q.q,opts:tf?['True','False']:api.mix([right,...w]),right,why:q.why}}
@@ -546,11 +548,29 @@ function answer(l,i){ // true, false, or null when a second chance is spent
   return settle(q.opts[i]===q.right,l.hang[i])}
 function settle(ok,at){
   const q=W.q, f=W.fox;
-  api.record(q.src,ok);W.asks++;
+  const ms=(W.qT||0)*1000,quick=ok&&api.fast(q,ms);api.record(q.src,ok,ms);W.asks++;W.row=ok?(W.row||0)+1:0;
   if(ok){W.good++;bump('right');W.mp=Math.min(100,W.mp+50);W.hp=Math.min(W.st.hp,W.hp+W.st.hp*W.st.wise);gainXp((14+W.L*3)*W.st.xp);W.coins+=3+W.L;puff(at.x,at.y,26,'#ffe08a',240)}else puff(at.x,at.y,14,'#7a80b8');
   ask(null);f.vx=0;f.vy=Math.max(0,f.vy);f.atk=0;
+  if(ok)return reward(q,quick),hud(),ok;
   panel(`${api.verdict(ok)}${ok?'':`<p style="font-weight:800">The right ${q.seq?'order':'answer'} is: ${esc(q.right)}</p>`}<p>${esc(q.why)}</p>${ok?'<small>Health and magic restored</small>':''}`,()=>{});
   hud();return ok;
+}
+// a right answer earns a choice of three rewards. A run of right answers, or a quick one, brings better ones
+const RW={
+ coins:[t=>`${Math.round((18+W.L*7)*(t?2.4:1))} coins`,'Straight into your purse.',t=>{W.coins+=Math.round((18+W.L*7)*(t?2.4:1))},'<circle cx="23" cy="23" r="15" fill="#f2a81e"/><circle cx="23" cy="23" r="10" fill="#ffd25e"/>'],
+ gem:[t=>t?'A fine gem':'A gem','Set it in a weapon or armour at the forge.',t=>find(W.fox.x,W.fox.y-70,t?2:1),'<path d="M10 18 17 9h12l7 9-13 20z" fill="#7a5ac0"/><path d="M10 18h26M17 9l6 29 6-29" stroke="#c9b8ff" stroke-width="2.500" fill="none"/>'],
+ ore:[t=>t?'2 star iron':'1 star iron','For forging your best gear.',t=>ore(W.fox.x,W.fox.y-70,t?2:1),'<path d="m23 6 5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#8fb0d8"/>'],
+ pot:[t=>t?'2 berry potions':'A berry potion','Drink it from your bag to heal.',t=>{bag().hp=(bag().hp||0)+(t?2:1)},'<path d="M18 7h10v9l8 14q2 9-8 9H18q-10 0-8-9l8-14z" fill="#e5533b"/><path d="M18 7h10" stroke="#8a5426" stroke-width="5"/>'],
+ help:[t=>t?'3 question helpers':'A second chance','Use it on a hard question.',t=>{bag().safe=(bag().safe||0)+1;if(t){bag().cut=(bag().cut||0)+1;bag().swap=(bag().swap||0)+1}},'<path d="M12 8h22v30l-11-8-11 8z" fill="#2f7a90"/><path d="m17 19 4 4 8-9" stroke="#fff" stroke-width="4" fill="none"/>'],
+ atk:[t=>`Sharper blade: ${t?35:18}% more damage`,'Lasts until the end of this trail.',t=>bless('atk',t?.35:.18),'<path d="M36 8 20 24M36 8h-7L16 21l7 7 13-13zM12 24l10 10M17 29l-8 8" stroke="#d8432c" stroke-width="5" fill="none" stroke-linecap="round"/>'],
+ def:[t=>`Thicker fur: ${t?30:16}% less harm`,'Lasts until the end of this trail.',t=>bless('def',t?.3:.16),'<path d="M23 6 37 11v12q0 11-14 17Q9 34 9 23V11z" fill="#3a4f86"/>'],
+ life:[t=>`Big heart: ${t?35:18}% more health`,'Lasts until the end of this trail.',t=>{bless('hp',t?.35:.18);W.hp=W.st.hp},'<path d="M23 39C6 27 6 16 13 11c5-3 9 0 10 4 1-4 5-7 10-4 7 5 7 16-10 28z" fill="#e5533b"/>'],
+ luck:[t=>t?'Triple coins':'Double coins','From every monster until the end of this trail.',t=>bless('coin',t?2:1),'<circle cx="17" cy="26" r="10" fill="#f2a81e"/><circle cx="29" cy="18" r="10" fill="#ffd25e"/>']};
+function bless(k,n){(W.bl??={})[k]=(W.bl[k]||0)+n;const h=W.hp/W.st.hp;W.st=stats();W.hp=h*W.st.hp}
+function reward(q,quick){
+  const up=(W.row>=3?1:0)+(quick?1:0),ks=api.mix(Object.keys(RW)).slice(0,3),tier=ks.map((_,i)=>i<up?1:0);let done=0;
+  panel(`${api.verdict(true,quick?'Quick! A better reward':W.row>1?W.row+' in a row':'')}<p>${esc(q.why)}</p><h2 style="font-size:21px;margin:12px 0 0">Choose your reward</h2><div class="rw">${ks.map((k,i)=>`<button data-rw="${i}" class="${tier[i]?'r2':''}"><svg viewBox="0 0 46 46" aria-hidden="true">${RW[k][3]}</svg><span><b>${RW[k][0](tier[i])}</b><small>${RW[k][1]}</small></span></button>`).join('')}</div>`,()=>{});
+  const p=$('qmsg'),go=p.querySelector('.big');go.hidden=true;p.querySelectorAll('[data-rw]').forEach(b=>b.onclick=e=>{e.stopPropagation();if(done)return;done=1;const i=+b.dataset.rw;RW[ks[i]][2](tier[i]);api.save();api.fx(tier[i]?'chest':'acorn');hud();go.click()});
 }
 function panel(html,then,btn='Go on'){
   const p=$('qmsg');p.innerHTML=html+`<button class="big">${btn}</button>`;p.hidden=false;$('say').textContent=p.textContent;W.hold=1;release();
@@ -696,6 +716,7 @@ function finish(){
   if(!W.hits){bump('clean');x.clean=1}
   r.coins+=W.coins;gainXp((30+W.L*12)*W.st.xp);
   if(W.boss){const B=RPG.boss[W.id];for(const g of[B.gift[1],B.pet,B.armour])if(g&&!r.own.includes(g)){r.own.push(g);if(g[0]=='p')r.pl[g]=1;x.gifts.push(g)}}
+  if(W.asks>1&&W.good==W.asks){x.perfect=1;r.ore+=1;x.loot.ore+=1;r.coins+=30+W.L*10;x.coins+=30+W.L*10}
   x.lv=r.lv;stop();api.done(x);
 }
 function frame(now){
@@ -751,7 +772,7 @@ new ResizeObserver(size).observe(cv);
 function use3d(make){
   try{gfx=make($('q3d'),api);const a=portrait('hero');$('q3d').hidden=false;if(run)size();document.querySelectorAll('img').forEach(i=>{const w=flat.get(i.src);if(w)i.src=portrait(w)});return !!a}catch(e){console.warn('3D is not available here',e);gfx=null;return false}
 }
-return{has,find:(...a)=>find(...a),get knowAll(){return has('l4')},use3d,get is3d(){return !!gfx},shelf,buy,flask,bag,start,stop,stats,need,portrait,lvOf,up,bump,gainXp,deal,bank(){if(W&&run){R().coins+=W.coins;W.coins=0;api.save()}},get running(){return run},
+return{has,find:(...a)=>find(...a),get knowAll(){return has('l4')},use3d,get is3d(){return !!gfx},get art(){return gfx?.kit},shelf,buy,flask,bag,start,stop,stats,need,portrait,lvOf,up,bump,gainXp,deal,bank(){if(W&&run){R().coins+=W.coins;W.coins=0;api.save()}},get running(){return run},
   save:()=>run&&W?{id:W.id,stage:W.stage,from:{lamp:W.lamps.map(l=>l.st),ac:W.acorns.map(a=>!!a.got),n:{coins:W.coins,kills:W.kills,hits:W.hits,good:W.good,asks:W.asks,mp:W.mp,asked:1}}}:null,
   test:{riddle,visit,view:()=>[vw,vh],cam:d=>camera(d),draw:()=>draw(),info:()=>gfx&&[gfx.info.calls,gfx.info.triangles,gfx.level],use,counter,step,build,press,cast,get W(){return W},set run(v){run=v}}};
 }
