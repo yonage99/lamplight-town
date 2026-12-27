@@ -134,18 +134,18 @@ function next(){const l=api.qs(1);if(!l.length){A.toast('No questions are loaded
 const $=i=>document.getElementById(i);
 function jump(i){
   if(!H||H.lock)return;const q=H.q,ok=q.opts[i]===q.right,ms=performance.now()-H.t,fast=ok&&api.fast(q,ms);H.lock=1;H.asked++;api.record(q.src,ok,ms);const c=H.ch[i];H.j={t:0,x0:W.fg.position.x,y0:W.fg.position.y,z0:W.fg.position.z,c,ok};document.querySelectorAll('#hopq button').forEach((b,j)=>{if(b.dataset.h==null)return;b.disabled=true;b.className=q.opts[j]===q.right?'good':j==i?'bad':'dim'});W.ang=Math.atan2(c.x-W.fg.position.x,-40);
-  if(ok){H.row++;const n=Math.round((9+Math.min(12,H.n))*(1+Math.min(4,H.row-1)*.2)*(fast?1.5:1)*bonus());H.sum+=n;S.c+=n;save();H.pay=(fast?'Quick! ':'')+'+'+n}else{H.row=0;H.lives--}
+  if(ok){H.row++;const n=Math.round((9+Math.min(12,H.n))*api.mult(H.row)*(fast?1.5:1)*bonus());H.sum+=n;S.c+=n;save();H.pay=(fast?'Quick! ':'')+'+'+n}else{H.row=0;H.lives--}
 }
 function landed(){
-  const j=H.j,q=H.q;H.j=null;if(j.ok){H.n++;H.y=j.c.y;H.on=j.c;api.fx('wood');A.word(j.c.x,j.c.y+66,j.c.z,H.pay,'#fff0a0',22);A.puff(j.c.x,j.c.y+8,j.c.z,12,'#ffffff',60,6);for(const c of H.ch)if(c!==j.c)A.scene.remove(c.m);H.cl=H.cl.filter(c=>!H.ch.includes(c)||c==j.c);htop();api.guessing(true);setTimeout(()=>{if(H){H.lock=0;next()}},620);return}
+  const j=H.j,q=H.q;H.j=null;if(j.ok){H.n++;H.y=j.c.y;H.on=j.c;api.fx('wood');A.word(j.c.x,j.c.y+66,j.c.z,H.pay,'#fff0a0',22);A.puff(j.c.x,j.c.y+8,j.c.z,12,'#ffffff',60,6);for(const c of H.ch)if(c!==j.c)A.scene.remove(c.m);H.cl=H.cl.filter(c=>!H.ch.includes(c)||c==j.c);htop();api.guessing(true);setTimeout(()=>{if(!H)return;$('hopq').hidden=true;A.sheet(`${api.verdict(true,H.pay+' coins')}${api.streakLine(H.row)}<p>${esc(q.why||'')}</p>${api.bmw(q.src)}<button class="big" data-a="hnext" style="width:100%;margin-top:14px">Next question</button>`)},620);return}
   A.scene.remove(j.c.m);api.fx('throw');A.puff(j.c.x,j.c.y,j.c.z,24,'#ffffff',90,8);H.fall={t:0,x:j.c.x,y:j.c.y,z:j.c.z};htop();const wait=api.guessing(false);
-  setTimeout(()=>{if(!H)return;$('hopq').hidden=true;A.sheet(`${api.verdict(false)}<p style="font-weight:800">The right answer is: ${esc(q.right)}</p><p>${esc(q.why||'')}</p><button class="big" data-a="${H.lives?'hnext':'hend'}" style="width:100%;margin-top:14px">${H.lives?'Keep hopping':'Float home'}</button>`);if(wait)api.cool($('asheet').querySelector('.big'))},700);
+  setTimeout(()=>{if(!H)return;$('hopq').hidden=true;A.sheet(`${api.verdict(false)}<p style="font-weight:800">The right answer is: ${esc(q.right)}</p><p>${esc(q.why||'')}</p>${api.bmw(q.src)}<button class="big" data-a="${H.lives?'hnext':'hend'}" style="width:100%;margin-top:14px">${H.lives?'Keep hopping':'Float home'}</button>`);if(wait)api.cool($('asheet').querySelector('.big'))},700);
 }
 function hend(){const h=H;if(!h)return;H=null;$('hopq').hidden=true;const rec=h.n>(S.best.hop||0);if(rec)S.best.hop=h.n;save();mode='';A.sheet(`<div class="amid"><h2>${rec?'Your highest hop yet!':'What a view'}</h2><p>You hopped up ${h.n} ${h.n==1?'cloud':'clouds'} and earned <b>${h.sum} coins</b>.</p><button class="big" data-a="hop" style="width:100%;margin-top:16px">Hop again</button><button class="plain" data-a="lane" style="width:100%;margin-top:10px">Back to the lane</button></div>`)}
 const hcam=k=>{const y=H?H.y:0;W.cy??=y;W.cy+=(y-W.cy)*k;const p=A.W<A.H;A.cam.position.set(0,W.cy+(p?104:90),p?430:330);A.cam.lookAt(0,W.cy+(p?20:44),0)};
 // Lucky Dig: sixteen spots in the sand
 let D=null;
-function dig(){D={spots:api.mix(['gem','gem','big','bag','bag','bag','bag','shell','shell','shell','boot','sand','sand','sand','sand','sand']),open:{},digs:0,sum:0};digUi()}
+function dig(){D={spots:api.mix(['gem','gem','big','bag','bag','bag','bag','shell','shell','shell','boot','sand','sand','sand','sand','sand']),open:{},digs:0,sum:0,row:0};digUi()}
 const DG={gem:['💎',45,'A gem'],big:['👑',120,'A crown'],bag:['🪙',22,'Coins'],shell:['🐚',12,'A shell'],boot:['🥾',5,'An old boot'],sand:['',4,'Just sand, and a loose coin']};
 function digUi(msg=''){const left=D.spots.length-Object.keys(D.open).length;A.sheet(`<h2>Lucky Dig</h2><p>${msg||(D.digs?'Tap a spot to dig.':'Answer a question to earn a dig. A quick answer earns two.')}</p><div class="digs">${D.spots.map((s,i)=>D.open[i]?`<div>${DG[s][0]||'·'}</div>`:`<button data-a="spot" data-v="${i}" ${D.digs?'':'disabled'} aria-label="Spot ${i+1}"></button>`).join('')}</div><p style="font-weight:800">${coin(20)} ${D.sum} so far. ${D.digs} ${D.digs==1?'dig':'digs'} ready.</p>${left?`<button class="big" data-a="digq" style="width:100%;margin-top:12px" ${D.digs?'disabled':''}>Answer for a dig</button>`:'<button class="big" data-a="dig" style="width:100%;margin-top:12px">Fresh sand</button>'}<button class="plain" data-a="play" style="width:100%;margin-top:10px">Other games</button>`)}
 // Tea Pairs: five questions and their answers, shuffled on cards
@@ -175,7 +175,7 @@ const game={waits:true,
   if(mode=='lane'){for(const f of W.folk){const p=A.project(f.x,34,40);if(Math.hypot(p[0]-x,(p[1]-y)*.7)<34){W.to=[f.x+30,58];W.then=()=>talk(f);return}}for(const d of W.doors){const p=A.project(d.x,46,0),q=A.project(d.x+74,46,0);if(Math.abs(p[0]-x)<Math.abs(q[0]-p[0])&&y<p[1]+60&&y>p[1]-190){W.to=[d.x+22,20];W.then=()=>door(d.k);return}}const g=A.ground(x,y);if(g)W.to=[Math.max(-530,Math.min(530,g[0])),Math.max(16,Math.min(92,g[1]))]}},
  drag(dx,dy,ph,x,y){if(ph!='move')return;if(ghost){const g=A.ground(x,y);if(g){const[w,d]=dim(ghost.f);ghost.f.x=Math.round(g[0]/T+N/2-w/2);ghost.f.z=Math.round(g[1]/T+N/2-d/2);gset()}}else if(mode=='lane'){const g=A.ground(x,y);W.to=[Math.max(-530,Math.min(530,W.x-dx*6)),W.z];W.then=null}},
  pinch(f){if(mode=='home'){A.C.d=Math.max(420,Math.min(1000,A.C.d*f));cam()}},
- closed(){if(H&&H.fall!==undefined&&!H.j&&H.lock){if(H.lives)go1();else hend()}else if(!H&&mode==''){lane()}},
+ closed(){if(H&&!H.j&&H.lock){if(H.lives)go1();else hend()}else if(!H&&mode==''){lane()}},
  panel(k,v){const f=BY[v];
   if(k=='play'){D=P=null;games()}if(k=='home')home();if(k=='lane'){H=null;lane()}if(k=='leave'){vis=null;home()}if(k=='deco')deco();if(k=='pet')pet();if(k=='subj')api.subjects();if(k=='ext')api.quiz(v);
   if(k=='place'){A.close();const o={k:v,x:3,z:3,r:0};a:for(let z=0;z<N;z++)for(let x=0;x<N;x++){o.x=x;o.z=z;if(fit(o,o)&&!(v!='rug'&&x+z<2))break a}hold(o,1)}
@@ -189,12 +189,12 @@ const game={waits:true,
   if(k=='gift')A.ask({n:1,title:`${v}'s question of the day`,end:'Thank you',each:(ok,s,q)=>{S.gift[v]=new Date().toDateString();if(!ok){earn(5);return`${coin(20)} 5 coins for trying`}const n=q.fast?45:30;earn(n);if(R()<.2){const g=pick(FU.filter(f=>f.c&&f.c<130));S.st[g.id]=has(g.id)+1;save();return`${coin(20)} ${n} coins, and a ${g.n.toLowerCase()} for your home!`}return`${coin(20)} ${n} coins`},done:()=>{}});
   if(k=='send')api.link('home',{n:api.heroName()||'A friend',f:S.f.map(f=>[f.k,f.x,f.z,f.r]),w:S.wall,l:S.floor,p:S.pet}).then(t=>api.copy(document.querySelector('[data-a=send]'),$('bkb'),t,'Link copied'));
   if(k=='hop')hop();if(k=='hnext'){A.close();go1()}if(k=='hend'){A.close();hend()}
-  if(k=='dig')dig();if(k=='digq')A.ask({n:1,title:'One right answer, one dig',end:'To the sandpit',each:(ok,s,q)=>{if(ok)D.digs+=q.fast?2:1;return ok?(q.fast?'Two digs!':'One dig!'):''},done:()=>digUi()});
+  if(k=='dig')dig();if(k=='digq')A.ask({n:1,title:'One right answer, one dig',end:'To the sandpit',each:(ok,s,q)=>{D.row=ok?D.row+1:0;if(!ok)return'';const n=1+(q.fast?1:0)+Math.min(3,Math.floor(D.row/3));D.digs+=n;return`${n} ${n==1?'dig':'digs'}!${D.row>1?` ${D.row} in a row${D.row<9?', and every third one adds a dig':''}.`:''}`},done:()=>digUi()});
   if(k=='spot'&&D?.digs&&!D.open[v]){D.digs--;D.open[v]=1;const g=DG[D.spots[v]],n=Math.round(g[1]*bonus());D.sum+=n;S.c+=n;save();pills();api.fx(g[1]>40?'chest':'wood');digUi(`${g[2]}! ${n} coins.`)}
   if(k=='pairs')pairs();if(k=='card')card(v)},
  test:{get S(){return S},get H(){return H},get W(){return W},get P(){return P},home,lane,hop,dig,pairs,games,door,FU,shot,jump,set vis(v){vis=v}}
 };
 return game;
-function go1(){if(!H)return;H.lock=0;H.fall=null;for(const c of H.ch)A.scene.remove(c.m);H.cl=H.cl.filter(c=>c==H.on);next()}
+function go1(){if(!H)return;H.lock=0;H.fall=null;for(const c of H.ch)if(c!=H.on)A.scene.remove(c.m);H.cl=H.cl.filter(c=>c==H.on);next()}
 function check(g){try{const f=(Array.isArray(g.f)?g.f:[]).slice(0,80).filter(q=>Array.isArray(q)&&Object.hasOwn(BY,q[0])&&q.slice(1).every(n=>Number.isInteger(n)&&n>=0&&n<N)).map(([k,x,z,r])=>({k,x,z,r:r%4})).filter(q=>q.x+dim(q)[0]<=N&&q.z+dim(q)[1]<=N);return{n:String(g.n||'A friend').slice(0,20),f,wall:WALL[g.w]?g.w:0,floor:FLOOR[g.l]?g.l:0,pet:PETS.some(p=>p[0]==g.p)?g.p:'p0'}}catch{return null}}
 }

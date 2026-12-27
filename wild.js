@@ -175,7 +175,7 @@ function join(v){
 }
 const WAKE=6, LEG=12; // right answers at a study stone before the next path wakes, and before a legend may visit
 function study(){ // every right answer pays at once, and may bring somebody out of the grass
-  const gi=S.gl;A.ask({free:1,title:'The study stone',each:(ok,st,r)=>{if(!ok)return'';const n=Math.round((6+gi*2)*(1+Math.min(4,st-1)*.25)*(r.fast?1.5:1));S.p+=n;S.shr[gi]=(S.shr[gi]||0)+1;for(const id of S.team)feed(id,3+gi*2);let t=`${petal(20)} ${n} petals`;const live=W.vis.filter(v=>!v.gone).length;
+  const gi=S.gl;A.ask({free:1,title:'The study stone',each:(ok,st,r)=>{if(!ok)return'';const n=Math.round((6+gi*2)*api.mult(st)*(r.fast?1.5:1));S.p+=n;S.shr[gi]=(S.shr[gi]||0)+1;for(const id of S.team)feed(id,3+gi*2);let t=`${petal(20)} ${n} petals`;const live=W.vis.filter(v=>!v.gone).length;
     if(st%3==0||r.fast&&R()<.4){const l=SP.filter(s=>s.gl==gi&&(s.r==2||s.r==3&&S.shr[gi]>=LEG&&R()<.35));visitor(pick(l));t+='. Something rare is stirring nearby!';api.fx('lamp')}else if(R()<.45&&live<11){visitor();t+='. Somebody new wandered in'}
     if(S.shr[gi]==WAKE&&gi==S.open&&gi<7)t+=`. The path to ${GL[gi+1][0]} is waking up. Look at the map!`;save();pills();return t}});
 }
@@ -193,7 +193,7 @@ function plan(){for(const e of alive(D.em)){const r=R();e.plan=r<.2&&D.round?'bi
 function dtop(){A.top(`<div class="ap"><span>Round ${D.round||1}</span></div><div class="ap"><span>${Array.from({length:8},(_,i)=>`<em class="spk ${i<D.spark?'on':''}"></em>`).join('')}</span></div>`)}
 function turn(){ // each round opens with one question: the better you do, the more sparks you get to spend
   D.round++;D.sel=null;for(const c of[...D.me,...D.em]){c.done=0}for(const c of D.me)c.sh=0;
-  setTimeout(()=>{if(!D||!A.running)return;A.ask({n:1,keep:1,title:`Round ${D.round}: answer for sparks`,end:'Spend my sparks',each:(ok,st,r)=>{D.run=ok?(D.run||0)+1:0;const n=ok?4+(r.fast?1:0)+(D.run>2?1:0):2;D.spark=Math.min(8,D.spark+n);dtop();return`${n} sparks${ok?r.fast?', with one extra for being quick':D.run>2?', with one extra for your streak':'':'. A right answer brings four or more'}`},done:()=>{D.sel=alive(D.me)[0];moves()}})},D.round==1?900:300);
+  setTimeout(()=>{if(!D||!A.running)return;A.ask({n:1,keep:1,title:`Round ${D.round}: answer for sparks`,end:'Spend my sparks',each:(ok,st,r)=>{D.run=ok?(D.run||0)+1:0;const n=ok?4+(r.fast?1:0)+(D.run>4?2:D.run>2?1:0):2;D.spark=Math.min(8,D.spark+n);dtop();return`${n} sparks${ok?r.fast&&D.run<3?', with one extra for being quick':D.run>2?`, with ${D.run>4?'two':'one'} extra for ${D.run} in a row`:'':'. A right answer brings four or more'}`},done:()=>{D.sel=alive(D.me)[0];moves()}})},D.round==1?900:300);
 }
 function moves(){
   const c=D.sel;if(!c||c.hp<=0){D.sel=alive(D.me).find(x=>!x.done);if(!D.sel)return foes();return moves()}const left=alive(D.me).filter(x=>!x.done);
@@ -255,7 +255,7 @@ return{waits:false,
   if(k=='study')study();if(k=='meet'&&W.near?.s)meet(W.near);if(k=='duel')duel('wild');if(k=='team')team();if(k=='book')almanac();if(k=='gear')gear();if(k=='map')map();if(k=='one')one(v);
   if(k=='swap'){const i=S.team.indexOf(v);if(i>=0)S.team.splice(i,1);else if(S.team.length>2)S.team[2]=v;else S.team.push(v);save();team()}
   if(k=='treat'){const o=S.own[v],c=20+o.lv*4;if(S.p>=c){S.p-=c;feed(v,Math.round(need(o.lv)*.6));save();api.fx('level');pills();one(v)}}
-  if(k=='lesson'){A.ask({free:1,title:`Studying with ${BY[v].n}`,each:(ok,st,r)=>{if(!ok)return'';const n=Math.round((9+S.own[v].lv*2.6)*(r.fast?1.5:1)),u=feed(v,n);save();return`+${n} experience${u?`. ${BY[v].n} is level ${S.own[v].lv}!`:''}`},done:()=>one(v)})}
+  if(k=='lesson'){A.ask({free:1,title:`Studying with ${BY[v].n}`,each:(ok,st,r)=>{if(!ok)return'';const n=Math.round((9+S.own[v].lv*2.6)*api.mult(st)*(r.fast?1.5:1)),u=feed(v,n);save();return`+${n} experience${u?`. ${BY[v].n} is level ${S.own[v].lv}!`:''}`},done:()=>one(v)})}
   if(k=='buyg'){const c=gearCost(S.gear[v]);if(S.p>=c){S.p-=c;S.gear[v]++;save();api.fx('forge');pills();gear()}}
   if(k=='go'){C.x=C.z=undefined;glade(+v)}if(k=='gate'){if(S.gl!=S.open){C.x=undefined;glade(S.open)}duel('gate',Math.round(2+(S.open+1)*4.1))}},
  test:{get S(){return S},get W(){return W},get D(){return D},glade,duel,visitor,SP,critter,face,stat,feed,meet,join,act,foes,home,BY,beats,moves,get C(){return C}}

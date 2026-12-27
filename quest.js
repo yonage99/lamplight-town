@@ -552,12 +552,12 @@ function settle(ok,at){
   if(ok){W.good++;bump('right');W.mp=Math.min(100,W.mp+50);W.hp=Math.min(W.st.hp,W.hp+W.st.hp*W.st.wise);gainXp((14+W.L*3)*W.st.xp);W.coins+=3+W.L;puff(at.x,at.y,26,'#ffe08a',240)}else puff(at.x,at.y,14,'#7a80b8');
   ask(null);f.vx=0;f.vy=Math.max(0,f.vy);f.atk=0;
   if(ok)return api.guessing(true),reward(q,quick),hud(),ok;
-  panel(`${api.verdict(ok)}${ok?'':`<p style="font-weight:800">The right ${q.seq?'order':'answer'} is: ${esc(q.right)}</p>`}<p>${esc(q.why)}</p>`,()=>{});if(api.guessing(false))api.cool($('qmsg').querySelector('.big'));
+  panel(`${api.verdict(ok)}${ok?'':`<p style="font-weight:800">The right ${q.seq?'order':'answer'} is: ${esc(q.right)}</p>`}<p>${esc(q.why)}</p>${api.bmw(q.src)}`,()=>{},'Next');if(api.guessing(false))api.cool($('qmsg').querySelector('.big'));
   hud();return ok;
 }
 // a right answer earns a choice of three rewards. A run of right answers, or a quick one, brings better ones
 const RW={
- coins:[t=>`${Math.round((18+W.L*7)*(t?2.4:1))} coins`,'Straight into your purse.',t=>{W.coins+=Math.round((18+W.L*7)*(t?2.4:1))},'<circle cx="23" cy="23" r="15" fill="#f2a81e"/><circle cx="23" cy="23" r="10" fill="#ffd25e"/>'],
+ coins:[t=>`${Math.round((18+W.L*7)*(t?2.4:1)*api.mult(W.row||1))} coins`,'Straight into your purse.',t=>{W.coins+=Math.round((18+W.L*7)*(t?2.4:1)*api.mult(W.row||1))},'<circle cx="23" cy="23" r="15" fill="#f2a81e"/><circle cx="23" cy="23" r="10" fill="#ffd25e"/>'],
  gem:[t=>t?'A fine gem':'A gem','Set it in a weapon or armour at the forge.',t=>find(W.fox.x,W.fox.y-70,t?2:1),'<path d="M10 18 17 9h12l7 9-13 20z" fill="#7a5ac0"/><path d="M10 18h26M17 9l6 29 6-29" stroke="#c9b8ff" stroke-width="2.500" fill="none"/>'],
  ore:[t=>t?'2 star iron':'1 star iron','For forging your best gear.',t=>ore(W.fox.x,W.fox.y-70,t?2:1),'<path d="m23 6 5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#8fb0d8"/>'],
  pot:[t=>t?'2 berry potions':'A berry potion','Drink it from your bag to heal.',t=>{bag().hp=(bag().hp||0)+(t?2:1)},'<path d="M18 7h10v9l8 14q2 9-8 9H18q-10 0-8-9l8-14z" fill="#e5533b"/><path d="M18 7h10" stroke="#8a5426" stroke-width="5"/>'],
@@ -568,8 +568,8 @@ const RW={
  luck:[t=>t?'Triple coins':'Double coins','From every monster until the end of this trail.',t=>bless('coin',t?2:1),'<circle cx="17" cy="26" r="10" fill="#f2a81e"/><circle cx="29" cy="18" r="10" fill="#ffd25e"/>']};
 function bless(k,n){(W.bl??={})[k]=(W.bl[k]||0)+n;const h=W.hp/W.st.hp;W.st=stats();W.hp=h*W.st.hp}
 function reward(q,quick){
-  const up=(W.row>=3?1:0)+(quick?1:0),ks=api.mix(Object.keys(RW)).slice(0,3),tier=ks.map((_,i)=>i<up?1:0);let done=0;
-  panel(`${api.verdict(true,quick?'Quick! A better reward':W.row>1?W.row+' in a row':'')}<p>${esc(q.why)}</p><h2 style="font-size:21px;margin:12px 0 0">Choose your reward</h2><div class="rw">${ks.map((k,i)=>`<button data-rw="${i}" class="${tier[i]?'r2':''}"><svg viewBox="0 0 46 46" aria-hidden="true">${RW[k][3]}</svg><span><b>${RW[k][0](tier[i])}</b><small>${RW[k][1]}</small></span></button>`).join('')}</div>`,()=>{});
+  const up=(W.row>=3?1:0)+(W.row>=5?1:0)+(W.row>=7?1:0)+(quick?1:0),ks=api.mix(Object.keys(RW)).slice(0,3),tier=ks.map((_,i)=>i<up?1:0);let done=0;
+  panel(`${api.verdict(true,[quick?'Quick!':'',W.row>1?W.row+' in a row':'',up?'Better rewards':''].filter(Boolean).join(' '))}<p>${esc(q.why)}</p>${api.bmw(q.src)}<h2 style="font-size:21px;margin:12px 0 0">Choose your reward</h2><div class="rw">${ks.map((k,i)=>`<button data-rw="${i}" class="${tier[i]?'r2':''}"><svg viewBox="0 0 46 46" aria-hidden="true">${RW[k][3]}</svg><span><b>${RW[k][0](tier[i])}</b><small>${RW[k][1]}</small></span></button>`).join('')}</div>`,()=>{});
   const p=$('qmsg'),go=p.querySelector('.big');go.hidden=true;p.querySelectorAll('[data-rw]').forEach(b=>b.onclick=e=>{e.stopPropagation();if(done)return;done=1;const i=+b.dataset.rw;RW[ks[i]][2](tier[i]);api.save();api.fx(tier[i]?'chest':'acorn');hud();go.click()});
 }
 function panel(html,then,btn='Go on'){
