@@ -66,19 +66,19 @@ $('asheet').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)r
 A.bar=html=>{$('abar').innerHTML=html};$('abar').onclick=e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled){api.fx('tap');game.panel(b.dataset.a,b.dataset.v,b)}};
 A.top=html=>{if($('apills').dataset.h!=html){$('apills').dataset.h=html;$('apills').innerHTML=html}};$('apills').onclick=e=>{const b=e.target.closest('[data-a]');if(b){api.fx('tap');game.panel(b.dataset.a,b.dataset.v,b)}};
 let tt=0;A.toast=(t,ms=2600)=>{const e=$('atoast');e.textContent=t;e.hidden=!t;$('say').textContent=t;clearTimeout(tt);if(t)tt=setTimeout(()=>e.hidden=true,ms)};
-/* questions: n of them, or until `need` are right. each(ok,streak,k) says what an answer earned */
+/* questions: n of them, or until `need` are right, or `free` for as many as you like, each paying as it goes. each(ok,streak,k) says what an answer earned */
 A.ask=o=>{
-  const qs=api.qs(o.need?o.need*3+6:o.n),res={right:0,asked:0,streak:0,best:0};let i=0,q=null,shown=false,t0=0;
-  const bar=()=>o.need?`<div class="aq0">${Array.from({length:o.of||o.need},(_,k)=>`<i class="${k<(o.of?o.of-o.need:0)+res.right?'y':''}"></i>`).join('')}</div>`:`<div class="aq0">${Array.from({length:o.n},(_,k)=>`<i class="${k<res.log?.length?(res.log[k]?'y':'n'):''}"></i>`).join('')}</div>`;res.log=[];
-  const over=()=>o.need?res.right>=o.need:res.asked>=o.n;
+  let qs=api.qs(o.need?o.need*3+6:o.free?12:o.n),res={right:0,asked:0,streak:0,best:0};let i=0,q=null,shown=false,t0=0;
+  const bar=()=>o.free||o.need==1&&!o.of?'<div class="aq0"></div>':o.need?`<div class="aq0">${Array.from({length:o.of||o.need},(_,k)=>`<i class="${k<(o.of?o.of-o.need:0)+res.right?'y':''}"></i>`).join('')}</div>`:`<div class="aq0">${Array.from({length:o.n},(_,k)=>`<i class="${k<res.log?.length?(res.log[k]?'y':'n'):''}"></i>`).join('')}</div>`;res.log=[];
+  const over=()=>o.free?false:o.need?res.right>=o.need:res.asked>=o.n;
   const finish=()=>{asking=null;A.close();o.done?.(res)};
-  const show=()=>{q=api.deal(qs[i++%qs.length]);shown=false;A.sheet(`<p class="aqt">${esc(o.title)}${res.streak>1?`<b>${res.streak} in a row</b>`:''}</p>${bar()}<h2 class="aqq">${api.bm(q.src)}${esc(q.q)}</h2>${api.kid()&&api.speak?'<button class="plain" data-a="say" style="margin:0 0 10px">Read it to me</button>':''}<div class="aqo">${q.opts.map((x,k)=>`<button data-a="o${k}">${esc(x)}</button>`).join('')}</div><div id="aqr" role="status"></div>`);$('asheet').className='ask';asking=me;t0=performance.now();$('say').textContent=q.q};
+  const show=()=>{if(i&&i%qs.length==0&&(o.free||o.need)){const m=api.qs(12);if(m.length)qs=m;i=0}q=api.deal(qs[i++%qs.length]);shown=false;A.sheet(`<p class="aqt">${esc(o.title)}${res.streak>1?`<b>${res.streak} in a row</b>`:''}</p>${bar()}<h2 class="aqq">${api.bm(q.src)}${esc(q.q)}</h2>${api.kid()&&api.speak?'<button class="plain" data-a="say" style="margin:0 0 10px">Read it to me</button>':''}<div class="aqo">${q.opts.map((x,k)=>`<button data-a="o${k}">${esc(x)}</button>`).join('')}</div><div id="aqr" role="status"></div>`);$('asheet').className='ask';asking=me;t0=performance.now();$('say').textContent=q.q};
   const me={res,keep:o.keep,done:(r,left)=>o.done?.(r,left),tap(k){
-    if(k=='say'){api.speak(q.q+'. '+q.opts.join('. '));return true}if(k=='anx'){over()?finish():show();return true}
+    if(k=='say'){api.speak(q.q+'. '+q.opts.join('. '));return true}if(k=='afin'){finish();return true}if(k=='anx'){over()?finish():show();return true}
     if(k[0]!='o'||shown)return false;shown=true;const ok=q.opts[+k.slice(1)]===q.right;res.asked++;res.log.push(ok);if(ok){res.right++;res.streak++;res.best=Math.max(res.best,res.streak)}else res.streak=0;const ms=performance.now()-t0,quick=ok&&api.fast(q,ms);res.fast=quick;if(quick)res.quick=(res.quick||0)+1;api.record(q.src,ok,ms);
     document.querySelectorAll('#asheet .aqo button').forEach((b,j)=>{b.disabled=true;b.className=q.opts[j]===q.right?'good':j==+k.slice(1)?'bad':'dim'});const got=o.each?.(ok,res.streak,res)||'';
     document.querySelector('#asheet .aq0')?.replaceWith(document.createRange().createContextualFragment(bar()));
-    $('aqr').innerHTML=`${api.verdict(ok,quick?'Quick! Bonus earned':'')}${got?`<p class="agot">${got}</p>`:''}${ok?'':`<p style="font-weight:800">The right answer is: ${esc(q.right)}</p>`}<p>${esc(q.why||'')}</p><button class="big" data-a="anx" style="width:100%;margin-top:12px">${over()?o.end||'Done':'Next question'}</button>`;$('aqr').querySelector('button').focus({preventScroll:true});$('aqr').scrollIntoView({block:'end'});return true}};
+    $('aqr').innerHTML=`${api.verdict(ok,quick?'Quick! Bonus earned':'')}${got?`<p class="agot">${got}</p>`:''}${ok?'':`<p style="font-weight:800">The right answer is: ${esc(q.right)}</p>`}<p>${esc(q.why||'')}</p><button class="big" data-a="anx" style="width:100%;margin-top:12px">${over()?o.end||'Done':o.need&&!ok?'Try another one':'Next question'}</button>${o.free?'<button class="plain" data-a="afin" style="width:100%;margin-top:10px">Stop here</button>':''}`;if(api.guessing(ok))api.cool($('aqr').querySelector('.big'));$('aqr').querySelector('button').focus({preventScroll:true});$('aqr').scrollIntoView({block:'end'});return true}};
   if(!qs.length){A.toast('No questions are loaded. Pick some from the Quest tab.');return}show();
 };
 A.asking=()=>!!asking;

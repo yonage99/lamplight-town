@@ -551,8 +551,8 @@ function settle(ok,at){
   const ms=(W.qT||0)*1000,quick=ok&&api.fast(q,ms);api.record(q.src,ok,ms);W.asks++;W.row=ok?(W.row||0)+1:0;
   if(ok){W.good++;bump('right');W.mp=Math.min(100,W.mp+50);W.hp=Math.min(W.st.hp,W.hp+W.st.hp*W.st.wise);gainXp((14+W.L*3)*W.st.xp);W.coins+=3+W.L;puff(at.x,at.y,26,'#ffe08a',240)}else puff(at.x,at.y,14,'#7a80b8');
   ask(null);f.vx=0;f.vy=Math.max(0,f.vy);f.atk=0;
-  if(ok)return reward(q,quick),hud(),ok;
-  panel(`${api.verdict(ok)}${ok?'':`<p style="font-weight:800">The right ${q.seq?'order':'answer'} is: ${esc(q.right)}</p>`}<p>${esc(q.why)}</p>${ok?'<small>Health and magic restored</small>':''}`,()=>{});
+  if(ok)return api.guessing(true),reward(q,quick),hud(),ok;
+  panel(`${api.verdict(ok)}${ok?'':`<p style="font-weight:800">The right ${q.seq?'order':'answer'} is: ${esc(q.right)}</p>`}<p>${esc(q.why)}</p>`,()=>{});if(api.guessing(false))api.cool($('qmsg').querySelector('.big'));
   hud();return ok;
 }
 // a right answer earns a choice of three rewards. A run of right answers, or a quick one, brings better ones
