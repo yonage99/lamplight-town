@@ -724,7 +724,7 @@ function start(id,stage,from){
   loadPics();key={};acc=0;last=0;run=true;$('qmsg').hidden=true;$('qtip').hidden=true;ask(null);size();hud();requestAnimationFrame(frame);
   const r=R(),k='i'+id;if(!from&&stage==1&&!r.seen[k]){r.seen[k]=1;api.save();const how=!r.seen.how;r.seen.how=1;talk(RPG.intro[id].map(s=>['Wren',s]),()=>{if(how)panel(`<h2>How to fight</h2><p><b>Hit</b> to swing, or hold it and let go for a charged blow. Green is your stamina, so don't just hammer away.</p><p><b>Guard</b> while standing still. Raise it at the last moment for a perfect guard. While moving, the same button rolls.</p><p>Every monster has a weakness. Watch what your hits say, and switch weapons with <b>Swap</b>.</p>`,()=>{})})}
 }
-const release=()=>{held.clear();for(const k in key)key[k]=false;$('qpad').querySelectorAll('.dn').forEach(b=>b.classList.remove('dn'))};
+const release=()=>{held.clear();for(const k in key)key[k]=false;document.querySelectorAll('#qpad .dn,#qx .dn').forEach(b=>b.classList.remove('dn'))};
 function stop(){run=false;key={};$('qshop').hidden=true;$('qtip').hidden=true;if(W){W.stand=null;ask(null)}api.leave()}
 const press=(k,on)=>{if(on&&!key[k]&&W&&!W.hold){if(k=='j')W.fox.buf=.13;if(k=='a'){W.fox.hold=0;W.fox.full=0;swing()}if(k=='m')cast();if(k=='s')swapW();if(k=='t')gadget()}const was=key[k];key[k]=on;if(on&&!was&&k=='d'&&W&&!W.hold)defend();if(!on&&was&&k=='a'&&W&&!W.hold){const f=W.fox;if(f.full&&!(f.atk>0))heavy();f.full=0;f.hold=0}};
 function swapW(){const r=R(),f=W.fox;if(!r.w2||W.over||f.atk>0)return;[r.w,r.w2]=[r.w2,r.w];const hp=W.hp/W.st.hp;W.st=stats();W.hp=hp*W.st.hp;W.stm=Math.min(W.stm,W.st.st);say(f.x,f.y-76,RPG.weapons[r.w][0],'#ffe08a',1,16);api.fx('page');gfx?.regear?.();hud();api.save()}
@@ -732,12 +732,12 @@ const KEYS={q:'s',e:'t',ArrowLeft:'l',ArrowRight:'r',ArrowUp:'j',' ':'j',a:'l',d
 addEventListener('keydown',e=>{if(!run||W.hold)return;const k=KEYS[e.key]||KEYS[e.key.toLowerCase()];if(k){e.preventDefault();if(!e.repeat)press(k,true)}});
 addEventListener('keyup',e=>{const k=KEYS[e.key]||KEYS[e.key.toLowerCase()];if(k&&run)press(k,false)});
 // thumbs: several at once, and they may slide from one arrow to the other
-const pad=$('qpad'), held=new Map(), upd=()=>{const on=new Set(held.values());for(const k of['l','r','j','a','m','d','s','t'])if(!!key[k]!=on.has(k))press(k,on.has(k));pad.querySelectorAll('button').forEach(b=>b.classList.toggle('dn',on.has(b.dataset.k)))};
-const at=e=>document.elementFromPoint(e.clientX,e.clientY)?.closest?.('#qpad button')?.dataset.k;
-pad.addEventListener('pointerdown',e=>{const k=at(e);if(!k||!run)return;e.preventDefault();e.target.releasePointerCapture?.(e.pointerId);held.set(e.pointerId,k);upd()});
+const pad=$('qpad'), held=new Map(), upd=()=>{const on=new Set(held.values());for(const k of['l','r','j','a','m','d','s','t'])if(!!key[k]!=on.has(k))press(k,on.has(k));document.querySelectorAll('#qpad button,#qx button').forEach(b=>b.classList.toggle('dn',on.has(b.dataset.k)))};
+const at=e=>document.elementFromPoint(e.clientX,e.clientY)?.closest?.('#qpad button,#qx button')?.dataset.k;
+for(const pd of[pad,$('qx')])pd.addEventListener('pointerdown',e=>{const k=at(e);if(!k||!run)return;e.preventDefault();e.target.releasePointerCapture?.(e.pointerId);held.set(e.pointerId,k);upd()});
 addEventListener('pointermove',e=>{if(!held.has(e.pointerId))return;const k=at(e);if(k&&k!=held.get(e.pointerId)){held.set(e.pointerId,k);upd()}});
 for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{if(held.delete(e.pointerId))upd()});
-pad.addEventListener('contextmenu',e=>e.preventDefault());
+for(const pd of[pad,$('qx')])pd.addEventListener('contextmenu',e=>e.preventDefault());
 function pause(){
   if(!W||!run||!$('qmsg').hidden)return;
   panel(`<h2>Paused</h2><div class="tg"><button data-sw="music">Music: ${api.set('music')?'on':'off'}</button><button data-sw="snd">Sounds: ${api.set('snd')?'on':'off'}</button></div>`,()=>{},'Keep playing');

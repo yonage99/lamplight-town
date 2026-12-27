@@ -157,14 +157,14 @@ svg{display:block;max-width:100%}
 #qask,#qmsg{position:absolute;left:12px;right:12px;margin:auto;max-width:520px;background:var(--paper);border-radius:22px;padding:14px 16px;z-index:3}
 #qask{top:86px;font-size:16px;line-height:1.25}#qask>b{display:block;font:400 20px/1.2 "Young Serif",Georgia,serif;margin-bottom:9px}#qask div{display:flex;gap:9px;align-items:center;font-weight:700;margin-top:6px}#qask i{flex:none;width:26px;height:26px;border-radius:9px;color:#fff;font-style:normal;font-weight:800;display:grid;place-items:center}#qask small{display:block;margin-top:9px;font-size:14px}#qtry{display:flex;justify-content:space-between;gap:10px;font-weight:800;margin-bottom:2px}#qtry span{color:#a82612}#qask .did{opacity:.6}#qask .did i{background:#23803c!important}#qask .big{width:100%;margin-top:11px;min-height:48px;padding:9px}#qask .big:disabled{background:#8aa5a4;box-shadow:none}
 #qmsg{top:50%;transform:translateY(-50%);z-index:4;box-shadow:0 0 0 100vmax #0e1a33a6;padding:20px;max-height:92%;overflow:auto}#qmsg h2{font-size:26px;margin-bottom:8px}#qmsg p{margin-top:6px}#qmsg small{display:block;font-weight:800;font-size:15px;color:#8a4a00;margin-top:8px}#qmsg .big{width:100%;margin-top:16px}#qmsg:has(#qst)>.big{position:sticky;bottom:-20px;margin:16px -20px -20px;width:calc(100% + 40px);border-radius:0;min-height:50px;padding:10px;font-size:18px;background:var(--ink);box-shadow:none}#qst h2{margin-top:20px}#qst>h2:first-child{margin-top:0}#qst .hero{padding:0}#qst .hero img{width:96px!important;height:96px!important}#qst .hero h1{font-size:27px}#qst .lamps{margin:8px auto!important}#qst .note{padding:14px!important}#qst .note h2{margin:0}#qst .opt{background:#fff}#qst .it:not(.sel),#qst .sk:not(.on),#qst .note{background:var(--soft)}#qst .sk p,#qst .it p{margin-top:0}
-#qpad{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));touch-action:none}#qpad>div{display:flex;gap:9px}#qpad>div+div{display:grid;grid-template-columns:repeat(3,68px)}
-#qpad button{width:62px;height:84px;border-radius:24px;background:#fffdf8;display:grid;place-items:center;font-weight:800;font-size:16px;line-height:1.1;touch-action:none;box-shadow:0 5px 0 #0a2429;user-select:none;-webkit-user-select:none}#qpad>div+div button{width:68px;height:62px;border-radius:19px;font-size:15px;text-align:center}#qpad small{display:block;font-size:12px;font-weight:700;line-height:1}#qpad [data-k=s]{background:#e6dcc8}#qpad [data-k=t]{background:#c9e6c4}#qpad [data-k=a]{background:#ffd25e}#qpad [data-k=m]{background:#bcd9f5}
+#qpad{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));touch-action:none}#qpad>div{display:flex;gap:9px}#qpad>div+div{display:grid;grid-template-columns:repeat(2,80px)}#qpad [data-k=j]{grid-column:1/3}
+#qpad button{width:76px;height:92px;border-radius:24px;background:#fffdf8;display:grid;place-items:center;font-weight:800;font-size:16px;line-height:1.1;touch-action:none;box-shadow:0 5px 0 #0a2429;user-select:none;-webkit-user-select:none}#qpad>div+div button{width:100%;height:64px;border-radius:21px;font-size:17px;text-align:center}#qx{position:absolute;right:12px;bottom:10px;display:flex;gap:9px;touch-action:none}#qx button{width:72px;height:54px;border-radius:18px;background:#fffdf8f0;color:var(--ink);font-weight:800;font-size:15px;line-height:1.1;text-align:center;touch-action:none;box-shadow:0 4px 0 #0a2429aa;user-select:none;-webkit-user-select:none}#qx [data-k=s]{background:#e6dcc8}#qx [data-k=t]{background:#c9e6c4}#qx .dn{transform:translateY(3px);box-shadow:none;background:#ffe08a}#qx small{display:block;font-size:12px;font-weight:700;line-height:1}#qx span{pointer-events:none}#qpad small{display:block;font-size:12px;font-weight:700;line-height:1}#qpad [data-k=a]{background:#ffd25e}#qpad [data-k=m]{background:#bcd9f5}
 #qpad .dn{transform:translateY(4px);box-shadow:none;background:#ffe08a}#qpad [data-k=j]{background:var(--coral);color:#fff}#qpad [data-k=j].dn{background:#b03a28}#qpad *{pointer-events:auto}#qpad svg,#qpad span{pointer-events:none}
-@media(max-width:380px){#qpad{gap:6px;padding-inline:8px}#qpad>div{gap:7px}#qpad button{width:55px}#qpad>div+div{grid-template-columns:repeat(3,62px)}#qpad>div+div button{width:62px;font-size:14px}#qbars{padding-right:8px}}
-@media(max-height:500px){#qpad{position:absolute;inset:auto 0 0;z-index:2;opacity:.82;pointer-events:none}#qboss{top:12px;left:325px;right:120px;margin:0;max-width:260px}#qask{top:76px;max-width:min(60%,520px)}#qask>b{font-size:17px}}
+@media(max-width:380px){#qpad{gap:6px;padding-inline:8px}#qpad>div{gap:7px}#qpad button{width:66px}#qpad>div+div{grid-template-columns:repeat(2,72px)}#qbars{padding-right:8px}}
+@media(max-height:500px){#qx{right:194px;bottom:14px;opacity:.9}#qpad{position:absolute;inset:auto 0 0;z-index:2;opacity:.82;pointer-events:none}#qboss{top:12px;left:325px;right:120px;margin:0;max-width:260px}#qask{top:76px;max-width:min(60%,520px)}#qask>b{font-size:17px}}
 @media(min-aspect-ratio:6/5){#qask{right:auto;margin:0;width:42%;max-width:none}}
 @media(max-height:500px){#qask{max-width:none;padding:11px 13px;font-size:15px;line-height:1.2}#qask div{margin-top:5px}#qask small{display:none}}
-@media(hover:hover) and (pointer:fine) and (min-width:700px){#qpad>div+div{grid-template-columns:repeat(6,78px)}#qpad>div+div button{width:78px}#qpad button,#qpad>div+div button{height:50px}}
+@media(hover:hover) and (pointer:fine) and (min-width:700px){#qpad>div+div{grid-template-columns:repeat(3,84px)}#qpad [data-k=j]{grid-column:auto}#qpad button,#qpad>div+div button{height:50px}}
 .camp{display:grid;grid-template-columns:128px 1fr;gap:16px;align-items:center;background:linear-gradient(#2d3366,#c9707a);color:#fffdf8;border-radius:26px;padding:12px 18px 12px 8px;margin-top:14px}.camp>img{width:128px;height:128px}.camp h2{margin:0!important;font-size:26px;overflow-wrap:anywhere}.camp p{font-weight:700;font-size:15px;line-height:1.4}.camp .track{background:#ffffff40}.camp .track i{background:#ffd25e}
 .it{display:grid;grid-template-columns:66px 1fr auto;gap:12px;align-items:center;background:var(--paper);border-radius:20px;padding:10px 12px;margin-top:10px}.it.sel{background:#ffe9a3}.it>img{width:66px;height:66px;border-radius:15px;background:#e3f0ea}.it b{display:block;line-height:1.2}.it p{font-size:14px;line-height:1.3}.it small{font-size:14px;font-weight:800;color:#8a4a00;display:block}.it button{background:var(--ink);color:#fff;border-radius:14px;min-height:44px;padding:6px 13px;font-weight:800;font-size:15px;line-height:1.15}.it button:disabled{background:#c5d3cf;color:#41595d;cursor:default}.it button.buy:not(:disabled){background:var(--coral)}
 .slots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.slots label{font-weight:800;font-size:15px;display:block}.slots select{display:block;width:100%;margin-top:4px;min-height:48px;border-radius:14px;border:2px solid #12383e40;background:var(--paper);color:var(--ink);font:700 16px Nunito,system-ui,sans-serif;padding:0 9px}
@@ -181,8 +181,8 @@ svg{display:block;max-width:100%}
 <div id="qbars"><span id="qlv" aria-label="Level"></span><div class="bar2"><i id="qhpb"></i><span id="qhpt"></span></div><div class="bar2 m"><i id="qmpb"></i><span id="qmpt"></span></div><div class="bar2 x"><i id="qstb"></i></div></div>
 <div id="qside"><button id="qpause">Pause</button><button id="qbag">Bag</button><span><b id="qcoin">0</b> coins</span><span><b id="qac">0/3</b> acorns</span></div></div>
 <div id="qboss" hidden><span></span><div><i></i></div><div class="bp"><b id="qbpo"></b></div></div><div id="qtip" role="status" hidden></div>
-<button id="qshop" class="big" hidden>Enter store</button><div id="qask" hidden></div><div id="qmsg" hidden></div></div>
-<div id="qpad"><div><button data-k="l" aria-label="Left"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 9 15l10 10"/></svg></button><button data-k="r" aria-label="Right"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="m11 5 10 10-10 10"/></svg></button></div><div><button data-k="s"><span id="qsw">Swap</span></button><button data-k="t"><span id="qtl">Gadget</span></button><button data-k="m"><span id="qmg">Magic</span></button><button data-k="d"><span id="qdf">Guard</span></button><button data-k="a"><span>Hit</span></button><button data-k="j"><span>Jump</span></button></div></div>
+<div id="qx"><button data-k="t"><span id="qtl">Gadget</span></button><button data-k="s"><span id="qsw">Swap</span></button><button data-k="d"><span id="qdf">Guard</span></button></div><button id="qshop" class="big" hidden>Enter store</button><div id="qask" hidden></div><div id="qmsg" hidden></div></div>
+<div id="qpad"><div><button data-k="l" aria-label="Left"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 9 15l10 10"/></svg></button><button data-k="r" aria-label="Right"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="m11 5 10 10-10 10"/></svg></button></div><div><button data-k="m"><span id="qmg">Magic</span></button><button data-k="a"><span>Hit</span></button><button data-k="j"><span>Jump</span></button></div></div>
 </main>
 
 <main id="page" hidden>
@@ -194,7 +194,7 @@ svg{display:block;max-width:100%}
 .stack2{display:grid;gap:14px;margin-top:20px}
 .note{background:var(--paper);border-radius:18px;padding:14px 16px;margin-top:12px}.note b{font-weight:800;display:block;line-height:1.3}.note p{margin-top:5px}.note .ans{font-weight:700;color:#8a4a00}
 .field{width:100%;font-size:18px;border:3px solid var(--ink);border-radius:16px;background:#fff;padding:13px 15px;margin-top:18px}
-.tk{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.tk button{margin:0;background:var(--paper);border-radius:18px;padding:13px 14px;text-align:left;display:flex;flex-direction:column;justify-content:flex-start}.tk b{font:400 19px/1.2 "Young Serif",Georgia,serif}.tk small{font-size:14px;line-height:1.35;margin-top:4px;font-weight:600}.tck{display:flex;gap:12px;align-items:flex-start;margin-top:20px;font-weight:700;line-height:1.4}.tck input{width:26px;height:26px;flex:none;margin:0}select.field{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%2312383e' stroke-width='3'/%3E%3C/svg%3E") no-repeat right 16px center;padding-right:44px;color:var(--ink)}.mn{font:800 14px Nunito,system-ui,sans-serif;background:#ffe89a;border-radius:10px;padding:3px 9px;vertical-align:middle;white-space:nowrap}.say2{border-radius:14px;background:var(--soft);padding:10px 14px}.ws ol{padding-left:26px;margin:0}.ws>ol>li{margin-top:22px;font-weight:700}.ws li p{font-weight:600;margin-top:4px;overflow-wrap:anywhere}.ws .abc{list-style:upper-alpha}.ws .abc li{margin-top:6px;font-weight:600}.ws .ln{display:block;height:34px;border-bottom:2px solid #12383e66}.ws .bx{display:block;height:150px;border:2px solid #12383e66;border-radius:12px;margin-top:10px}.ws .mt{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}.ws .ky{color:#17652c;font-weight:800}
+#lbar{position:sticky;bottom:92px;z-index:6;background:#ffe2ab;border-radius:22px;padding:12px;margin-top:18px;box-shadow:0 4px 18px #12383e33}.tka{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.tka button{margin:0;background:var(--paper);border-radius:18px;padding:13px 14px;text-align:left;display:flex;flex-direction:column;justify-content:flex-start}.tka b{font:400 19px/1.2 "Young Serif",Georgia,serif}.tka small{font-size:14px;line-height:1.35;margin-top:4px;font-weight:600}.tck{display:flex;gap:12px;align-items:flex-start;margin-top:20px;font-weight:700;line-height:1.4}.tck input{width:26px;height:26px;flex:none;margin:0}select.field{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%2312383e' stroke-width='3'/%3E%3C/svg%3E") no-repeat right 16px center;padding-right:44px;color:var(--ink)}.mn{font:800 14px Nunito,system-ui,sans-serif;background:#ffe89a;border-radius:10px;padding:3px 9px;vertical-align:middle;white-space:nowrap}.say2{border-radius:14px;background:var(--soft);padding:10px 14px}.ws ol{padding-left:26px;margin:0}.ws>ol>li{margin-top:22px;font-weight:700}.ws li p{font-weight:600;margin-top:4px;overflow-wrap:anywhere}.ws .abc{list-style:upper-alpha}.ws .abc li{margin-top:6px;font-weight:600}.ws .ln{display:block;height:34px;border-bottom:2px solid #12383e66}.ws .bx{display:block;height:150px;border:2px solid #12383e66;border-radius:12px;margin-top:10px}.ws .mt{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}.ws .ky{color:#17652c;font-weight:800}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chips button{background:#fffdf8b8;border-radius:22px;padding:9px 15px;min-height:44px;font-weight:700;font-size:15px}.chips .sel{background:var(--ink);color:#fff}
 .small{font-size:15px;margin-top:14px}
 #body h2{font-size:26px;margin-top:32px}
@@ -406,7 +406,7 @@ async function profile(k){ // move between the grown-up's game and children's mo
   clearTimeout(timer);save();clearTimeout(timer);for(let i=0;busy&&i<40;i++)await new Promise(f=>setTimeout(f,100));if(ready)await push();
   sess++;unsub?.();unsub=null;const was=!!KID;KID=k;try{localStorage.setItem(BASE+'kid',k)}catch{}
   if(was!=!!k){KEY=BASE+(k?'k':'');ready=false;store=null;xdoc=null;S=empty();try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
-    X={};try{X=JSON.parse(localStorage.getItem(KEY+'x')||'{}')}catch{}shelveX();loadSets();aiOff=false;draft='';prepK='';tab='map';posted=''}
+    X={};try{X=JSON.parse(localStorage.getItem(KEY+'x')||'{}')}catch{}shelveX();loadSets();loadCQ();picked.clear();aiOff=false;draft='';prepK='';tab='map';posted=''}
   had=badges();nav();if(DB&&me)attach();
 }
 async function connect(){
@@ -684,11 +684,11 @@ function games(){
   g('sprint','math',5,'#7f9f5f','Math sprint','As many sums as you can in 60 seconds.',S.best?`Best is ${S.best}`:'One minute')+
   g('walk','home',5,'#c76f74',"Today's walk",'Ten questions from all over town, with the ones you missed mixed in.',S.walk==day()?'Done today':'Ready to play')+
   g('any','english',5,'#4c6f9b','The Great Library',WEB?'Find any subject in town and take its quiz.':'Claude writes a quiz on any subject.',WEB?`${TOPICS.length} subjects`:`${Object.values(LIBRARY).join('|').split('|').length} subjects, or your own`);
-  $('body').querySelector('.jump').insertAdjacentHTML('afterend',g('learn','world',5,'#6a5a94','Learn anything','Languages, AI, business, history, games, fitness, or whatever you type.',`${hubTopics().length} subjects, ${hubTopics().reduce((a,t)=>a+t.q.length,0)} questions`)+g('test','castle',5,'#4c6f9b','Tests','Driving test, first aid, SAT, LSAT, MCAT, Regents and many more.',`${TESTS.flatMap(x=>x[1]).length} tests`)+g('sign','sgroad',5,'#256582','Signs and symbols','Road signs, app buttons, laundry labels, Morse code and more.',`${learned(SIDE.sgmix.q)} of ${SIDE.sgmix.q.length} learned`)+g('kids','tree',5,'#7f9f5f',"Children's mode",'A gentler game with its own questions and its own hero.','Ages 5 to 12')+(WEB?'':g('teach','english',5,'#8a5a3c','For teachers','Lesson plans, textbooks, worksheets and videos, fitted to each child.','Prints to PDF')));
+  $('body').querySelector('.jump').insertAdjacentHTML('afterend',g('learn','world',5,'#6a5a94','Learn anything','Languages, AI, business, history, games, fitness, or whatever you type.',`${hubTopics().length} subjects, ${hubTopics().reduce((a,t)=>a+t.q.length,0)} questions`)+g('test','castle',5,'#4c6f9b','Tests','Driving test, first aid, SAT, LSAT, MCAT, Regents and many more.',`${TESTS.flatMap(x=>x[1]).length} tests`)+g('sign','sgroad',5,'#256582','Signs and symbols','Road signs, app buttons, laundry labels, Morse code and more.',`${learned(SIDE.sgmix.q)} of ${SIDE.sgmix.q.length} learned`)+g('kids','tree',5,'#7f9f5f',"Children's mode",'A gentler game with its own questions and its own hero.','Ages 5 to 12')+g('teach','english',5,'#8a5a3c','For teachers',WEB?'Load the RPG with your questions, then send your students the link.':'Lesson plans, textbooks, worksheets, videos and quests, fitted to each child.',WEB?'Free for students':'Prints to PDF'));
   $('body').insertAdjacentHTML('beforeend',`<h2>Torah</h2>`+g('torah','english',5,'#3a4f86','Beis Medrash','Tanakh, Gemara, halacha and more. Kept apart from everything else.',`${learned(TORAH.flatMap(t=>t.q))} of ${TORAH.flatMap(t=>t.q).length} learned`));
   show('page','games');
 }
-const PLAY={learn:()=>{hubQ='';hub()},lang:()=>roomPage('lang'),sign:()=>signs(),test:()=>room('test'),torah:()=>room('torah'),kids:()=>kidDoor(),teach:()=>teacher(),town,daily,run,year,sprint,walk,any:()=>library()};
+const PLAY={learn:()=>{hubQ='';hub()},lang:()=>roomPage('lang'),sign:()=>signs(),test:()=>room('test'),torah:()=>room('torah'),kids:()=>kidDoor(),teach:()=>WEB?loader():teacher(),town,daily,run,year,sprint,walk,any:()=>library()};
 
 /* ---------- lantern quest ---------- */
 // flips a switch, or just reads it
@@ -746,7 +746,7 @@ function camp(t=tab){
   const h=hero();if(!h.name)return create();tab=t;gifts();
   const st=quest.stats(),wait=RPG.quests.filter(q=>typeof h.qs[q[0]]=='number'&&(h.ct[q[4]]||0)-h.qs[q[0]]>=q[5]).length,pt=points(),nk=nextTrail();
   $('body').innerHTML=`<h1>Lantern Quest</h1><div class="camp"><img alt="" src="${quest.portrait('hero')}"><div><h2>${E(h.name)}</h2><p>Level ${h.lv}. ${h.coins.toLocaleString('en-US')} coins, ${h.ore} star iron</p><div class="track"><i style="width:${h.xp/quest.need(h.lv)*100}%"></i></div><p style="margin-top:7px">${st.hp} health, ${st.atk} attack, ${st.def} defence</p></div></div>
-  <button class="big" data-q="${nk}" style="width:100%;margin-top:16px;line-height:1.2">${Object.keys(S.q).length?'Continue':'Begin'}: ${E(trailName(nk))}</button>
+  <button class="big" data-q="${nk}" style="width:100%;margin-top:16px;line-height:1.2">${Object.keys(S.q).length?'Continue':'Begin'}: ${E(trailName(nk))}</button><button class="plain" data-cq="1" style="width:100%;margin-top:14px;line-height:1.3;overflow-wrap:anywhere">Questions: ${cqLine()}</button>
   <div class="chips">${[['map','Trails'],['load','Loadout'],['skills','Skills'+(pt?` (${pt})`:'')],['quests','Quests'+(wait?` (${wait})`:'')],['gear','Gear'],['forge','Forge'],['store','Store'],['guide','Field guide']].map(x=>`<button data-c="${x[0]}" class="${x[0]==t?'sel':''}">${x[1]}</button>`).join('')}</div><div id="cp"></div>`;
   $('cp').innerHTML=({map:worlds,quests,store:()=>`<h2>Marta's store</h2><p class="small" style="margin-top:4px">Every trail starts at a market street with her potions, an armoury, a forge and skill lessons. She waits before every boss too.</p><div class="note">${quest.shelf('buy')}</div>`,gear,forge:smithy,skills,guide,load:loadout}[t]||worlds)();
   inCamp=1;show('page','quest');
@@ -809,7 +809,7 @@ function smithy(){
   <h2>Gems</h2>${stock.length?stock.map(([k,t,n])=>`<div class="sk"><div><b style="display:flex;gap:9px;align-items:center"><i style="width:15px;height:15px;border-radius:4px;rotate:45deg;background:${RPG.gems[k][1]};box-shadow:0 0 0 1px #12383e66"></i>${RPG.gems[k][0]} ${t}, you have ${n}</b><p>${E(RPG.gems[k][2])}</p></div>${t<3?`<button data-gu="${k}:${t}" ${n<3?'disabled':''}>Join 3</button>`:''}</div>`).join(''):'<div class="note"><b>No gems yet</b><p>Captains, the ones that glow, drop them. So do chests behind rocks, wards and high ledges.</p></div>'}`;
 }
 function forge(id){
-  const c=fee(id),qs=unasked(everything().filter(quick),16);let i=0,hit=0;
+  const c=fee(id),own=CQ?cqAsk(16):[],qs=own.length?own:unasked(everything().filter(quick),16);let i=0,hit=0;
   const one=()=>{const q=quest.deal(qs,i++);
     (root?.el||$('body')).innerHTML=`<div class="hero"><img alt="" style="width:170px;height:170px" src="${quest.portrait(id)}"><h1>${hit?hit==1?'One strike in':'Two strikes in':'The metal is hot'}</h1></div><div class="lamps" style="max-width:150px;margin:14px auto">${[0,1,2].map(k=>`<i class="${k<hit?'y':''}"></i>`).join('')}</div><div class="note" style="padding:18px"><h2 style="margin:0;font-size:23px;line-height:1.2">${E(q.q)}</h2><div class="opts" id="opts">${q.opts.map((o,k)=>`<button class="opt" data-i="${k}">${E(o)}</button>`).join('')}</div><div id="out2"></div></div>`;
     root?$('qmsg').scrollTop=0:(inCamp=1,show('page'));$('opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const ok=q.opts[b.dataset.i]===q.right;[...$('opts').children].forEach((x,k)=>{x.disabled=true;x.classList.add(q.opts[k]===q.right?'good':x==b?'bad':'dim')});
@@ -853,19 +853,19 @@ function campTap(e){
   if(b=g('k')){const q=RPG.quests.find(q=>q[0]==b.dataset.k),v=h.qs[q[0]];if(typeof v!='number')h.qs[q[0]]=h.ct[q[4]]||0;else if((h.ct[q[4]]||0)-v>=q[5]){h.qs[q[0]]='d';h.coins+=q[6];if(q[7]&&!h.own.includes(q[7])){h.own.push(q[7]);if(q[7][0]=='p')h.pl[q[7]]=1}quest.gainXp(20+h.lv*14);tone(523,659,784,1047)}return again()}
 }
 async function go(k,from){if(!hero().name)return create();show('quest');if(!quest.is3d){$('qmsg').innerHTML='<h2>Lighting the lanterns</h2><p>One moment while the scenery is painted.</p>';$('qmsg').hidden=false;await Promise.race([load3d(),new Promise(r=>setTimeout(r,12000))]);if($('quest').hidden)return;$('qmsg').hidden=true}quest.start(k.slice(0,-1),+k.slice(-1),from)}
-function recordQ(q,ok){if(!q.id){gain(ok?10:2);save();sound.fx(ok?'yes':'no');return}const x=S.s[q.id]||[0,0,0];S.s[q.id]=[ok?Math.min(5,x[0]+1):0,dayNo(),x[2]+(ok?1:0)];gain(ok?10:2);save();sound.fx(ok?'yes':'no')}
+function recordQ(q,ok){cqMark(q,ok);if(!q.id){gain(ok?10:2);save();sound.fx(ok?'yes':'no');return}const x=S.s[q.id]||[0,0,0];S.s[q.id]=[ok?Math.min(5,x[0]+1):0,dayNo(),x[2]+(ok?1:0)];gain(ok?10:2);save();sound.fx(ok?'yes':'no')}
 const quest=makeQuest({verdict,districts:DISTRICTS,house,mix,esc:E,fx:sound.fx,music:sound.play,set:setting,hero,save:keep,
   look:()=>{const a=SCARF[S.look.s|0]||SCARF[0];return{scarf:[a[2],a[3]],hat:(HAT[S.look.h|0]||HAT[0])[2],n:[S.look.s,S.look.h]}},
-  kid:()=>KID,speak:canSpeak?speak:null,
-  questions:(id,n)=>{const q=unasked(bankOf(id).filter(quick),n);return KID?q.map((x,i)=>i%4==2?sum():x):q},
-  orders:id=>unasked(bankOf(id).filter(q=>q.k=='ord'),2),asked(q){const h=hero();if(q.id&&!h.asked.includes(q.id)){h.asked.push(q.id);keep()}},
+  kid:()=>KID||(CQ?.kid?1:0),speak:canSpeak?speak:null,
+  questions:(id,n)=>{if(CQ){const c=cqAsk(n);if(c.length)return c}const q=unasked(bankOf(id).filter(quick),n);return KID?q.map((x,i)=>i%4==2?sum():x):q},
+  orders:id=>CQ?cqAsk(2,q=>q.k=='ord'):unasked(bankOf(id).filter(q=>q.k=='ord'),2),asked(q){const h=hero();if(q.id&&!h.asked.includes(q.id)){h.asked.push(q.id);keep()}},
   record:recordQ,
   stand(k,el){root={k,el};prepK='';$('body').innerHTML='';el.onclick=campTap;camp()},leave(){root=null},
   done(x){const k=x.id+x.stage,was=S.q[k]||0,h=hero();S.q[k]=Math.max(was,x.stars);gain(x.stars*10);keep();const d=DISTRICTS.findIndex(y=>y.id==x.id),nx=x.stage<3?x.id+(x.stage+1):DISTRICTS[d+1]?DISTRICTS[d+1].id+1:'';
     const b=20+x.L*8,prize=mix([['coins',b],['coins',b*3],['treat',h.p]]),fin=x.id=='garden'&&x.stage==3;
     $('body').innerHTML=`<div class="hero"><img alt="" style="width:200px;height:200px" src="${quest.portrait('hero')}"><h1>${fin?'Keeper of the Lamps':x.stage==3?RPG.boss[x.id].n+' remembers':'Home before dark'}</h1><div style="display:grid;justify-items:center;margin-top:12px">${starRow(x.stars,42)}</div></div>
     <div class="nums"><div><b>${x.good}/${x.asks}</b>answered right</div><div><b>${x.kills}</b>monsters</div><div><b>${x.coins}</b>coins</div></div>${x.lv>x.lv0?`<div class="tell">${E(h.name)} reached level ${x.lv}</div>`:''}${x.clean?'<div class="tell">Not a scratch on you</div>':''}${x.lv>x.lv0?`<button class="plain" data-c="skills" style="width:100%;margin-top:12px">Spend your skill points</button>`:''}${gifts().map(k=>`<div class="tell">New gadget: ${RPG.tools[k][0]}. ${RPG.tools[k][3]}</div>`).join('')}${x.loot.ore||x.loot.gems.length?`<div class="tell">Found ${[x.loot.ore?x.loot.ore+' star iron':'',...x.loot.gems.map(g=>`${RPG.gems[g[0]][0]} ${g[1]}`)].filter(Boolean).join(', ')}</div>`:''}${x.gifts.map(g=>`<div class="it sel"><img alt="" src="${g[0]=='c'?'':quest.portrait(g)}" ${g[0]=='c'?'hidden':''}>${g[0]=='c'?charm(g):''}<div><b>${E(KIND2[g[0]][g][0])}</b><p>${E(KIND2[g[0]][g].at(-1))}</p></div><button data-e2="${g}">Use</button></div>`).join('')}${fresh()}
-    <div class="note" id="tre"><b>Pick one chest</b><div class="shop">${[0,1,2].map(i=>`<button data-pz="${i}" aria-label="Chest ${i+1}" style="background:#e3f0ea"><svg viewBox="0 0 60 50" aria-hidden="true"><rect x="8" y="24" width="44" height="22" rx="4" fill="#a8643c"/><path d="M8 24q0-16 14-16h16q14 0 14 16z" fill="#c07a4a"/><path d="M8 22h44v5H8z" fill="#f2c24b"/><rect x="25" y="19" width="10" height="13" rx="3" fill="#ffd25e"/></svg></button>`).join('')}</div></div>
+    ${CQ?.qs?`<div class="note"><b>${E(CQ.title)}</b><p>${cqDone()==CQ.qs.length?'You have learned every question. Well done!':`${cqDone()} of ${CQ.qs.length} questions learned.`}</p><button type="button" class="plain" data-cr="1" style="margin-top:10px">See my results</button></div>`:''}<div class="note" id="tre"><b>Pick one chest</b><div class="shop">${[0,1,2].map(i=>`<button data-pz="${i}" aria-label="Chest ${i+1}" style="background:#e3f0ea"><svg viewBox="0 0 60 50" aria-hidden="true"><rect x="8" y="24" width="44" height="22" rx="4" fill="#a8643c"/><path d="M8 24q0-16 14-16h16q14 0 14 16z" fill="#c07a4a"/><path d="M8 22h44v5H8z" fill="#f2c24b"/><rect x="25" y="19" width="10" height="13" rx="3" fill="#ffd25e"/></svg></button>`).join('')}</div></div>
     ${nx?`<button class="big" data-q="${nx}" style="width:100%;margin-top:16px">${x.stage==2?'Face '+RPG.boss[x.id].n:x.stage==3?'On to '+E(DISTRICTS[d+1].name):'Next trail'}</button>`:''}<button class="plain" data-c="gear" style="width:100%;margin-top:14px">Back to camp</button><button class="plain" data-q="${k}" style="width:100%;margin-top:14px">Play this one again</button>`;inCamp=1;show('page');
     $('tre').onclick=e=>{const c=e.target.closest('[data-pz]');if(!c)return;e.stopPropagation();const p=prize[c.dataset.pz];$('tre').onclick=null;if(p[0]=='coins')h.coins+=p[1];else if((h.pl[p[1]]||1)<10)h.pl[p[1]]=(h.pl[p[1]]||1)+1;else h.coins+=b;keep();tone(523,659,784);$('tre').innerHTML=`<b>${p[0]=='coins'?p[1]+' coins':'A treat for '+E(RPG.pets[p[1]][0])}</b><p>${p[0]=='coins'?'Heavy little bag.':'One level up, and one very happy pet.'}</p>`};
     $('body').querySelectorAll('[data-e2]').forEach(b=>b.onclick=()=>{const g=b.dataset.e2;h[g[0]]=g;b.disabled=true;b.textContent='In use';keep();tone(659)})}});
@@ -897,13 +897,13 @@ function storeSets(){sets.sort((a,b)=>b.at-a.at);const kept=[];let na=0,nt=0;for
 function mergeSets(a){const good=x=>x&&typeof x.id=='string'&&typeof x.title=='string'&&Array.isArray(x.qs);const cloud=a.filter(good),have=new Set(cloud.map(x=>x.id));for(const x of sets)if(!have.has(x.id)&&lists())DB.doc(lists()+x.id).set(JSON.parse(JSON.stringify(x))).catch(()=>{});for(const x of cloud)if(!sets.find(y=>y.id==x.id))sets.push(JSON.parse(JSON.stringify(x)));storeSets()}
 function addSet(x){sets.push(x);storeSets();if(lists())DB.doc(lists()+x.id).set(JSON.parse(JSON.stringify(x))).catch(()=>{})}
 function keepSet(g){const x=sets.find(x=>x.id==g.set);if(x){x.best=Math.max(x.best||0,g.got);storeSets();if(lists())DB.doc(lists()+x.id).set(JSON.parse(JSON.stringify(x))).catch(()=>{})}}
-const mySets=rm=>sets.filter(x=>!isT(x)&&((x.room||'')==rm||(!rm&&!['torah','kid'].includes(x.room))));
+const mySets=rm=>sets.filter(x=>!isT(x)&&!x.quest&&((x.room||'')==rm||(!rm&&!['torah','kid'].includes(x.room))));
 const setRow=x=>`<div class="sets"><button type="button" data-set="${x.id}">${E(x.title)}<small>${x.book?`Textbook, ${x.book.chapters.filter(c=>c.read).length} of ${x.book.chapters.length} chapters read`:x.draw?'Picture':x.lesson?'Lesson':`${x.qs.length} questions${x.best!=null?`, best ${x.best}`:''}`}</small></button><button type="button" data-del="${x.id}" aria-label="Remove ${E(x.title)}">✕</button></div>`;
 const setRows=rm=>mySets(rm).map(setRow).join('');
 let sureDel='';
 function setTap(e,again){
   const p=e.target.closest('[data-set]'),d=e.target.closest('[data-del]');
-  if(p){const x=sets.find(x=>x.id==p.dataset.set);if(x?.plan)showPlan(x);else if(x?.sheet)showSheet(x);else if(x?.book)showBook(x);else if(x?.draw)showDraw(x);else if(x?.lesson)showLesson(x);else if(x)start(x.title,mix(x.qs),{own:1,set:x.id,room:x.room||'',make:x.make||{subj:x.title,room:x.room},teach:x.teach});return true}
+  if(p){const x=sets.find(x=>x.id==p.dataset.set);if(x?.quest)showQuest(x);else if(x?.plan)showPlan(x);else if(x?.sheet)showSheet(x);else if(x?.book)showBook(x);else if(x?.draw)showDraw(x);else if(x?.lesson)showLesson(x);else if(x)start(x.title,mix(x.qs),{own:1,set:x.id,room:x.room||'',make:x.make||{subj:x.title,room:x.room},teach:x.teach});return true}
   if(d){if(sureDel!=d.dataset.del){sureDel=d.dataset.del;d.textContent='Sure?';return true}const gone=sets.find(x=>x.id==sureDel);if(lists()&&(gone?.book||gone?.lesson))for(const k of gone.lesson?['l']:gone.book.chapters.map((_,i)=>i))DB.doc('data/users/'+me+'/lists/pics/'+sureDel+'-'+k).delete().catch(()=>{});sets=sets.filter(x=>x.id!=sureDel);if(lists())DB.doc(lists()+sureDel).delete().catch(()=>{});sureDel='';storeSets();again();return true}
 }
 
@@ -1054,7 +1054,7 @@ function hub(){
   <form id="hf"><input class="field" id="hq" maxlength="120" aria-label="What do you want to learn?" placeholder="What do you want to learn?" autocomplete="off" value="${E(hubQ)}"></form><div id="hr"></div>
   <div id="hm"><button class="big" id="hs" style="width:100%;margin-top:16px">Surprise me</button><button class="plain" id="hx" style="width:100%;margin-top:14px">Put two subjects together</button>${WEB?'':'<button class="plain" id="hd" style="width:100%;margin-top:14px">Draw me a picture</button>'}
   ${HUB.map(([k,t,d,art,bg])=>`<button class="game" data-rm="${k}"><span class="pic" style="background:${bg};margin:0">${house(HUBART[k],5)}</span><span style="margin:0"><b>${t}</b><span>${d}</span><i>${ROOM[k].length} ready to play</i></span></button>`).join('')}
-  <h2>More to explore</h2><div class="chips"><button data-go2="sign">Signs and symbols</button><button data-go2="test">Tests</button><button data-go2="town">Lamplight Town</button><button data-go2="lib">The Great Library</button><button data-go2="bk">Textbooks</button>${WEB?'':'<button data-go2="tc">For teachers</button>'}</div></div>`;
+  <h2>More to explore</h2><div class="chips"><button data-go2="sign">Signs and symbols</button><button data-go2="test">Tests</button><button data-go2="town">Lamplight Town</button><button data-go2="lib">The Great Library</button><button data-go2="bk">Textbooks</button><button data-go2="tc">For teachers</button></div></div>`;
   show('page','games');
   const draw=()=>{hubQ=$('hq').value;const q=hubQ.trim(),l=q.toLowerCase();$('hm').hidden=!!q;
     if(!q){$('hr').innerHTML='';return}
@@ -1063,7 +1063,7 @@ function hub(){
   draw();$('hq').oninput=draw;$('hf').onsubmit=e=>{e.preventDefault();const b=$('hr').querySelector('button');if(b)b.click()};
   $('hs').onclick=()=>playMix('surprise');$('hx').onclick=()=>mixPage();if($('hd'))$('hd').onclick=()=>drawPage();
   $('body').onclick=e=>{if(!$('hq'))return;const b=e.target.closest('[data-tp],[data-rm],[data-teach],[data-dw],[data-bk],[data-quiz],[data-p2],[data-go2]');if(!b)return;const d=b.dataset,q=hubQ.trim();
-    if(d.tp)openTopic(d.tp);else if(d.rm)roomPage(d.rm);else if(d.teach)writeLesson({subj:q});else if(d.dw)drawNew(q);else if(d.bk)openBook({subj:q});else if(d.quiz)writeQuiz({room:'',subj:q,secs:[],sel:[],want:'',avoid:'',n:{mc:10,tf:0,ord:0,mat:0}});else if(d.p2)visit(d.p2);else({sign:signs,test:()=>room('test'),town,lib:library,tc:()=>teacher(),bk:()=>{shelf='book';library()}})[d.go2]()};
+    if(d.tp)openTopic(d.tp);else if(d.rm)roomPage(d.rm);else if(d.teach)writeLesson({subj:q});else if(d.dw)drawNew(q);else if(d.bk)openBook({subj:q});else if(d.quiz)writeQuiz({room:'',subj:q,secs:[],sel:[],want:'',avoid:'',n:{mc:10,tf:0,ord:0,mat:0}});else if(d.p2)visit(d.p2);else({sign:signs,test:()=>room('test'),town,lib:library,tc:()=>WEB?loader():teacher(),bk:()=>{shelf='book';library()}})[d.go2]()};
 }
 function roomPage(k){
   const h=HUB.find(x=>x[0]==k);place=()=>roomPage(k);
@@ -1183,12 +1183,12 @@ async function chapter(x,i,back){
   if(!ch.read){ch.read=1;saveSet(x)}
   $('body').innerHTML=`<p style="font-weight:800">${E(Up(x.title))}, chapter ${i+1} of ${b.chapters.length}</p><h1 style="overflow-wrap:anywhere">${E(ch.title)}</h1><button class="big" id="wv" style="width:100%;margin-top:14px">Watch as a video</button><div class="read">${o.sections.map(s=>`${s.head?`<h2>${E(s.head)}</h2>`:''}${ps(s.text)}`).join('')}${o.example?`<h2>Example</h2>${ps(o.example)}`:''}</div>
   ${o.terms.length?`<div class="note"><b>Words to know</b><dl>${o.terms.map(t=>`<dt>${E(t[0])}</dt><dd>${E(t[1])}</dd>`).join('')}</dl></div>`:''}${o.sum.length?`<div class="note" style="background:#ffe89a"><b>Remember</b><ul>${o.sum.map(t=>`<li>${E(t)}</li>`).join('')}</ul></div>`:''}
-  <button class="big" id="qm" style="width:100%;margin-top:18px">Quiz me on this chapter</button>${KID?'':wide('ws','Make a worksheet')+wide('pdf','Save this chapter as a PDF')+'<p class="small" id="pmsg" role="status" style="margin-top:8px"></p>'+(x.teach?changeBox('chapter',x,i):'')}${nx?`<button class="plain" id="nx" style="width:100%;margin-top:14px;overflow-wrap:anywhere">Next: ${E(nx.title)}</button>`:''}<button class="plain" id="bt" style="width:100%;margin-top:14px">All chapters</button><p class="small">${x.room=='torah'?'Claude can make mistakes, in Torah as well. Check each source inside, and ask your rav before acting on a halacha.':'Claude can make mistakes, so double-check anything important.'}</p>`;
+  <button class="big" id="qm" style="width:100%;margin-top:18px">Quiz me on this chapter</button>${KID?'':wide('mq','Play it as a Lantern Quest')+wide('ws','Make a worksheet')+wide('pdf','Save this chapter as a PDF')+'<p class="small" id="pmsg" role="status" style="margin-top:8px"></p>'+(x.teach?changeBox('chapter',x,i):'')}${nx?`<button class="plain" id="nx" style="width:100%;margin-top:14px;overflow-wrap:anywhere">Next: ${E(nx.title)}</button>`:''}<button class="plain" id="bt" style="width:100%;margin-top:14px">All chapters</button><p class="small">${x.room=='torah'?'Claude can make mistakes, in Torah as well. Check each source inside, and ask your rav before acting on a halacha.':'Claude can make mistakes, so double-check anything important.'}</p>`;
   show('page',x.teach||x.room=='torah'?'games':'library');scrollTo(0,0);
   $('bt').onclick=()=>back();if(nx)$('nx').onclick=()=>chapter(x,i+1,back);
   const quiz=()=>{place=()=>chapter(x,i,back);writeQuiz({room:x.room,subj:`${x.title}: ${ch.title}`,secs:[],sel:[],teach:x.teach,want:('Only what this chapter teaches: '+o.sections.map(s=>s.head).join('; ')+'. Key points: '+o.sum.join(' ')).slice(0,1200),avoid:'',n:{mc:8,tf:2,ord:0,mat:0}})};
   $('qm').onclick=quiz;$('wv').onclick=()=>wordFilm(x,i,()=>chapter(x,i,back),quiz);
-  const again=()=>chapter(x,i,back);if($('ws')){$('ws').onclick=()=>sheetFrom(x,i,again);$('pdf').onclick=()=>savePdf(x,i)}
+  const again=()=>chapter(x,i,back);if($('ws')){$('mq').onclick=()=>makeQuest1({subj:x.title,title:Up(x.title)+': '+ch.title,room:x.room,teach:x.teach?{...x.teach,notes:''}:undefined,n:12,src:bodyText(ch.body).slice(0,9000)},again);$('ws').onclick=()=>sheetFrom(x,i,again);$('pdf').onclick=()=>savePdf(x,i)}
   if($('chf'))wireChange(x,{get:()=>ch.body,set:v=>ch.body=v,shape:BODYSHAPE,read:readBody,edit:()=>editBody(x,i,again),refit:t=>remake(x,t,again)},again,i);
 }
 function sidePage(id){
@@ -1363,7 +1363,7 @@ async function wordFilm(x,i,back,quiz){
 /* ---------- for teachers: plans, textbooks, worksheets, videos and pictures, fitted to a class or to one child ---------- */
 const AGES=['4 to 6','6 to 8','8 to 10','10 to 12','12 to 14','14 to 18','Adults'], CHLEN=[180,300,450,600,750,850,850];
 const HELPS=['Short sentences','Step by step','Stories','Lots of pictures','Hands-on','Jokes','Extra practice','A challenge','Large print'];
-const TK=[['plan','Lesson plan','Timed steps, what to say, and ways to check they got it.'],['book','Textbook','Chapters to read, watch or print.'],['sheet','Worksheet','Questions with a separate answer key.'],['vid','Video','A narrated lesson with drawn pictures.'],['quiz','Quiz','For a phone, a tablet or the board.'],['pic','Picture','A drawing that explains it.'],['color','Coloring page','Black lines, ready to print.']];
+const TK=[['plan','Lesson plan','Timed steps, what to say, and ways to check they got it.'],['book','Textbook','Chapters to read, watch or print.'],['sheet','Worksheet','Questions with a separate answer key.'],['vid','Video','A narrated lesson with drawn pictures.'],['quest','Lantern Quest','The RPG, loaded with your questions, and a link to send your students.'],['quiz','Quiz','For a phone, a tablet or the board.'],['pic','Picture','A drawing that explains it.'],['color','Coloring page','Black lines, ready to print.']];
 let CLASS={list:[],at:0}, classAsked=0, tm={subj:'',age:2,who:'',torah:0,notes:'',min:45,n:10}, tfilter='', undoT=null, dl=null;
 try{const c=JSON.parse(localStorage.getItem('lamplight1class')||'null');if(c&&Array.isArray(c.list))CLASS=c}catch{}
 function storeClass(){CLASS.at=Date.now();try{localStorage.setItem('lamplight1class',JSON.stringify(CLASS))}catch{}if(DB&&me)DB.doc('data/users/'+me+'/class').set(JSON.parse(JSON.stringify(CLASS))).catch(()=>{})}
@@ -1447,27 +1447,27 @@ Reply with only JSON: ${BODYSHAPE} with ${x.teach&&x.teach.age<2?'3 or 4':'4 to 
 
 /* ---------- the teacher's desk ---------- */
 const isT=x=>x.teach||x.plan||x.sheet;
-const tkind=x=>x.plan?'Lesson plan':x.sheet?'Worksheet':x.book?'Textbook':x.lesson?'Video lesson':x.draw?(x.color?'Coloring page':'Picture'):'Quiz';
+const tkind=x=>x.quest?'Lantern Quest, '+x.qs.length+' questions':x.plan?'Lesson plan':x.sheet?'Worksheet':x.book?'Textbook':x.lesson?'Video lesson':x.draw?(x.color?'Coloring page':'Picture'):'Quiz';
 const tRow=x=>`<div class="sets"><button type="button" data-set="${x.id}">${E(Up(x.title))}<small>${tkind(x)}${whoName(x)?', for '+E(whoName(x)):''}</small></button><button type="button" data-del="${x.id}" aria-label="Remove ${E(x.title)}">✕</button></div>`;
 const wide=(id,t,c='plain',m=14)=>`<button type="button" class="${c}" id="${id}" style="width:100%;margin-top:${m}px;overflow-wrap:anywhere">${t}</button>`;
 const opts=(a,v)=>a.map((t,i)=>`<option value="${i}" ${i==v?'selected':''}>${E(t)}</option>`).join('');
 function teacher(msg=''){
   place=()=>teacher();askClass();if(tm.who&&!kid1(tm.who))tm.who='';if(tfilter&&!kid1(tfilter))tfilter='';
-  const s=kid1(tm.who),all=sets.filter(isT).filter(x=>!tfilter||x.teach?.who==tfilter),gen=all.filter(x=>x.room!='torah'),tor=all.filter(x=>x.room=='torah');
+  const s=kid1(tm.who),all=sets.filter(x=>isT(x)||x.quest).filter(x=>!tfilter||x.teach?.who==tfilter),gen=all.filter(x=>x.room!='torah'),tor=all.filter(x=>x.room=='torah');
   $('body').innerHTML=`<h1>For teachers</h1><p style="margin-top:8px">Say what you're teaching and who it's for. Then pick what to make.</p>
   <label class="lab" for="tq">What are you teaching?</label><input class="field" id="tq" maxlength="160" autocomplete="off" placeholder="For example, fractions" value="${E(tm.subj)}">
   <p class="lab" id="twl">Who is it for?</p><div class="chips" role="group" aria-labelledby="twl"><button type="button" data-wh="" class="${tm.who?'':'sel'}">Whole class</button>${CLASS.list.map(k=>`<button type="button" data-wh="${k.id}" class="${k.id==tm.who?'sel':''}">${E(k.name)}</button>`).join('')}<button type="button" data-wh="+">+ Add a student</button></div>
   ${s?`<div class="note"><b>${E(s.name)}</b><p>Ages ${AGES[s.age]}.${s.loves?` Learns through ${E(s.loves)}.`:''}</p><button type="button" class="plain" id="ted" style="margin-top:10px">Change ${E(s.name)}'s details</button></div>`:`<label class="lab" for="tage">Ages</label><select class="field" id="tage">${opts(AGES,tm.age)}</select>`}
   <p class="small" id="tmsg" role="status" style="color:#a02c1a;font-weight:800">${E(msg)}</p>
   ${wide('tall','Make the whole set','big',8)}<p class="small" style="margin-top:8px">A lesson plan, a textbook with its first chapter, a worksheet and a picture, all on the same subject.</p>
-  <h2>Or make one thing</h2><div class="tk">${TK.map(k=>`<button type="button" data-tk="${k[0]}"><b>${k[1]}</b><small>${k[2]}</small></button>`).join('')}</div>
+  <h2>Or make one thing</h2><div class="tka">${TK.map(k=>`<button type="button" data-tk="${k[0]}"><b>${k[1]}</b><small>${k[2]}</small></button>`).join('')}</div>
   <details class="adv" ${tm.torah||tm.notes?'open':''}><summary>Advanced options</summary>
   <label class="lab" for="tmin">Lesson length</label><select class="field" id="tmin">${[20,30,45,60,90].map(n=>`<option value="${n}" ${n==tm.min?'selected':''}>${n} minutes</option>`).join('')}</select>
   <label class="lab" for="tn">Questions on a worksheet</label><select class="field" id="tn">${[5,10,15,20].map(n=>`<option ${n==tm.n?'selected':''}>${n}</option>`).join('')}</select>
   <label class="lab" for="tnote">Your own notes or text to build on</label><textarea class="field" id="tnote" rows="5" maxlength="9000" placeholder="Paste your notes, a page from your unit, or what you want covered.">${E(tm.notes)}</textarea>
   <label class="tck"><input type="checkbox" id="ttor" ${tm.torah?'checked':''}> This is a Torah subject. Use only Orthodox sources, and keep it apart from the rest.</label>
   ${wide('tblank','Write a textbook myself')}</details>
-  <h2>My materials</h2>${CLASS.list.length&&sets.some(isT)?`<div class="chips"><button type="button" data-fl="" class="${tfilter?'':'sel'}">Everyone</button>${CLASS.list.map(k=>`<button type="button" data-fl="${k.id}" class="${k.id==tfilter?'sel':''}">${E(k.name)}</button>`).join('')}</div>`:''}
+  ${wide('tqown','Write RPG questions myself')}${wide('tqr','Pick ready-made RPG subjects')}<h2>My materials</h2>${CLASS.list.length&&sets.some(isT)?`<div class="chips"><button type="button" data-fl="" class="${tfilter?'':'sel'}">Everyone</button>${CLASS.list.map(k=>`<button type="button" data-fl="${k.id}" class="${k.id==tfilter?'sel':''}">${E(k.name)}</button>`).join('')}</div>`:''}
   ${gen.map(tRow).join('')||(tor.length?'':'<div class="note"><p>Everything you make is kept here, so you can open it, change it or print it again.</p></div>')}${tor.length?`<h2>Torah materials</h2>${tor.map(tRow).join('')}`:''}`;
   show('page','games');
   const b=$('body'),grab=()=>{tm.subj=$('tq').value;tm.min=+$('tmin').value;tm.n=+$('tn').value;tm.notes=$('tnote').value;tm.torah=$('ttor').checked?1:0;if($('tage'))tm.age=+$('tage').value};
@@ -1475,6 +1475,7 @@ function teacher(msg=''){
   $('tq').onkeydown=e=>{if(e.key=='Enter')$('tq').blur()};
   if($('ted'))$('ted').onclick=()=>{grab();student(tm.who)};
   $('tblank').onclick=()=>{grab();const v=tm.subj.trim();if(!v)return need();const x={id:newId(),at:Date.now(),title:v,room:tm.torah?'torah':'',qs:[],teach:learner(),book:{about:'',chapters:[{title:'Chapter 1',covers:'',body:{sections:[{head:'',text:''}],terms:[],example:'',sum:[]}}]},make:{subj:v,room:tm.torah?'torah':''}};addSet(x);place=()=>teacher();editBody(x,0,()=>{place=()=>teacher();showBook(x)})};
+  $('tqown').onclick=()=>{grab();ownQuest(tm.subj.trim(),()=>teacher(),learner())};$('tqr').onclick=()=>loader();
   const need=()=>{$('tmsg').textContent='First, say what you are teaching.';$('tq').focus();$('tq').scrollIntoView({block:'center'})};
   $('tall').onclick=()=>{grab();tm.subj.trim()?wholeSet(job()):need()};
   b.onclick=e=>{if(!$('tq'))return;const q=e.target.closest('[data-wh],[data-tk],[data-fl]');
@@ -1507,6 +1508,7 @@ async function make1(k,m){
   if(k=='plan'){if(x=open(await work('Planning your lesson',m.subj,back,s=>genPlan(m,s),again)))showPlan(x)}
   else if(k=='sheet'){if(x=open(await work('Writing your worksheet',m.subj,back,s=>genSheet(m,s),again)))showSheet(x)}
   else if(k=='book'){if(x=open(await work('Planning your textbook',m.subj,back,s=>genBook(m,s),again)))showBook(x)}
+  else if(k=='quest')makeQuest1(m,back);
   else if(k=='vid')writeLesson({...m,film:1});
   else if(k=='quiz')writeQuiz({...m,secs:[],sel:[],want:'',avoid:'',n:{mc:Math.min(m.n,20),tf:0,ord:0,mat:0}});
   else drawNew(m.subj,null,null,{teach:m.teach,room:m.room,color:k=='color'?1:0});
@@ -1551,10 +1553,11 @@ function showPlan(x){
   const p=x.plan,back=place||teacher,again=()=>{place=back;showPlan(x)},b=(t,a)=>a.length?`<div class="note"><b>${t}</b>${list1(a)}</div>`:'';
   $('body').innerHTML=`${forWho(x)}<h1 style="overflow-wrap:anywhere">${E(Up(x.title))}</h1><p style="margin-top:8px">Lesson plan, ${p.steps.reduce((a,s)=>a+s.min,0)||p.min} minutes</p>${wide('pdf','Save as a PDF','big')}<p class="small" id="pmsg" role="status"></p>${b('They will be able to',p.goals)}${b('What to bring',p.bring)}
   <div class="read">${p.steps.map(s=>`<h2>${s.min?`<span class="mn">${s.min} min</span> `:''}${E(s.head)}</h2><p>${E(s.do)}</p>${s.say?`<p class="say2">“${E(s.say.replace(/^["“]|["”]$/g,''))}”</p>`:''}`).join('')}</div>${b('Check they got it',p.check)}${b('If someone is stuck',p.help)}${b('If someone is ahead',p.more)}${p.home?`<div class="note"><b>At home</b><p>${E(p.home)}</p></div>`:''}
-  ${wide('ms','Make the worksheet')}${wide('mb','Make the textbook')}${changeBox('plan',x)}${wide('bt','Back')}${wary(x)}`;
+  ${wide('ms','Make the worksheet')}${wide('mq','Make it a Lantern Quest')}${wide('mb','Make the textbook')}${changeBox('plan',x)}${wide('bt','Back')}${wary(x)}`;
   show('page','games');scrollTo(0,0);$('bt').onclick=()=>back();$('pdf').onclick=()=>savePdf(x);
   const src=[...p.goals,...p.steps.map(s=>s.head+': '+s.do)].join('\n').slice(0,6000),m={subj:x.title,room:x.room,teach:{...(x.teach||learner('')),notes:''},n:tm.n,min:p.min};
   $('ms').onclick=async()=>{const go=async()=>{const s=await work('Writing your worksheet',x.title,again,g=>genSheet({...m,src},g),go);if(s){addSet(s);place=again;showSheet(s)}};go()};
+  $('mq').onclick=()=>makeQuest1({...m,src},again);
   $('mb').onclick=async()=>{const go=async()=>{const s=await work('Planning your textbook',x.title,again,g=>genBook(m,g),go);if(s){addSet(s);place=again;showBook(s)}};go()};
   wireChange(x,{get:()=>x.plan,set:v=>x.plan={...v,min:p.min},shape:PLANSHAPE,read:readPlan,
     refit:t=>{const go=async()=>{const s=await work('Refitting the plan',x.title,again,g=>genPlan({...m,teach:t,src},g),go);if(s){addSet(s);place=again;showPlan(s)}};go()},
@@ -1572,9 +1575,10 @@ function showSheet(x){
   const s=x.sheet,back=place||teacher,again=()=>{place=back;showSheet(x)},m={subj:x.make?.subj||x.title,title:x.title,room:x.room,src:x.make?.src,n:x.make?.n||s.items.length,teach:x.teach||learner('')};
   $('body').innerHTML=`${forWho(x)}<h1 style="overflow-wrap:anywhere">${E(Up(x.title))}</h1><p style="margin-top:8px">Worksheet, ${s.items.length} questions</p>${wide('pdf','Save as a PDF','big')}<p class="small" id="pmsg" role="status" style="margin-top:8px">The answer key goes on its own page at the end.</p>${wide('key',keyOn?'Hide the answers':'Show the answers')}
   <div class="read ws">${s.note?`<p>${E(s.note)}</p>`:''}<ol>${s.items.map((o,i)=>itemHtml(o,i,keyOn)).join('')}</ol></div>
-  ${wide('dc','Double-check the answers')}${wide('nv','Make another version')}${changeBox('sheet',x)}${wide('bt','Back')}${wary(x)}`;
+  ${wide('dc','Double-check the answers')}${wide('nv','Make another version')}${wide('mq','Make it a Lantern Quest')}${changeBox('sheet',x)}${wide('bt','Back')}${wary(x)}`;
   show('page','games');$('bt').onclick=()=>back();$('pdf').onclick=()=>savePdf(x);$('key').onclick=()=>{keyOn^=1;const y=scrollY;again();scrollTo(0,y)};
   const more=(title,o)=>{const go=async()=>{const n=await work(title,x.title,again,g=>genSheet({...m,...o},g),go);if(n){addSet(n);place=again;showSheet(n);scrollTo(0,0)}};go()};
+  $('mq').onclick=()=>makeQuest1({...m,n:Math.max(5,Math.min(20,m.n)),src:m.src||s.items.map(o=>o.q+' '+ansOf(o)).join('\n').slice(0,8000)},again);
   $('nv').onclick=()=>more('Writing another version',{avoid:s.items.map(o=>o.q)});
   $('dc').onclick=()=>{const go=async()=>{const r=await work('Checking every answer',x.title,again,async g=>ask1(`Check this worksheet's answer key. Solve each question yourself from scratch, then compare.
 The worksheet, ${data({studied:x.make?.src,questions:s.items.map((o,i)=>({n:i+1,q:o.q,choices:o.opts,pairs:o.pairs,right_order:o.items,answer:o.ans||undefined}))})}
@@ -1657,6 +1661,123 @@ async function savePdf(x,only){
     await dl.save({filename:name+'.pdf',data});say('Saved. You can print it or send it from there.')}
   catch(e){say({declined:'Not saved.',rate_limited:'One moment, then tap it again.',host_unavailable:"This app can't save files. Open the game in a web browser to save it.",unavailable:"Saving isn't available here. Open the game in the Claude app or on claude.ai."}[e?.code]||"That didn't save. Please try again.")}
   if($('pdf'))$('pdf').disabled=false;
+}
+
+/* ---------- choosing what the RPG asks: ready-made subjects, Claude's questions, or your own, and a link that carries them ---------- */
+const SITE='https://yonage99.github.io/lamplight-town/';
+let CQ=null, cqMemo=null, picked=new Set();
+const loadCQ=()=>{CQ=null;try{const c=JSON.parse(localStorage.getItem(KEY+'quest')||'null');if(c&&(Array.isArray(c.qs)||Array.isArray(c.ids)))CQ=c}catch{}};loadCQ();
+const keepCQ=()=>{try{CQ?localStorage.setItem(KEY+'quest',JSON.stringify(CQ)):localStorage.removeItem(KEY+'quest')}catch{}};
+const topicOf=id=>T[id]||SIDE[id], bankT=t=>[...(t?.q||[]),...(t?.x||[])];
+function setCQ(c){CQ=c?{...c,r:{}}:null;keepCQ()}
+function cqPool(){if(!CQ)return[];if(cqMemo?.c!=CQ)cqMemo={c:CQ,l:CQ.qs?CQ.qs.map((q,i)=>({...q,cq:i})):CQ.ids.flatMap(id=>bankT(topicOf(id)))};return cqMemo.l}
+function cqAsk(n,k=quick){ // new ones first, then missed ones, then the ones already known
+  const s=q=>q.cq!=null?(r=>(r[0]?100:0)+r[0]+r[1])(CQ.r[q.cq]||[0,0]):(S.s[q.id]?1+S.s[q.id][0]*100:0);
+  return mix(cqPool().map(vary).filter(k)).sort((a,b)=>s(a)-s(b)).slice(0,n);
+}
+function cqMark(q,ok){if(!CQ||q.cq==null||!CQ.qs?.[q.cq])return;const r=CQ.r[q.cq]??=[0,0,ok?1:0];r[ok?0:1]++;keepCQ()}
+const cqDone=()=>CQ?.qs?CQ.qs.filter((_,i)=>CQ.r[i]?.[0]).length:0;
+const cqLine=()=>CQ?`${E(CQ.title)}${CQ.qs?`, ${cqDone()} of ${CQ.qs.length} learned`:''}`:'Everything';
+const playCQ=c=>{setCQ(c);place=null;go(nextTrail())};
+const ageKid=t=>t&&t.age<2?1:0;
+// one question, checked, whether it came from Claude, from typing or from a link
+function mkQ(o){
+  const q=cut(o?.q,240),why=cut(o?.why,500),k=o?.k;if(!q)return null;
+  if(k=='tf')return typeof o.a=='boolean'?{k,q,a:o.a,why}:null;
+  if(k=='ord'){const a=strs(o.a,6,110);return a.length>2&&new Set(a).size==a.length?{k,q,a,why}:null}
+  const a=cut(o.a==null?'':String(o.a),120),w=[...new Set(strs((Array.isArray(o.w)?o.w:[]).map(String),5,120))].filter(x=>x.toLowerCase()!=a.toLowerCase());return a&&w.length?{k:'mc',q,a,w,why}:null;
+}
+async function pack(o){const u=new TextEncoder().encode(JSON.stringify(o));let b=u,f='0';if(window.CompressionStream)try{b=new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());f='1'}catch{b=u;f='0'}let s='';for(const c of b)s+=String.fromCharCode(c);return f+btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+async function unpack(h){
+  if(h.length>90000)throw 0;const s=atob(h.slice(1).replace(/-/g,'+').replace(/_/g,'/'));let u=Uint8Array.from(s,c=>c.charCodeAt(0));
+  if(h[0]=='1'){const rd=new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(),out=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;n+=value.length;if(n>400000){rd.cancel();throw 0}out.push(value)}u=new Uint8Array(await new Blob(out).arrayBuffer())}
+  const o=JSON.parse(new TextDecoder().decode(u)),title=cut(o.t,120)||'Your quest',kid=o.k?1:0;
+  if(Array.isArray(o.i)){const ids=[...new Set(o.i)].filter(i=>typeof i=='string'&&Object.hasOwn({...T,...SIDE},i)&&bankT(topicOf(i)).length).slice(0,60);if(!ids.length)throw 0;return{title,kid,ids}}
+  const qs=(o.q||[]).slice(0,80).map(a=>mkQ({k:a[0],q:a[1],a:a[2],w:a[3],why:a[4]})).filter(Boolean);if(!qs.length)throw 0;return{title,kid,qs};
+}
+const linkFor=async c=>SITE+'#play='+await pack(c.ids?{t:c.title,k:c.kid,i:c.ids}:{t:c.title,k:c.kid,q:c.qs.map(q=>[q.k,q.q,q.a,q.w||0,q.why])});
+async function copyOut(btn,box,text,done='Copied'){
+  box.hidden=false;box.value=text;let ok=0;try{await navigator.clipboard.writeText(text);ok=1}catch{try{box.focus();box.select();ok=document.execCommand('copy')}catch{}}
+  btn.textContent=ok?done:'Press and hold the box to copy it';
+}
+async function fromLink(){
+  const h=location.hash;if(!h.startsWith('#play='))return;try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+  let c=null;try{c=await unpack(h.slice(6))}catch{}
+  quest.save()&&stopQuest();place=null;
+  $('body').innerHTML=c?`<div class="hero" style="padding-top:5vh">${fox('happy')}<h1 style="overflow-wrap:anywhere">${E(c.title)}</h1><p style="margin-top:10px;font-weight:700">Somebody made this quest for you${c.qs?`, with ${c.qs.length} ${c.qs.length==1?'question':'questions'}`:''}. Fight through the trails, and answer to light the lanterns.</p></div>${wide('lgo','Start the quest','big',20)}${wide('lno','Not now')}`:`<div class="hero" style="padding-top:5vh">${fox()}<h1>That link is broken</h1><p style="margin-top:10px">Part of it may have been cut off. Ask for it again.</p></div>${wide('lno','Go to the game','big',20)}`;
+  show('page','quest');if($('lgo'))$('lgo').onclick=()=>playCQ(c);$('lno').onclick=()=>camp('map');
+}
+const stopQuest=()=>{try{quest.stop()}catch{}};
+addEventListener('hashchange',fromLink);
+
+const readyGroups=()=>KID?[["Children's topics",KIDS]]:[...DISTRICTS.map(d=>[d.name,Object.keys(d.a).map(i=>T[i])]),...HUB.map(h=>[h[1],ROOM[h[0]]]),['Tests',ROOM.test],['Torah',ROOM.torah]].map(g=>[g[0],g[1].filter(t=>bankT(t).length)]).filter(g=>g[1].length);
+let lq='';
+function loader(){
+  place=()=>loader();const mineQ=sets.filter(x=>x.quest&&(x.room=='kid')==!!KID),quiz=mySets(KID?'kid':'').filter(x=>x.qs?.some(quick)&&!x.quest).slice(0,12);
+  $('body').innerHTML=`<h1>What should the RPG ask?</h1><p style="margin-top:8px">Pick subjects, or bring your own questions. The lanterns, bosses and forge will all use them.</p>
+  ${CQ?`<div class="note"><b>Now asking: ${E(CQ.title)}</b>${CQ.qs?`<p>${cqDone()} of ${CQ.qs.length} learned.</p>`:''}${wide('lgo','Keep playing','big')}${CQ.qs?wide('lres','See my results'):''}${wide('lall','Go back to everything')}</div>`:''}
+  <label class="lab" for="lf">What do you want to learn?</label><input class="field" id="lf" maxlength="120" autocomplete="off" placeholder="For example, money" value="${E(lq)}"><div id="lh"></div>
+  ${wide('lown','Write my own questions')}
+  ${mineQ.length?`<h2>My question sets</h2>${mineQ.map(tRow).join('')}`:''}
+  ${quiz.length?`<h2>Use a saved quiz</h2><div class="chips">${quiz.map(x=>`<button type="button" data-uz="${x.id}">${E(Up(x.title))}</button>`).join('')}</div>`:''}
+  <h2>Ready-made subjects</h2><p class="small" style="margin-top:4px">Free, with no waiting. Pick as many as you like.</p>${readyGroups().map(g=>`<details class="adv" ${KID?'open':''}><summary>${E(g[0])}</summary><div class="chips">${g[1].map(chip).join('')}</div></details>`).join('')}
+  <div id="lbar" hidden><button class="big" id="lplay" style="width:100%"></button><button class="plain" id="lsh" style="width:100%;margin-top:10px" ${KID?'hidden':''}>Copy a link to send</button><textarea class="field" id="lbox" rows="2" readonly hidden aria-label="Link" style="margin-top:10px"></textarea></div>`;
+  function chip(t){return`<button type="button" data-rd="${t.id}" aria-pressed="${picked.has(t.id)}" class="${picked.has(t.id)?'sel':''}">${E(t.name)}</button>`}
+  show('page','quest');
+  const all=readyGroups().flatMap(g=>g[1]),flat=()=>{const l=lq.trim().toLowerCase();if(l.length<2){$('lh').innerHTML='';return}const m=all.filter((t,i)=>all.indexOf(t)==i&&t.name.toLowerCase().includes(l)).slice(0,12);$('lh').innerHTML=`${m.length?`<div class="chips">${m.map(chip).join('')}</div>`:''}${WEB?(m.length?'':'<p class="small">Nothing ready-made by that name. Try a shorter word, or write your own questions.</p>'):wide('lai',`Have Claude write questions on ${E(lq.trim())}`,m.length?'plain':'big')}`;if($('lai'))$('lai').onclick=()=>makeQuest1({subj:lq.trim(),room:KID?'kid':'',n:15},loader)};
+  const names=()=>[...picked].map(i=>topicOf(i).name),cur=()=>{const n=names();return{title:n.length<4?n.join(', ').replace(/, ([^,]*)$/,' and $1'):`${n[0]} and ${n.length-1} more`,ids:[...picked]}};
+  const bar=()=>{for(const i of picked)if(!all.some(t=>t.id==i))picked.delete(i);$('lbar').hidden=!picked.size;if(picked.size){$('lplay').textContent=picked.size<3?`Play with ${cur().title}`:`Play with ${picked.size} subjects`;$('lsh').textContent='Copy a link to send';$('lbox').hidden=true}$('body').querySelectorAll('[data-rd]').forEach(b=>{const on=picked.has(b.dataset.rd);b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on)})};
+  flat();bar();$('lf').oninput=()=>{lq=$('lf').value;flat()};
+  if($('lgo')){$('lgo').onclick=()=>{place=null;go(nextTrail())};$('lall').onclick=()=>{setCQ(null);loader()}}if($('lres'))$('lres').onclick=()=>cqResults(loader);
+  $('lown').onclick=()=>ownQuest(lq.trim(),loader);
+  $('lplay').onclick=()=>{const c=cur();picked.clear();playCQ(c)};$('lsh').onclick=async()=>copyOut($('lsh'),$('lbox'),await linkFor(cur()),'Link copied');
+  $('body').onclick=e=>{if(!$('lf'))return;if(setTap(e,loader))return;const b=e.target.closest('[data-rd],[data-uz]');if(!b)return;
+    if(b.dataset.uz){const x=sets.find(x=>x.id==b.dataset.uz);return playCQ({title:Up(x.title),qs:x.qs.filter(q=>quick(q)||q.k=='ord')})}
+    const id=b.dataset.rd,tor=i=>topicOf(i).room=='torah'||ROOM.torah.some(t=>t.id==i);if(picked.has(id))picked.delete(id);else{for(const i of picked)if(tor(i)!=tor(id))picked.delete(i);picked.add(id)}bar()}; // Torah is never mixed with anything else
+}
+function cqResults(back){
+  if(!CQ?.qs)return camp();const n=CQ.qs.length,first=CQ.qs.filter((_,i)=>CQ.r[i]?.[2]).length,tried=CQ.qs.filter((_,i)=>CQ.r[i]).length;place=()=>cqResults(back);
+  $('body').innerHTML=`<h1 style="overflow-wrap:anywhere">${E(CQ.title)}</h1><div class="nums"><div><b>${cqDone()}/${n}</b>learned</div><div><b>${first}/${tried}</b>right first time</div></div>${wide('rc','Copy my results')}<textarea class="field" id="rb" rows="4" readonly hidden aria-label="My results" style="margin-top:10px"></textarea>
+  ${CQ.qs.map((q,i)=>{const r=CQ.r[i];return`<div class="note"><b>${E(q.q)}</b><p>${!r?'Not asked yet.':r[0]?`Learned${r[1]?`, after ${r[1]} ${r[1]==1?'miss':'misses'}`:', right first time'}.`:`Missed ${r[1]==1?'once':r[1]+' times'}. It will come back.`}</p></div>`}).join('')}${wide('lgo','Keep playing','big')}${wide('rs','Clear these results')}${wide('bt','Back')}`;
+  show('page','quest');scrollTo(0,0);$('bt').onclick=()=>back();$('lgo').onclick=()=>{place=null;go(nextTrail())};$('rs').onclick=()=>{setCQ(CQ);cqResults(back)};
+  $('rc').onclick=()=>copyOut($('rc'),$('rb'),`${CQ.title}\n${hero().name||'My hero'}: ${cqDone()} of ${n} learned, ${first} right first time.${CQ.qs.some((_,i)=>CQ.r[i]&&!CQ.r[i][0])?'\nStill working on:\n'+CQ.qs.filter((_,i)=>CQ.r[i]&&!CQ.r[i][0]).map(q=>'- '+q.q).join('\n'):''}`);
+}
+
+/* a set of questions for the RPG: write it, change it, play it, send it */
+const QSHAPE=`{"title":"short title","questions":[...]}, where each question has one of these shapes: {"k":"mc","q":"question","a":"right answer","w":["wrong","wrong","wrong"],"why":"short explanation"} or {"k":"tf","q":"statement","a":true,"why":"short explanation"} or {"k":"ord","q":"what to put in order","a":["three to five steps in the right order"],"why":"short explanation"}`;
+function readQuest(r){const seen=new Set(),qs=[];for(const o of r?.questions||[]){const q=mkQ(o);if(!q||seen.has(q.q.toLowerCase()))continue;seen.add(q.q.toLowerCase());qs.push(q)}if(!qs.some(quick))throw{code:'empty'};return{title:cut(r.title,120),qs:qs.slice(0,60)}}
+async function genQuest(m,signal){
+  const r=await ask1(`Write exactly ${m.n} questions for a video game. The player reads each one, then jumps into the lantern that holds the right answer.
+What they are about, ${data({subject:m.subj,the_text_they_studied:m.src||undefined})}
+${rulesOf(m)}${aud(m.teach)}
+${m.src?'Ask only about what that text teaches. ':''}Mostly "mc", with a few "tf" and at most two "ord". Keep them short enough to read on a phone during a game: questions under 130 characters, answers under 45. Use only well-established facts, with exactly one clearly right answer each, and plausible wrong answers about as long as the right one. Start easy and build up. "why" is one or two sentences. Plain text with no Markdown or LaTeX; use signs such as × ÷ ². Check every answer. If the subject is harmful, return an empty questions list.
+Reply with only JSON: ${QSHAPE}.`,signal);
+  const q=readQuest(r);return{id:newId(),at:Date.now(),title:m.title||m.subj,room:m.room||'',quest:1,qs:q.qs,...(m.teach?{teach:m.teach}:{}),make:{subj:m.subj,room:m.room,src:m.src,n:m.n}};
+}
+function makeQuest1(m,back){const go1=async()=>{const x=await work('Writing your quest',m.title||m.subj,back,s=>genQuest(m,s),go1);if(x){addSet(x);place=back;showQuest(x)}};go1()}
+function ownQuest(title,back,teach){const x={id:newId(),at:Date.now(),title:title||'My questions',room:KID?'kid':tm.torah&&teach?'torah':'',quest:1,qs:[],...(teach?{teach}:{}),make:{subj:title}};editQuest(x,()=>{if(!x.qs.length)return back();if(!sets.includes(x))addSet(x);place=back;showQuest(x)},back)}
+const cqOf=x=>({title:Up(x.title),qs:x.qs,kid:ageKid(x.teach)});
+function showQuest(x){
+  const back=place||loader,again=()=>{place=back;showQuest(x)};
+  $('body').innerHTML=`${forWho(x)}<h1 style="overflow-wrap:anywhere">${E(Up(x.title))}</h1><p style="margin-top:8px">Lantern Quest, ${x.qs.length} ${x.qs.length==1?'question':'questions'}</p>${wide('lgo','Play it now','big')}${KID?'':wide('lsh','Copy the link to send')+'<textarea class="field" id="lbox" rows="3" readonly hidden aria-label="Link" style="margin-top:10px"></textarea><p class="small" style="margin-top:8px">Anyone who opens the link plays the RPG with these questions, free and with no account. Their results stay on their screen, and they can copy them to send back to you.</p>'}
+  ${wide('chE2','Edit or add questions')}${x.qs.map((q,i)=>`<div class="note"><b>${i+1}. ${E(q.q)}</b><p style="color:#17652c;font-weight:800">${q.k=='tf'?(q.a?'True':'False'):q.k=='ord'?q.a.map(E).join(', then '):E(q.a)}</p>${q.k=='mc'?`<p class="small" style="margin-top:4px">Wrong answers: ${q.w.map(E).join(', ')}</p>`:''}</div>`).join('')}
+  ${WEB||KID?'':changeBox('quest',x)}${wide('bt','Back')}${x.make?.n?`<p class="small">${x.room=='torah'?'Claude can make mistakes, in Torah as well. Check each question before you send it.':'Claude can make mistakes, so check the answers before you send it.'}</p>`:''}`;
+  show('page',x.teach?'games':'quest');scrollTo(0,0);$('bt').onclick=()=>back();$('lgo').onclick=()=>playCQ(cqOf(x));
+  if($('lsh'))$('lsh').onclick=async()=>copyOut($('lsh'),$('lbox'),await linkFor(cqOf(x)),'Link copied');
+  const edit=()=>editQuest(x,()=>{saveSet(x);again()},again);$('chE2').onclick=edit;
+  if($('chf')){$('chE').remove();const e=document.createElement('i');e.id='chE';e.hidden=true;$('chf').after(e);
+    wireChange(x,{get:()=>({questions:x.qs}),set:v=>x.qs=v.questions||v.qs,shape:QSHAPE,read:readQuest,edit,refit:t=>makeQuest1({subj:x.make?.subj||x.title,title:x.title,room:x.room,src:x.make?.src||x.qs.map(q=>q.q+' '+(q.k=='ord'?q.a.join(', '):q.a)).join('\n').slice(0,7000),n:Math.max(5,Math.min(20,x.qs.length)),teach:t},again)},again)}
+}
+function editQuest(x,done,back){
+  const more=x.qs.length?3:5,rows=[...x.qs,...Array(more).fill(null)],keepW=[];
+  const F=rows.flatMap((q,i)=>[{l:q?`Question ${i+1}`:`New question ${i+1}`,v:q?.q||'',big:1},{l:q?.k=='ord'?'In the right order, one on each line':'Right answer',v:q?(q.k=='tf'?(q.a?'True':'False'):q.k=='ord'?q.a.join('\n'):q.a):'',big:q?.k=='ord'},...(q?.k=='ord'?[]:[{l:'Wrong answers, one on each line',v:q?.w?.join('\n')||'',big:1}]),{l:'Why (optional)',v:q?.why||''}]);
+  editor(x.qs.length?'Edit the questions':'Write your questions',[{l:'Name of this quest',v:x.title},...F],v=>{
+    let p=1;const out=[];for(let i=0;i<rows.length;i++){const o=rows[i],ord=o?.k=='ord',q=v[p++],a=v[p++],w=ord?'':v[p++],why=v[p++];if(!q){if(!o&&(a||w))return`Question ${i+1} has an answer but no question.`;continue}
+      if(!a)return`Question ${i+1} needs its right answer.`;if(q.length>240)return`Question ${i+1} is too long to read in a game. Keep it under 240 letters.`;if([a,...rowsOf(w)].some(t=>!ord&&t.length>120))return`An answer in question ${i+1} is too long. Keep answers under 120 letters.`;
+      const tf=!ord&&/^(true|false)$/i.test(a)&&!rowsOf(w).filter(t=>!/^(true|false)$/i.test(t)).length,m=mkQ(ord?{k:'ord',q,a:rowsOf(a),why}:tf?{k:'tf',q,a:/^t/i.test(a),why}:{k:'mc',q,a,w:rowsOf(w),why});
+      if(!m)return ord?`Question ${i+1} needs at least three different steps.`:`Question ${i+1} needs at least one wrong answer. For true or false, just write True or False as the right answer.`;out.push(m)}
+    if(!out.some(quick))return'Write at least one question with its answers.';x.title=v[0].slice(0,120)||x.title;x.qs=out.slice(0,60);done()},back);
+  $('body').querySelector('p').textContent='Leave the wrong answers empty for a true or false question. Boxes you leave blank are skipped, and you can come back to add more.';
 }
 
 /* ---------- rooms: tests, Torah and children ---------- */
@@ -1788,12 +1909,12 @@ $('jump').onclick=e=>{const b=e.target.closest('[data-j]');if(b)$('d-'+b.dataset
 const TAB={quest:()=>{prepK='';camp()},games,library:()=>library(),board,mine:()=>{mine();show('page','mine')}};
 $('nav').onclick=e=>{const b=e.target.closest('[data-n]');if(b){ctl?.abort();endFilm();place=null;hush();TAB[b.dataset.n]()}};
 addEventListener('resize',()=>{if(!$('town').hidden&&cols()!=lastCols){const y=scrollY;town();scrollTo(0,y)}});
-$('body').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b)book(b.dataset.b);const d2=e.target.closest('[data-d2]');if(d2){town();$('d-'+d2.dataset.d2).scrollIntoView();return}const g=e.target.closest('[data-g]');if(g)PLAY[g.dataset.g]();const qk=e.target.closest('[data-q]');if(qk&&!qk.disabled)return prep(qk.dataset.q);if(e.target.closest('[data-sk],[data-pa],[data-gu],[data-so],[data-e3],[data-go],[data-buy],[data-c],[data-f],[data-l2],[data-m],[data-t2],[data-e],[data-k]'))return campTap(e);const w=e.target.closest('[data-w]');if(w)wear(w.dataset.w)});
+$('body').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b)book(b.dataset.b);if(e.target.closest('[data-cq]')){place=null;return loader()}if(e.target.closest('[data-cr]'))return cqResults(()=>camp('map'));const d2=e.target.closest('[data-d2]');if(d2){town();$('d-'+d2.dataset.d2).scrollIntoView();return}const g=e.target.closest('[data-g]');if(g)PLAY[g.dataset.g]();const qk=e.target.closest('[data-q]');if(qk&&!qk.disabled)return prep(qk.dataset.q);if(e.target.closest('[data-sk],[data-pa],[data-gu],[data-so],[data-e3],[data-go],[data-buy],[data-c],[data-f],[data-l2],[data-m],[data-t2],[data-e],[data-k]'))return campTap(e);const w=e.target.closest('[data-w]');if(w)wear(w.dataset.w)});
 $('quit').onclick=$('home').onclick=()=>{const c=fromCamp;stop();ctl?.abort();G=null;Y=null;c?camp():place?place():games()};
 $('snd').onclick=()=>{snd=snd?0:1;try{localStorage.setItem(BASE+'snd',snd)}catch{}sndIcon();tone(659)};
 let sure=0;
 $('reset').onclick=()=>{if(!sure){sure=1;$('reset').textContent='Tap again to clear all progress';setTimeout(()=>{sure=0;$('reset').textContent='Start over'},4000);return}sure=0;$('reset').textContent='Start over';S={...empty(),era:Date.now(),nick:S.nick,look:{s:0,h:0,at:Date.now()}};had=badges();save();town()};
-const boot=d=>{sndIcon();camp();if(d?.Z&&S.r?.name){go(d.Z.id+d.Z.stage,d.Z.from);connect();return}if(d?.G?.qs?.length){G=d.G;if(G.answered)next();else ask()}else if(d?.Y){Y=d.Y;Y.done?stepYear():month()}connect()};
+const boot=d=>{sndIcon();camp();if(location.hash.startsWith('#play=')){fromLink();connect();return}if(d?.Z&&S.r?.name){go(d.Z.id+d.Z.stage,d.Z.from);connect();return}if(d?.G?.qs?.length){G=d.G;if(G.answered)next();else ask()}else if(d?.Y){Y=d.Y;Y.done?stepYear():month()}connect()};
 window.claude?.hot?.snapshot?.(()=>({G,Y,Z:quest.save()}));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
