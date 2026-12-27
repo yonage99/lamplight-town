@@ -62,6 +62,7 @@ $('a2d').addEventListener('contextmenu',e=>e.preventDefault());
 /* panels */
 A.sheet=(html,on)=>{const s=$('asheet');s.innerHTML=`<button class="ax" data-a="close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M4 4 16 16M16 4 4 16"/></svg></button>${html}`;s.hidden=false;s.scrollTop=0;onSheet=on||null;$('abar').hidden=true;$('say').textContent='';game?.covered?.(true)};
 A.close=()=>{if($('asheet').hidden)return;$('asheet').hidden=true;$('asheet').className='';onSheet=null;asking=null;$('abar').hidden=false;game?.covered?.(false)};
+$('hq').onclick=e=>{const b=e.target.closest('[data-h]');if(b&&!b.disabled)game?.test.jump(+b.dataset.h)};
 $('asheet').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const k=b.dataset.a;if(k=='close'){const a=asking;if(a?.keep)return;A.close();a?.done?.(a.res,true);game?.closed?.();return}api.fx('tap');if(asking?.tap(k))return;(onSheet||game.panel)?.(k,b.dataset.v,b)};
 A.bar=html=>{$('abar').innerHTML=html};$('abar').onclick=e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled){api.fx('tap');game.panel(b.dataset.a,b.dataset.v,b)}};
 A.top=html=>{if($('apills').dataset.h!=html){$('apills').dataset.h=html;$('apills').innerHTML=html}};$('apills').onclick=e=>{const b=e.target.closest('[data-a]');if(b){api.fx('tap');game.panel(b.dataset.a,b.dataset.v,b)}};
