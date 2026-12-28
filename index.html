@@ -381,12 +381,12 @@ function sum(){ // endless fresh math
 
 /* ---------- progress ---------- */
 // s[id]=[box, last day number, times right]. Missed items come back soon; known ones return after longer gaps.
-const GAP=[0,1,3,7,16,35], BASE='lamplight1', empty=()=>({s:{},xp:0,days:[],best:0,walk:'',era:0,spent:0,own:[],look:{s:0,h:0,at:0},nick:{v:'',at:0},wk:'',w:0,run:0,yr:0,dn:0,hd:null,wl:null,bl:null,gl:null,td:null,fa:null,rr:null,kt:null,mt:null,cb:null,rc:null,bk:null,rg:null,nb:null,lib:[],pd:{},dp:{d:'',m:[],t:0},q:{},r:null,bp:null,bs:0});
+const GAP=[0,1,3,7,16,35], BASE='lamplight1', empty=()=>({s:{},xp:0,days:[],best:0,walk:'',era:0,spent:0,own:[],look:{s:0,h:0,at:0},nick:{v:'',at:0},wk:'',w:0,run:0,yr:0,dn:0,hd:null,wl:null,bl:null,gl:null,td:null,fa:null,rr:null,kt:null,mt:null,cb:null,rc:null,bk:null,rg:null,ly:null,nb:null,lib:[],pd:{},dp:{d:'',m:[],t:0},q:{},r:null,bp:null,bs:0});
 let KID=0;try{KID=+localStorage.getItem(BASE+'kid')||0}catch{} // 0 grown-up, 1 ages 5 to 7, 2 ages 8 to 12
 let KEY=BASE+(KID?'k':'');
 let S=empty(), snd=1, store=null, DB=null, me='', owner=false, ready=false, timer=0, busy=false, again=false, posted='', rows=null, boardMsg='';
 try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')};snd=+(localStorage.getItem(BASE+'snd')??1)}catch{}
-const GK=['hd','wl','bl','gl','td','fa','rr','kt','mt','cb','rc','bk','rg'],copy=o=>o==null?o:JSON.parse(JSON.stringify(o)); // what comes from the database is read-only, so always work on a copy
+const GK=['hd','wl','bl','gl','td','fa','rr','kt','mt','cb','rc','bk','rg','ly'],copy=o=>o==null?o:JSON.parse(JSON.stringify(o)); // what comes from the database is read-only, so always work on a copy
 const played=x=>x?x.n??(x.at?1000:0):-1; // saves from before the counter are treated as well played
 let OLD={},dirty=new Set(),savedAt=0,fails=0,cloud='off',cloudDone=null,cloudP=Promise.resolve(),lastMain='',gcol=null;
 const loadOld=()=>{try{OLD=JSON.parse(localStorage.getItem(KEY+'old')||'{}')}catch{OLD={}}},keepOld=(k,x)=>{if(!x||played(x)<8||OLD[k]&&played(OLD[k])>played(x))return;OLD[k]=copy(x);try{localStorage.setItem(KEY+'old',JSON.stringify(OLD))}catch{}};loadOld();
@@ -398,7 +398,7 @@ function join(a,b){
   const s={...a.s}, max=k=>Math.max(a[k]||0,b[k]||0), both=k=>[...new Set([...a[k],...b[k]])], newer=k=>b[k].at>a[k].at?b[k]:a[k],later=k=>better(k,a[k],b[k]);
   for(const k in b.s){const x=s[k],y=b.s[k];if(!x)s[k]=y;else{const n=y[1]>=x[1]?y:x;s[k]=[n[0],n[1],Math.max(x[2],y[2])]}}
   return{s,xp:max('xp'),best:max('best'),days:both('days').sort(),walk:a.walk>b.walk?a.walk:b.walk,era:a.era,spent:max('spent'),bs:max('bs'),bp:passJoin(a.bp,b.bp),own:both('own'),look:newer('look'),nick:newer('nick'),
-    wk:a.wk>b.wk?a.wk:b.wk,w:a.wk==b.wk?max('w'):a.wk>b.wk?a.w:b.w,sm:!a.sm||!b.sm?a.sm||b.sm:a.sm.d!=b.sm.d?(a.sm.d>b.sm.d?a.sm:b.sm):{d:a.sm.d,n:Math.max(a.sm.n,b.sm.n),sp:Math.max(a.sm.sp,b.sm.sp),yr:Math.max(a.sm.yr,b.sm.yr)},run:max('run'),q:Object.fromEntries([...new Set([...Object.keys(a.q),...Object.keys(b.q)])].map(k=>[k,Math.max(a.q[k]||0,b.q[k]||0)])),r:!a.r||!b.r?a.r||b.r:{...((b.r.lv-a.r.lv||b.r.xp-a.r.xp||b.r.at-a.r.at)>0?b.r:a.r),asked:[...new Set([...(a.r.asked||[]),...(b.r.asked||[])])]},yr:max('yr'),dn:max('dn'),hd:later('hd'),nb:!a.nb||!b.nb?a.nb||b.nb:Object.fromEntries([...new Set([...Object.keys(a.nb),...Object.keys(b.nb)])].map(k=>[k,(b.nb[k]?.at||0)>(a.nb[k]?.at||0)?b.nb[k]:a.nb[k]])),wl:later('wl'),bl:later('bl'),gl:later('gl'),td:later('td'),fa:later('fa'),rr:later('rr'),kt:later('kt'),mt:later('mt'),cb:later('cb'),rc:later('rc'),bk:later('bk'),rg:later('rg'),lib:both('lib'),pd:Object.fromEntries([...new Set([...Object.keys(a.pd),...Object.keys(b.pd)])].map(k=>[k,Math.max(a.pd[k]||0,b.pd[k]||0)])),
+    wk:a.wk>b.wk?a.wk:b.wk,w:a.wk==b.wk?max('w'):a.wk>b.wk?a.w:b.w,sm:!a.sm||!b.sm?a.sm||b.sm:a.sm.d!=b.sm.d?(a.sm.d>b.sm.d?a.sm:b.sm):{d:a.sm.d,n:Math.max(a.sm.n,b.sm.n),sp:Math.max(a.sm.sp,b.sm.sp),yr:Math.max(a.sm.yr,b.sm.yr)},run:max('run'),q:Object.fromEntries([...new Set([...Object.keys(a.q),...Object.keys(b.q)])].map(k=>[k,Math.max(a.q[k]||0,b.q[k]||0)])),r:!a.r||!b.r?a.r||b.r:{...((b.r.lv-a.r.lv||b.r.xp-a.r.xp||b.r.at-a.r.at)>0?b.r:a.r),asked:[...new Set([...(a.r.asked||[]),...(b.r.asked||[])])]},yr:max('yr'),dn:max('dn'),hd:later('hd'),nb:!a.nb||!b.nb?a.nb||b.nb:Object.fromEntries([...new Set([...Object.keys(a.nb),...Object.keys(b.nb)])].map(k=>[k,(b.nb[k]?.at||0)>(a.nb[k]?.at||0)?b.nb[k]:a.nb[k]])),wl:later('wl'),bl:later('bl'),gl:later('gl'),td:later('td'),fa:later('fa'),rr:later('rr'),kt:later('kt'),mt:later('mt'),cb:later('cb'),rc:later('rc'),bk:later('bk'),rg:later('rg'),ly:later('ly'),lib:both('lib'),pd:Object.fromEntries([...new Set([...Object.keys(a.pd),...Object.keys(b.pd)])].map(k=>[k,Math.max(a.pd[k]||0,b.pd[k]||0)])),
     dp:a.dp.d!=b.dp.d?(a.dp.d>b.dp.d?a.dp:b.dp):a.dp.m.length>=b.dp.m.length?a.dp:b.dp};
 }
 const week=()=>{const d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);return day(d)};
@@ -875,14 +875,14 @@ const iron=id=>[0,1,2,3,4][hero().plus[id]||0]||0;
 function smithy(){
   const h=hero(),list=h.own.filter(i=>i[0]=='w'||(i[0]=='a')).sort((a,b)=>(b==h.w||b==h.w2||b==h.a)-(a==h.w||a==h.w2||a==h.a)),gem=(k,t,n)=>`<i style="background:${RPG.gems[k][1]}"></i>${RPG.gems[k][0]} ${t}${n?`, ${n} left`:''}`;
   const stock=Object.entries(h.gem).flatMap(([k,a])=>a.map((n,i)=>[k,i+1,n])).filter(x=>x[2]>0);
-  return `<p style="margin-top:14px;font-weight:700">Three right answers improve a piece of gear, up to five times. From the second step it also takes star iron, which hides in sealed chests, captains and golems. You have ${h.ore}.</p>${list.map(id=>{const x=KIND2[id[0]][id],n=h.plus[id]||0,c=n<5?fee(id):0,o=iron(id),so=h.sock[id],pa=h.path[id],P=RPG.path[id[0]];
-    return row(id,x[0]+plus(id),`${so?`Holds ${RPG.gems[so[0]][0]} ${so[1]}.`:'Empty gem slot.'}${pa?` ${P[pa][0]}: ${P[pa][1].toLowerCase()}.`:''}`,n<5?`Next step: ${c} coins${o?` and ${o} star iron`:''}`:'As good as it gets',n<5?`<button class="buy" data-f="${id}" ${h.coins<c||h.ore<o?'disabled':''}>Forge</button>`:'<button disabled>Finest</button>',id==h.w||id==h.w2||id==h.a)+
+  return `<p style="margin-top:14px;font-weight:700">Pay to improve a piece of gear, up to five times, or get three answers right for half the price. From the second step it also takes star iron, which hides in sealed chests, captains and golems. You have ${h.ore}.</p>${list.map(id=>{const x=KIND2[id[0]][id],n=h.plus[id]||0,c=n<5?fee(id):0,o=iron(id),so=h.sock[id],pa=h.path[id],P=RPG.path[id[0]];
+    return row(id,x[0]+plus(id),`${so?`Holds ${RPG.gems[so[0]][0]} ${so[1]}.`:'Empty gem slot.'}${pa?` ${P[pa][0]}: ${P[pa][1].toLowerCase()}.`:''}`,n<5?`Next step: ${c} coins${o?` and ${o} star iron`:''}`:'As good as it gets',n<5?`<button class="buy" data-f="${id}" ${h.coins<c||h.ore<o?'disabled':''}>Forge</button><button class="buy" data-fq="${id}" style="background:var(--soft);color:var(--ink)" ${h.coins<Math.ceil(c/2)||h.ore<o?'disabled':''}>3 answers: ${Math.ceil(c/2)}</button>`:'<button disabled>Finest</button>',id==h.w||id==h.w2||id==h.a)+
      (n>=3&&!pa?`<div class="gm"><b>Choose its nature:</b>${Object.entries(P).map(([k,v])=>`<button data-pa="${id}:${k}">${v[0]}: ${v[1].toLowerCase()}</button>`).join('')}</div>`:'')+
      (stock.length||so?`<div class="gm">${stock.map(g=>`<button data-so="${id}:${g[0]}:${g[1]}">Set ${gem(g[0],g[1])}</button>`).join('')}${so?`<button data-so="${id}">Take gem out</button>`:''}</div>`:'')}).join('')}
   <h2>Gems</h2>${stock.length?stock.map(([k,t,n])=>`<div class="sk"><div><b style="display:flex;gap:9px;align-items:center"><i style="width:15px;height:15px;border-radius:4px;rotate:45deg;background:${RPG.gems[k][1]};box-shadow:0 0 0 1px #12383e66"></i>${RPG.gems[k][0]} ${t}, you have ${n}</b><p>${E(RPG.gems[k][2])}</p></div>${t<3?`<button data-gu="${k}:${t}" ${n<3?'disabled':''}>Join 3</button>`:''}</div>`).join(''):'<div class="note"><b>No gems yet</b><p>Captains, the ones that glow, drop them. So do chests behind rocks, wards and high ledges.</p></div>'}`;
 }
 function forge(id){
-  const c=fee(id),own=CQ?chosen(16):[],qs=own.length?own:unasked(everything().filter(quick),16);let i=0,hit=0;
+  const c=Math.ceil(fee(id)/2),own=CQ?chosen(16):[],qs=own.length?own:unasked(everything().filter(quick),16);let i=0,hit=0;
   const one=()=>{const q=quest.deal(qs,i++);
     const t0=Date.now();(root?.el||$('body')).innerHTML=`<div class="hero"><img alt="" style="width:170px;height:170px" src="${quest.portrait(id)}"><h1>${hit?hit==1?'One strike in':'Two strikes in':'The metal is hot'}</h1></div><div class="lamps" style="max-width:150px;margin:14px auto">${[0,1,2].map(k=>`<i class="${k<hit?'y':''}"></i>`).join('')}</div><div class="note" style="padding:18px">${bm(q.src)}<h2 style="margin:0;font-size:23px;line-height:1.2">${E(q.q)}</h2>${cat(q.src)}<div class="opts" id="opts">${q.opts.map((o,k)=>`<button class="opt" data-i="${k}">${E(o)}</button>`).join('')}</div><div id="out2"></div></div>`;
     root?$('qmsg').scrollTop=0:(inCamp=1,show('page'));$('opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const ok=q.opts[b.dataset.i]===q.right;[...$('opts').children].forEach((x,k)=>{x.disabled=true;x.classList.add(q.opts[k]===q.right?'good':x==b?'bad':'dim')});
@@ -911,9 +911,9 @@ function campTap(e){
   if(e.target.closest(':disabled'))return;
   if(b=g('c')){prepK='';return camp(b.dataset.c)}
   if(b=g('buy')){quest.buy(b.dataset.buy);const y=scrollY;camp();scrollTo(0,y);return}
-  if(b=g('f'))return forge(b.dataset.f);
-  if(b=g('go')){const k=b.dataset.go;prepK='';grow(k.slice(0,-1));return go(k)}
   const again=()=>{const y=scrollY,z=$('qmsg').scrollTop;keep();h.name?camp():create();scrollTo(0,y);$('qmsg').scrollTop=z};
+  if(b=g('f')){const id=b.dataset.f;h.coins-=fee(id);h.ore-=iron(id);h.plus[id]=(h.plus[id]||0)+1;quest.bump('forge');quest.gainXp(20+h.lv*5);keep();sound.fx('forge');return again()}if(b=g('fq'))return forge(b.dataset.fq);
+  if(b=g('go')){const k=b.dataset.go;prepK='';grow(k.slice(0,-1));return go(k)}
   if(b=g('sk')){const k=b.dataset.sk;if(k=='reset')h.sk={};else{const x=RPG.skills.flatMap(q=>q[1]).find(q=>q[0]==k);if(points()<x[2])return;h.sk[k]=1;sound.fx('level')}return again()}
   if(b=g('pa')){const[i,k]=b.dataset.pa.split(':');h.path[i]=k;sound.fx('forge');return again()}
   if(b=g('gu')){const[k,t]=b.dataset.gu.split(':');if(h.gem[k][t-1]>=3){h.gem[k][t-1]-=3;h.gem[k][t]++;sound.fx('acorn')}return again()}
@@ -941,7 +941,7 @@ function gameQs(id,n){if(CQ){const c=chosen(n);if(c.length)return c}const q=unas
 const quest=makeQuest({mult,cat:q=>cat(q),bmw:q=>bmw(q),verdict,districts:DISTRICTS,house,mix,esc:E,fx:sound.fx,music:sound.play,set:setting,hero,save:keep,
   look:()=>{const a=SCARF[S.look.s|0]||SCARF[0];return{scarf:[a[2],a[3]],hat:(HAT[S.look.h|0]||HAT[0])[2],n:[S.look.s,S.look.h,S.look.a|0,S.look.c|0],kind:animalOf(S.look),pal:coloursOf(S.look)}},
   kid:()=>KID||(CQ?.kid?1:0),speak:canSpeak?speak:null,
-  questions:gameQs,
+  questions:gameQs,must:()=>!!LK,
   orders:id=>CQ?cqAsk(9,q=>q.k=='ord').filter(q=>LK||!rests(q)).slice(0,2):unasked(bankOf(id).filter(q=>q.k=='ord'),2),asked(q){const h=hero();if(q.id&&!h.asked.includes(q.id)){h.asked.push(q.id);keep()}},
   record:recordQ,bm:q=>bm(q),fast,guessing,cool,
   stand(k,el){root={k,el};prepK='';$('body').innerHTML='';el.onclick=campTap;camp()},leave(){root=null},
@@ -970,7 +970,7 @@ const net={ok:()=>!!DB&&!!me&&!KID&&!LK,name:()=>S.nick.v,setName(n){S.nick={v:n
 let guest=null;Object.assign(box,{net,guest(k='hold'){if(guest?.k!=k)return null;const g=guest.v;guest=null;return g},link:async(k,o)=>SITE+'#'+k+'='+await pack(o),copy:copyOut});
 const boxFor=k=>({...box,load(f){return S[k]??={n:0,...f()}},save(o){const c=S[k];if(c&&c!==o&&played(c)>played(o)){keepOld(k,o);setTimeout(()=>reopen(k));return}o.n=(o.n??(o.at?1000:0))+1;S[k]=o;dirty.add(k);save()}});
 const arcade=makeArcade(box);let GM={};
-const NEWG={td:['moth','makeMoth'],fa:['farm','makeFarm'],rr:['dash','makeDash'],kt:['kart','makeKart'],mt:['jam','makeJam'],cb:['toys','makeToys'],rc:['cook','makeCook'],bk:['cubs','makeCubs'],rg:['rig','makeRig']}; // these load only when somebody opens them
+const NEWG={td:['moth','makeMoth'],fa:['farm','makeFarm'],rr:['dash','makeDash'],kt:['kart','makeKart'],mt:['jam','makeJam'],cb:['toys','makeToys'],rc:['cook','makeCook'],bk:['cubs','makeCubs'],rg:['rig','makeRig'],ly:['lily','makeLily']}; // these load only when somebody opens them
 const GAMEKEY={hold:'hd',wild:'wl',glass:'gl',lane:'bl',...Object.fromEntries(Object.entries(NEWG).map(([k,v])=>[v[0],k]))};
 const openGame=async k=>{if(LK&&!(opened()&&LK.c.games.some(g=>GAMEKEY[g]==k)))return desk();place=null;show('arc');
   if(cloud=='wait'){const b=$('aload');b.hidden=false;b.innerHTML='<h2>Finding your saved game</h2><p>This takes a moment.</p>';$('abar').innerHTML='';$('asheet').hidden=true;$('apills').innerHTML='';$('apills').dataset.h='';await Promise.race([cloudP,new Promise(f=>setTimeout(f,9000))]);if($('arc').hidden)return;b.hidden=true}
@@ -997,7 +997,8 @@ function hall(){if(LK)return desk(); // every game in one place
   ${c('toys','art-toys.webp','Toy Box Battle','Collect wind-up toys, build a deck and take the tabletop.',S.cb?`${S.cb.cups} cups`:'Card battles')}
   ${c('cook','art-cook.webp','The Copper Pot','Cook fast, serve hot and keep the whole street happy.',S.rc?`Day ${S.rc.day}`:'Restaurant rush')}
   ${c('cubs','art-cubs.webp','Little Isle','Dig, stack and build your own small island, one block at a time.',S.bk?`${S.bk.done.length} plans built`:'Building')}
-  ${c('rig','art-rig.webp','Tinker Trail','Build a vehicle out of parts, then drive it over hills, gaps, ponds and walls.',S.rg?`${Object.keys(S.rg.st).length} of 12 trails`:'Vehicle builder')}</div>
+  ${c('rig','art-rig.webp','Tinker Trail','Build a vehicle out of parts, then drive it over hills, gaps, ponds and walls.',S.rg?`${Object.keys(S.rg.st).length} of 20 trails`:'Vehicle builder')}
+  ${c('lily','art-lily.webp','Lily Letters','Slide from pad to pad to spell every hidden word, and find out what each one means.',S.ly?`${S.ly.known} words found`:'Word game')}</div>
   <button class="plain" data-cq="1" style="width:100%;margin-top:18px;line-height:1.3;overflow-wrap:anywhere">Questions: ${cqLine()}</button><p class="small" style="margin-top:8px">All the games use these questions. Pick subjects, or bring your own.</p>`;
   if($('lpb'))$('lpb').onclick=()=>pass.page();inCamp=1;show('page','quest');
 }
@@ -1845,7 +1846,7 @@ async function fromLink(){
 /* ---------- class plans: a teacher or parent picks the steps and the games, and a link puts a student's device in student mode ---------- */
 // LK is the plan this device follows: c the plan, r what was answered in each step, n right answers in each step, f steps finished, d today's count
 let LK=null;
-const GAMES5=[['quest','Lantern Quest','art-quest.webp'],['hold','Hearthhold','art-hold.webp'],['wild','Wildlight','art-wild.webp'],['glass','The Glasshouse','art-glass.webp'],['lane','Burrow Lane','art-lane.webp'],['moth','Mothlight','art-moth.webp'],['farm','Clover Acre','art-farm.webp'],['dash','Rooftop Run','art-dash.webp'],['kart','Acorn Cup','art-kart.webp'],['jam','Jam Orchard','art-jam.webp'],['toys','Toy Box Battle','art-toys.webp'],['cook','The Copper Pot','art-cook.webp'],['cubs','Little Isle','art-cubs.webp'],['rig','Tinker Trail','art-rig.webp']],AG3=['Grown-up and teen','Ages 5 to 7','Ages 8 to 12'];
+const GAMES5=[['quest','Lantern Quest','art-quest.webp'],['hold','Hearthhold','art-hold.webp'],['wild','Wildlight','art-wild.webp'],['glass','The Glasshouse','art-glass.webp'],['lane','Burrow Lane','art-lane.webp'],['moth','Mothlight','art-moth.webp'],['farm','Clover Acre','art-farm.webp'],['dash','Rooftop Run','art-dash.webp'],['kart','Acorn Cup','art-kart.webp'],['jam','Jam Orchard','art-jam.webp'],['toys','Toy Box Battle','art-toys.webp'],['cook','The Copper Pot','art-cook.webp'],['cubs','Little Isle','art-cubs.webp'],['rig','Tinker Trail','art-rig.webp'],['lily','Lily Letters','art-lily.webp']],AG3=['Grown-up and teen','Ages 5 to 7','Ages 8 to 12'];
 const keepLK=()=>{try{LK?localStorage.setItem(BASE+'lock',JSON.stringify(LK)):localStorage.removeItem(BASE+'lock')}catch{}};
 const pinOf=(id,p)=>{let h=2166136261;for(let k=0;k<4e3;k++)for(const c of id+p)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return h.toString(36)};
 const torId=i=>topicOf(i)?.room=='torah'||ROOM.torah.some(t=>t.id==i);
@@ -1907,7 +1908,7 @@ function offerPlan(c){
 }
 // the teacher's side
 const plans=()=>CLASS.plans??=[];
-const newPlan=()=>({id:newId(),at:Date.now(),title:'',steps:[],games:GAMES5.map(g=>g[0]),need:10,mins:30,bonus:1,age:2,pin:String(1000+R(9000))});
+const newPlan=()=>({id:newId(),at:Date.now(),title:'',steps:[],games:GAMES5.map(g=>g[0]),need:0,mins:30,bonus:1,age:2,pin:String(1000+R(9000))});
 function classes(){
   askClass();place=()=>WEB?games():teacher();$('body').innerHTML=`<h1>Class plans</h1><p style="margin-top:8px">Pick the lessons, quizzes and games your students or children may use, then send them one link. Their app shows only that, until you enter your PIN.</p>${plans().map(x=>`<div class="sets"><button type="button" data-cp="${x.id}">${E(x.title||'Untitled plan')}<small>${x.steps.length} ${x.steps.length==1?'step':'steps'}, ${x.games.length} games</small></button></div>`).join('')}${wide('cn','Make a class plan','big')}${WEB?wide('cq1','Just send a set of questions'):''}${wide('bt','Back')}
   <p class="small">Student mode keeps a child on task on the device where they open your link. It isn't a security lock: clearing the browser's data removes it. Results come to you when the student sends them.</p>`;show('page','games');
@@ -1918,7 +1919,7 @@ function plan1(x,msg=''){
   $('body').innerHTML=`<h1>${x.title?E(x.title):'New class plan'}</h1><label class="lab" for="cpt">Name</label><input class="field" id="cpt" maxlength="80" autocomplete="off" placeholder="For example, Grade 3 math" value="${E(x.title)}">
   <h2>Study plan</h2><p class="small" style="margin-top:4px">Students do these in order. The games ask questions from the step they're on.</p>${x.steps.map((s,i)=>`<div class="stpl"><i>${i+1}</i><span><b>${E(s.t)}</b><small>${s.read?'Reading':s.ids?'Ready-made, 10 right answers to finish':`${s.qs.length} ${s.qs.length==1?'question':'questions'}`}</small></span>${i?`<button type="button" class="plain" data-up="${i}" aria-label="Move ${E(s.t)} up">↑</button>`:''}<button type="button" class="plain" data-rm1="${i}" aria-label="Remove ${E(s.t)}">✕</button></div>`).join('')||'<div class="note"><p>No steps yet.</p></div>'}${wide('csa','Add a step',x.steps.length?'plain':'big')}
   <h2>Games they can play</h2><div class="chips" id="cgm">${GAMES5.map(g=>`<button type="button" data-ga="${g[0]}" aria-pressed="${x.games.includes(g[0])}" class="${x.games.includes(g[0])?'sel':''}">${g[1]}</button>`).join('')}</div>
-  <label class="lab" for="cnd">When do the games open?</label><select class="field" id="cnd">${[[0,'Always open'],[5,'After 5 right answers each day'],[10,'After 10 right answers each day'],[20,'After 20 right answers each day'],[30,'After 30 right answers each day']].map(o=>`<option value="${o[0]}" ${o[0]==x.need?'selected':''}>${o[1]}</option>`).join('')}</select>
+  <label class="lab" for="cnd">When do the games open?</label><select class="field" id="cnd">${[[0,'Always open (suggested)'],[5,'After 5 right answers each day'],[10,'After 10 right answers each day'],[20,'After 20 right answers each day'],[30,'After 30 right answers each day']].map(o=>`<option value="${o[0]}" ${o[0]==x.need?'selected':''}>${o[1]}</option>`).join('')}</select>
   <label class="lab" for="cmn">How long can they play each day?</label><select class="field" id="cmn">${[[10,'10 minutes'],[15,'15 minutes'],[20,'20 minutes'],[30,'30 minutes (suggested)'],[45,'45 minutes'],[60,'60 minutes'],[0,'No limit']].map(o=>`<option value="${o[0]}" ${o[0]==(x.mins||0)?'selected':''}>${o[1]}</option>`).join('')}</select>
   <label style="display:flex;gap:10px;align-items:center;margin-top:12px;font-weight:700"><input type="checkbox" id="cbn" ${x.bonus?'checked':''} style="width:24px;height:24px;flex:none">Right answers inside a game earn extra minutes</label>
   <div class="note"><p>A little extra play is a good thing here. The games ask questions from the step your students are on, so they keep learning while they play. The clock stops whenever a question is up.</p></div>

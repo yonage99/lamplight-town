@@ -60,7 +60,7 @@ boss:{
  garden:{n:'The Great Gloom',pat:['fan','charge','rain','slam','lob','summon'],gift:['w','w11'],armour:'a7',
   pre:['You light them, and I put them out. That is all I know how to do.','{me}, listen to him. He never learned. No one ever stopped to teach him.'],post:["I can't read. I was ashamed, so I made it dark, so nobody else could either.",'Then come and sit by the lamp, {me} said. We will start with the letter A.','And that is how the town got its first night school. Keeper of the Lamps, this armour is yours.']}},
 intro:{
- market:['You must be {me}. I am Wren, the last lamplighter, and my knees are not what they were.','The Great Gloom has put out the lamps. When a lamp goes dark, people forget what they knew.','Take this sword. Fight what you must. But at each lamp you will need your head, not your arm.'],
+ market:['You must be {me}. I am Wren, the last lamplighter, and my knees are not what they were.','The Great Gloom has put out the lamps. When a lamp goes dark, people forget what they knew.','Take this sword. Fight what you must. Every lamp you reach will light for you. Answer its question too, and it pays you back.'],
  hearth:['Hearth Lane has gone cold. People have forgotten how to cook, how to mend, how to look after each other.'],
  scholars:['The library was the first to go quiet. Watch the inklings. They throw things from far away.'],
  harbour:['Mind the water, and mind your footing on the rafts. The captain was a kind man once.'],

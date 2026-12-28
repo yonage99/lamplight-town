@@ -265,7 +265,7 @@ function draw(dt=.016){
   for(const l of W.lamps)if(inv(l.x-60,700)){
     rr(l.x-3.500,l.y-120,7,120,3,'#12383e');rr(l.x-12,l.y-8,24,8,3,'#12383e');if(l.st==2)glow(l.x,l.y-134,110,.85);rr(l.x-11,l.y-150,22,28,5,l.st==2?'#ffd25e':l.st==3?'#8b7f62':'#4b5f63');poly('#12383e',l.x-15,l.y-149,l.x,l.y-163,l.x+15,l.y-149);
     if(l.st==1){rr(l.a+95,l.y-LH-76,l.q?.seq?355:300,5,2,'#6d4433');l.hang.forEach((h,i)=>{if(h.bad>0)h.bad-=1/60;lantern(h.x+(h.bad>0?Math.sin(t*60)*4:0),h.y,h.n?'#23803c':h.bad>0?'#c4311b':COL[i],h.n||LET[i],h.off,t,i)})}
-    if(l.st<2)fog(l.gate,l.y,t);
+    if(l.st<2&&W.must)fog(l.gate,l.y,t);
   }
   for(const s of W.solids){if(s.gone>0||!inv(s.x,s.w))continue;
     if(s.k=='ground'){c.fillStyle=body;c.beginPath();c.roundRect(s.x,s.y,s.w,s.h,[10,10,0,0]);c.fill();c.fillStyle=body2;for(let x=Math.ceil(s.x/70)*70;x<s.x+s.w-30;x+=70)c.fillRect(x+8,s.y+34+((x/70)%3+3)%3*16,22,7);rr(s.x,s.y,s.w,13,[10,10,5,5],top)}
@@ -339,6 +339,7 @@ function toll(e,boss,o){
 function strike(e,mult,boss,kx=0,o={}){ // the hero, a friend or a gadget hits something
   if(!boss&&e.dead)return;const S=W.st,own=!o.type&&!o.pet,[m,lab]=toll(e,boss,o),off=boss?e.stun>0:e.stag>0;
   let x=mult*m*(off?(boss?2:1.7)*(has('b4')?1.35:1):boss?.85:1);if(own&&W.rip>0){x*=2.5;W.rip=0;say(e.x,(boss?e.by-140:e.y-66),'Riposte!','#ffd25e',1,20)}
+  if(boss&&e.wall>0){x*=.4;if(Math.random()<.4)say(e.x+30,e.by-90,'Shielded','#9cc8f5',.7,14)}
   const cr=Math.random()<S.crit, d=Math.max(1,Math.round(S.atk*(W.pep>0?1.5:1)*x*(cr?1.8:1)*(.92+Math.random()*.16)));
   e.hp-=d;W.stop=cr||o.big?.07:.035;if(S.steal)W.hp=Math.min(S.hp,W.hp+d*S.steal);
   const y=boss?e.by-110:e.y-44*e.sc,hy=boss?e.by-50:e.y-18;say(e.x+(Math.random()-.5)*20,y,d,cr?'#ffd25e':m<=.7?'#b9c4cc':'#fff',.7,cr||m>=1.3?24:m<=.7?14:17);if(lab)say(e.x,y-22,lab,m>=1.3||lab=='Bubble popped'||lab=='From behind'?'#a8f0b0':'#cfd8de',.8,14);
@@ -390,8 +391,17 @@ function defend(){ // one button: roll while moving, guard while still, crash do
   const f=W.fox;if(W.over)return;if(!f.on&&f.coy<=0){if(has('g4')&&!f.slam&&pay(18)){f.slam=1;f.vy=760;f.vx=0;f.atk=0;api.fx('swing')}else roll();return}
   if(key.l||key.r)return roll();if(W.stm<8)return tired();f.guard=.001;f.atk=0;api.fx('jump')}
 function roll(){const f=W.fox;if(f.roll>0||f.cool>0||W.over||!pay(W.st.arm=='a0'?11:22))return;f.guard=0;f.roll=.38;f.cool=.75;f.atk=0;f.rd=key.l?-1:key.r?1:f.face;f.face=f.rd;api.fx('roll')}
+// down on the trail: rest at the last lamp for nothing, or answer one to carry on from the very spot
+function pop(q,then){ // a question on an ordinary card
+  const p=$('qmsg'),t0=performance.now();p.innerHTML=`<h2 style="overflow-wrap:anywhere">${esc(q.q)}</h2><div class="aqo">${q.opts.map((o,i)=>`<button data-o="${i}">${esc(o)}</button>`).join('')}</div>`;p.hidden=false;W.hold=1;release();$('say').textContent=q.q;
+  p.querySelectorAll('[data-o]').forEach(b=>b.onclick=e=>{e.stopPropagation();const ok=q.opts[+b.dataset.o]===q.right,ms=performance.now()-t0;api.record(q.src,ok,ms);if(ok){W.good++;bump('right')}W.asks++;W.row=ok?(W.row||0)+1:0;panel(`${api.verdict(ok)}${ok?'':`<p style="font-weight:800">The right answer is: ${esc(q.right)}</p>`}<p>${esc(q.why)}</p>${api.bmw(q.src)}`,()=>then(ok),ok?'Get up':'Next');if(api.guessing(ok)&&!ok)api.cool(p.querySelector('.big'))})}
 function rest(){
-  W.last=W.fox.x;W.hp=W.st.hp;W.rests++;back(W.home);W.balls=[];W.shots=[];const b=W.boss;if(b&&!['calm','gone'].includes(b.st)&&b.st!='wait'){b.st='wait';b.hang=[];b.x=b.a+500;b.by=b.y;b.hp=Math.min(b.max,b.hp+b.max*.15);ask(null)}
+  if((W.ups||0)>2)return lampRest();const f=W.fox;W.hp=0;hud();
+  panel(`<h2>Down you go</h2><p>Answer one question and get up right here with full health, or rest and start again from the last lamp.</p><button class="big" id="qup" style="margin-bottom:10px">Answer one to get up</button>`,lampRest,'Rest at the last lamp');$('qmsg').querySelector(':scope>.big:last-child').className='plain big2';
+  $('qup').onclick=e=>{e.stopPropagation();W.ups=(W.ups||0)+1;pop(deal(),ok=>{if(!ok)return lampRest();W.hp=W.st.hp;W.stm=W.st.st;W.balls=[];if(f.y>300)back(W.ok);f.safe=2.500;f.vx=0;puff(f.x,f.y-30,40,'#ffe08a',260);say(f.x,f.y-80,'Back on your feet!','#a8f0b0',1.500,20);api.fx('level');hud()})}
+}
+function lampRest(){
+  W.last=W.fox.x;W.hp=W.st.hp;W.rests++;back(W.home);W.balls=[];W.shots=[];const b=W.boss;if(b&&!['calm','gone'].includes(b.st)&&b.st!='wait'){b.st='wait';b.hang=[];b.x=b.a+500;b.wall=0;b.offer=0;b.by=b.y;b.hp=Math.min(b.max,b.hp+b.max*.15);ask(null)}
   W.foes.forEach(e=>{if(!e.dead){e.hp=e.max;e.po=e.stag=e.burn=0}});W.stm=W.st.st;const near=W.foes.filter(e=>!e.dead&&Math.abs(e.x-W.last)<500)[0],hint=b&&b.met&&b.st!='calm'?RPG.bossRule[b.id].tip:near?RPG.foe[near.k].tip:'';if(b&&b.met)R().know[b.id+'*']=1;else if(near)R().know[near.k+'*']=1;
   panel(`<h2>A rest by the lamp</h2><p>${esc(R().name)} catches a breath. Your health is full again, and you keep every coin and everything you've learned.</p>${hint?`<p style="font-weight:800">Wren says: ${esc(hint)}</p>`:''}`,()=>{});
 }
@@ -484,13 +494,19 @@ function tip(p){const e=$('qtip');if(!p||p.done){e.hidden=true;return}if(!p.clue
 /* ---------- questions and talk ---------- */
 function ask(q){
   if(q&&W.q!=q)W.qT=0;W.q=q;const p=$('qask');p.hidden=!q;if(!q)return;const t0=performance.now();
-  p.className='';p.style.cssText='';p.innerHTML='<div class="qc">'+(api.bm?api.bm(q.src):'')+(api.kid()&&api.speak?'<button data-qc="say" aria-label="Read it to me">🔊</button>':'')+'<button data-qc="read" aria-label="Stop and get help">?</button><button data-qc="fold" aria-label="Hide the question"></button></div>'+`<b>${esc(q.q)}</b>`+(api.cat?api.cat(q.src):'')+(q.seq?'<p id="qtry"></p>':'')+q.opts.map((o,i)=>`<div id="qo${i}"><i style="background:${COL[i]}">${LET[i]}</i><span>${esc(o)}</span></div>`).join('')+(q.seq?`<small>Read them first. Then jump into the lanterns in order, first step first. You can slip twice.</small>`:'<small>Read it first. Then jump into the lantern with your answer.</small>')+'<div id="qtools"></div><button class="big" id="qready" disabled>Ready</button>';tools();
+  p.className='';p.style.cssText='';p.innerHTML='<div class="qc">'+(api.bm?api.bm(q.src):'')+(api.kid()&&api.speak?'<button data-qc="say" aria-label="Read it to me">🔊</button>':'')+'<button data-qc="read" aria-label="Stop and get help">?</button><button data-qc="fold" aria-label="Hide the question"></button></div>'+`<b>${esc(q.q)}</b>`+(api.cat?api.cat(q.src):'')+(q.seq?'<p id="qtry"></p>':'')+q.opts.map((o,i)=>`<div id="qo${i}"><i style="background:${COL[i]}">${LET[i]}</i><span>${esc(o)}</span></div>`).join('')+(q.seq?`<small>Read them first. Then jump into the lanterns in order, first step first. You can slip twice.</small>`:'<small>Read it first. Then jump into the lantern with your answer.</small>')+'<div id="qtools"></div><button class="big" id="qready" disabled>Ready</button>'+(spot()?.opt?'<button class="plain" id="qskip" style="width:100%;margin-top:9px">Not now</button>':'');tools();if($('qskip'))$('qskip').onclick=notNow;
   if(q.seq)marks(q);
   // everything stands still until Ready, and the lanterns only wake once the hero is back on the ground
   W.hold=1;W.armed=0;release();W.fox.vx=0;W.fox.buf=0;W.fox.atk=0;const b=$('qready'),g=()=>{if(!b.isConnected||!W)return;b.disabled=false;b.focus({preventScroll:true})};setTimeout(g,700);
-  b.onclick=()=>{W.qT+=(performance.now()-t0)/1000;b.remove();p.className='play';fit();W.hold=0;W.armed=.01;last=0};
+  b.onclick=()=>{W.qT+=(performance.now()-t0)/1000;b.remove();$('qskip')?.remove();p.className='play';fit();W.hold=0;W.armed=.01;last=0};
   $('say').textContent=q.q+' '+q.opts.map((o,i)=>LET[i]+', '+o).join('. ');
 }
+// questions on a trail are extras: a reward at a lit lamp, or a quick way through a boss's shield
+function bonus(l){
+  $('qshop').hidden=true;W.offer=null;api.fx('lamp');
+  if(l==W.boss){l.offer=0;l.opt=1;l.st='ask';l.t=0;W.balls=[];l.q=l.kept||deal();l.hang=hang(l.q,l.a,l.y);return ask(l.q)}
+  l.free=0;l.opt=1;l.st=1;l.q??=l==W.lamps[1]&&W.ord.length?dealOrder(W.ord[W.ordN]):deal();l.hang=hang(l.q,l.a,l.y);ask(l.q)}
+function notNow(){const l=spot();if(!l)return;if(l==W.boss){l.kept=l.q;l.q=null;l.hang=[];l.st='idle';l.t=0;l.offer=l.wall>0?1:0}else{l.st=3;l.free=1;l.hang=[]}ask(null);release();W.hold=0;last=0}
 function deal(qs=W.qs,i=W.qi++){if(qs==W.qs&&i>=qs.length)W.qs=qs=[...qs,...api.questions(W.id,6)];const q=qs[i%qs.length];api.asked(q);const tf=q.k=='tf', right=tf?(q.a?'True':'False'):q.a, w=tf?[]:api.mix(q.w).slice(0,R().c=='c4'?1:2);return{src:q,q:q.q,opts:tf?['True','False']:api.mix([right,...w]),right,why:q.why}}
 // once play starts, the card shrinks until it sits clear above the lanterns
 function fit(){
@@ -574,7 +590,7 @@ function reward(q,quick){
 }
 function panel(html,then,btn='Go on'){
   const p=$('qmsg');p.innerHTML=html+`<button class="big">${btn}</button>`;p.hidden=false;$('say').textContent=p.textContent;W.hold=1;release();
-  const bt=p.querySelector(':scope>.big');p.onclick=null;bt.onclick=()=>{p.hidden=true;W.hold=$('qready')?1:0;last=0;then()};setTimeout(()=>bt.isConnected&&bt.focus({preventScroll:true}),500);
+  const bt=[...p.querySelectorAll(':scope>.big')].pop();p.onclick=null;bt.onclick=()=>{p.hidden=true;W.hold=$('qready')?1:0;last=0;then()};setTimeout(()=>bt.isConnected&&bt.focus({preventScroll:true}),500);
 }
 function talk(lines,then){ // [[who, words], ...]
   let i=0;const next=()=>{if(i>=lines.length)return then();const [who,s]=lines[i++],b=RPG.boss[who];panel(`<div class="tk"><img alt="" src="${portrait(who)}"><div><b>${esc(b?b.n:who=='me'?R().name:who)}</b><p>${esc(s.replace(/\{me\}/g,R().name))}</p></div></div>`,next,'Next')};next();
@@ -620,7 +636,7 @@ function step(dt){
   if(!f.hook)f.vy=Math.min(f.slam?900:820,f.vy+g*dt);
   let nx=f.x+f.vx*dt;
   for(const s of W.solids)if((s.k=='ground'||s.k=='crate')&&!s.gone&&nx+HW>s.x&&nx-HW<s.x+s.w&&f.y>s.y+3&&f.y-HH<s.y+s.h){if(f.x<=s.x-HW+4)nx=s.x-HW;else if(f.x>=s.x+s.w+HW-4)nx=s.x+s.w+HW;f.vx=0}
-  for(const l of W.lamps)if(l.st<2&&nx>l.gate-34&&f.x<=l.gate)nx=l.gate-34;
+  if(api.must?.())for(const l of W.lamps)if(l.st<2&&nx>l.gate-34&&f.x<=l.gate)nx=l.gate-34;
   let pz=null;for(const p of W.puz){if(!p.done){if(nx>p.gate-34&&f.x<=p.gate)nx=p.gate-34;if(f.x>p.a+20&&f.x<p.gate)pz=p}if(p.jig&&(p.jig[1]-=dt)<0)p.jig=null}W.pzOn=pz;if(pz)tip(pz);else word(!W.q&&!(W.boss&&!['wait','calm','gone'].includes(W.boss.st))?secret():'');
   const b=W.boss;if(b&&!['wait','calm','gone'].includes(b.st))nx=Math.max(b.l,Math.min(b.r,nx));
   f.x=Math.max(-90,Math.min(W.end,nx));
@@ -675,10 +691,11 @@ function step(dt){
   if(W.armed&&W.armed<1&&f.on&&(W.armed+=dt)>.2)W.armed=1;
   const touch=hs=>W.armed!==1?-1:hs.findIndex(h=>!h.n&&!h.off&&Math.abs(h.x-f.x)<30&&Math.abs(h.y-(f.y-30))<36);
   for(const l of W.lamps){
+    if(l.st==0&&f.x>l.a+70&&f.x<l.gate&&!api.must?.()){l.st=3;l.free=1;W.home={x:l.x+30,y:l.y};W.hp=Math.min(W.st.hp,W.hp+W.st.hp*.25);puff(l.x,l.y-134,24,'#ffe08a',200);say(l.x,l.y-170,'Lamp lit','#ffe08a',1.4,20);api.fx('lamp');hud()}
     if(l.st==0&&f.x>l.a+70&&f.x<l.gate){l.st=1;l.q=l==W.lamps[1]&&W.ord.length?dealOrder(W.ord[W.ordN]):deal();l.hang=hang(l.q,l.a,l.y);ask(l.q);api.fx('lamp');return}
-    if(l.st==1){if(W.q!=l.q&&f.x>l.a+20){ask(l.q);return}const i=touch(l.hang);if(i>=0){const a=l.q.seq?0:answer(l,i);l.st=l.q.seq?stepHit(l,i):a==null?1:a?2:3;if(l.st==1)return;l.hang=[];W.home={x:l.x+30,y:l.y};return}}
+    if(l.st==1){if(l.opt&&(f.x>l.gate+10||f.x<l.a-20)){l.st=3;l.free=1;l.hang=[];ask(null);continue}if(W.q!=l.q&&f.x>l.a+20){ask(l.q);return}const i=touch(l.hang);if(i>=0){const a=l.q.seq?0:answer(l,i);l.st=l.q.seq?stepHit(l,i):a==null?1:a?2:3;if(l.st==1)return;l.hang=[];W.home={x:l.x+30,y:l.y};return}}
   }
-  const st=b&&!['wait','calm','gone'].includes(b.st)?null:W.stalls.find(q=>Math.abs(q.x-f.x)<70&&Math.abs(q.y-f.y)<60)||null;if(st!=W.stand){W.stand=st;$('qshop').hidden=!st;if(st)$('qshop').textContent=STAND[st.k][2]}
+  const st=b&&!['wait','calm','gone'].includes(b.st)?null:W.stalls.find(q=>Math.abs(q.x-f.x)<70&&Math.abs(q.y-f.y)<60)||null;const of=W.q?null:b?.offer?b:W.lamps.find(l=>l.free&&f.x>l.a-10&&f.x<l.gate+10)||null;if(st!=W.stand||of!=W.offer){W.stand=st;W.offer=of;const s=$('qshop');s.hidden=!st&&!of;s.style.top=of?of==b?'150px':'178px':'';if(st||of)s.textContent=of?of==b?'Answer to break the shield':'Answer for a reward':STAND[st.k][2]}
   if(b)bossStep(b,f,dt,touch);
   const n=W.lamps.length+(b?2:0),on=W.lamps.reduce((s,l)=>s+(l.st==2?1:l.st==3?.5:0),0)+(b?2*(1-Math.max(0,b.hp)/b.max):0);
   if(!W.over)W.lit+=(on/n*.92-W.lit)*Math.min(1,dt*1.5);
@@ -688,10 +705,12 @@ function bossStep(b,f,dt,touch){
   b.t+=dt;b.hit-=dt;b.stun-=dt;const B=RPG.boss[b.id],dx=f.x-b.x,rage=1+(1-b.hp/b.max)*.5;
   if(b.st=='wait'){if(f.x>b.a+150&&f.on){const go=()=>{b.st='idle';b.t=0;hud()};W.home={x:b.a+20,y:b.y};if(b.met)go();else{b.met=1;talk([[b.id,B.pre[0]],['Wren',B.pre[1]]],go)}}return}
   if(b.st=='calm'){b.calm=Math.min(1,b.calm+dt);return}
-  if(b.st=='ask'){b.by+=(b.y-b.by)*dt*6;b.x+=(b.a+520-b.x)*dt*3;b.d=-1;const i=touch(b.hang);if(i>=0){const ok=answer(b,i);if(ok==null)return;b.q=null;b.hang=[];b.t=0;if(ok){b.next-=.33;b.po=0;if(b.id=='garden')b.last=W.st.type;b.stun=5;b.st='idle';b.t=-4.500;W.shake=.3;say(b.x,b.by-130,'Shield broken!','#ffe08a',1.500,21)}else{b.hp=Math.min(b.max,b.hp+b.max*.05);b.again=5;b.st='idle'}}return}
+  if(b.st=='ask'){b.by+=(b.y-b.by)*dt*6;b.x+=(b.a+520-b.x)*dt*3;b.d=-1;const i=touch(b.hang);if(i>=0){const ok=answer(b,i);if(ok==null)return;b.q=null;b.hang=[];b.t=0;if(ok){if(!b.opt)b.next-=.33;b.wall=0;b.offer=0;b.kept=null;b.po=0;if(b.id=='garden')b.last=W.st.type;b.stun=5;b.st='idle';b.t=-4.500;W.shake=.3;say(b.x,b.by-130,'Shield broken!','#ffe08a',1.500,21)}else{if(!b.opt)b.hp=Math.min(b.max,b.hp+b.max*.05);b.kept=null;b.offer=0;b.again=5;b.st='idle'}}return}
   if(b.hp<=0){b.hp=0;b.st='calm';W.balls=[];ask(null);bump('boss');hud();W.shake=.4;for(let k=0;k<5;k++)puff(b.x,b.by-50,18,'#ffe08a',340);api.fx('win');talk(B.post.map((s,i)=>[i==0||B.post.length==2&&b.id!='wood'?b.id:'Wren',s]),()=>{});return}
   if(b.again>0)b.again-=dt;
-  if(b.hp/b.max<b.next&&b.next>.05&&b.stun<=0&&!(b.again>0)&&(b.st=='idle')&&b.by>=b.y-2){b.st='ask';b.t=0;W.balls=[];b.q=deal();b.hang=hang(b.q,b.a,b.y);ask(b.q);api.fx('lamp');return}
+  if(b.wall>0&&(b.wall-=dt)<=0){b.offer=0;b.kept=null;say(b.x,b.by-130,'The shield fades','#cfe0ff',1.400,19)}
+  if(b.hp/b.max<b.next&&b.next>.05&&b.st=='idle'&&!api.must?.()){b.next-=.33;b.wall=12;b.offer=1;b.kept=null;say(b.x,b.by-130,'Shield up!','#9cc8f5',1.500,21);api.fx('block')}
+  else if(b.hp/b.max<b.next&&b.next>.05&&b.stun<=0&&!(b.again>0)&&(b.st=='idle')&&b.by>=b.y-2){b.st='ask';b.t=0;W.balls=[];b.q=deal();b.hang=hang(b.q,b.a,b.y);ask(b.q);api.fx('lamp');return}
   if(b.st=='idle'){if(b.stun<=0)b.d=Math.sign(dx)||1;if(b.t>.95/rage){b.st='warn';b.t=0;b.p=B.pat[b.c++%B.pat.length]}}
   else if(b.st=='warn'){if(b.t>.6/rage){b.st='act';b.t=0;b.n=0;b.tx=f.x;if(b.p=='slam'){b.vy=-760;b.vx=Math.max(-330,Math.min(330,dx/.78))}}}
   else{const p=b.p,B1=o=>{W.balls.push({x:b.x+b.d*30,y:b.by-60,r:11,l:3,floor:b.y,...o});api.fx('throw')};let end=.5;
@@ -714,11 +733,11 @@ function camera(dt){
   W.cam.x+=(tx-W.cam.x)*Math.min(1,dt*5);W.cam.y+=((lock??(ty<-70?ty+70:ty>0?ty:0))-W.cam.y)*Math.min(1,dt*4);W.cam.x=Math.max(-140,Math.min(W.end+120-vw,W.cam.x));
 }
 function finish(){
-  const ac=W.acorns.filter(a=>a.got).length,r=R(),x={id:W.id,stage:W.stage,stars:1+(W.good==W.asks?1:0)+(ac==3?1:0),coins:W.coins,loot:W.loot,kills:W.kills,good:W.good,asks:W.asks,acorns:ac,L:W.L,lv0:W.lv0,gifts:[]};
+  const ac=W.acorns.filter(a=>a.got).length,r=R(),x={id:W.id,stage:W.stage,stars:1+(!W.rests||W.asks>2&&W.good==W.asks?1:0)+(ac==3?1:0),coins:W.coins,loot:W.loot,kills:W.kills,good:W.good,asks:W.asks,acorns:ac,L:W.L,lv0:W.lv0,gifts:[]};
   if(!W.hits){bump('clean');x.clean=1}
   r.coins+=W.coins;gainXp((30+W.L*12)*W.st.xp);
   if(W.boss){const B=RPG.boss[W.id];for(const g of[B.gift[1],B.pet,B.armour])if(g&&!r.own.includes(g)){r.own.push(g);if(g[0]=='p')r.pl[g]=1;x.gifts.push(g)}}
-  if(W.asks>1&&W.good==W.asks){x.perfect=1;r.ore+=1;x.loot.ore+=1;r.coins+=30+W.L*10;x.coins+=30+W.L*10}
+  if(W.asks>2&&W.good==W.asks){x.perfect=1;r.ore+=1;x.loot.ore+=1;r.coins+=30+W.L*10;x.coins+=30+W.L*10}
   x.lv=r.lv;stop();api.done(x);
 }
 function frame(now){
@@ -742,7 +761,7 @@ function lens(k){
 function start(id,stage,from){
   W=build(id,stage);const st=stats();Object.assign(W,{st,t:0,lit:0,hp:st.hp,mp:50,coins:0,kills:0,hits:0,rests:0,good:0,asks:0,asked:0,qi:0,lv0:R().lv,cam:{x:-140,y:0},hold:0,pause:0,over:0,stop:0,shake:0,flash:0,ring:0,bolt:0,guard:1,pep:0,calm:0,ordN:0,stm:st.st,rest:0,tcd:0,rip:0,line:null,wind:0,last:0,loot:{gems:[],ore:0},q:null,qs:api.questions(id,W.lamps.length+8),ord:api.orders(id),
     fox:{x:0,y:0,vx:0,vy:0,face:1,on:null,coy:0,buf:0,two:1,run:0,sq:0,safe:0,atk:0,atkT:.3,combo:0,chain:0,roll:0,cool:0,ouch:0,done:new Set()},pet:{x:-40,y:0,face:1,c:2}});
-  W.home={x:0,y:0};W.ok={x:0,y:0};
+  W.home={x:0,y:0};W.ok={x:0,y:0};W.must=!!api.must?.();
   if(from?.lamp?.length){from.lamp.forEach((s,i)=>{const l=W.lamps[i];if(l&&s>1){l.st=s;W.home={x:l.x+30,y:l.y}}});Object.assign(W,from.n);W.acorns.forEach((a,i)=>a.got=from.ac[i]);W.foes.forEach(e=>{if(e.x<W.home.x)e.dead=1});W.chests.forEach(h=>{if(h.x<W.home.x)h.open=1});W.puz.forEach(p=>{if(p.a<W.home.x)p.done=1});W.cages.forEach(h=>{if(h.x<W.home.x)h.free=9});W.ok=W.home;back(W.home)}
   loadPics();key={};acc=0;last=0;run=true;$('qmsg').hidden=true;$('qtip').hidden=true;ask(null);size();hud();requestAnimationFrame(frame);
   const r=R(),k='i'+id;if(!from&&stage==1&&!r.seen[k]){r.seen[k]=1;api.save();const how=!r.seen.how;r.seen.how=1;talk(RPG.intro[id].map(s=>['Wren',s]),()=>{if(how)panel(`<h2>How to fight</h2><p><b>Hit</b> to swing, or hold it and let go for a charged blow. Green is your stamina, so don't just hammer away.</p><p><b>Guard</b> while standing still. Raise it at the last moment for a perfect guard. While moving, the same button rolls.</p><p>Every monster has a weakness. Watch what your hits say, and switch weapons with <b>Swap</b>.</p>`,()=>{})})}
@@ -766,7 +785,7 @@ function pause(){
   panel(`<h2>Paused</h2><div class="tg"><button data-sw="music">Music: ${api.set('music')?'on':'off'}</button><button data-sw="snd">Sounds: ${api.set('snd')?'on':'off'}</button></div>`,()=>{},'Keep playing');
   $('qmsg').onclick=e=>{const b=e.target.closest('[data-sw]');if(b){api.set(b.dataset.sw,1);$('qmsg').hidden=true;pause()}};
 }
-$('qpause').onclick=pause;$('qbag').onclick=()=>counter('use');$('qshop').onclick=()=>visit(W?.stand?.k);
+$('qpause').onclick=pause;$('qbag').onclick=()=>counter('use');$('qshop').onclick=()=>W?.offer?bonus(W.offer):visit(W?.stand?.k);
 $('qask').onclick=e=>{const k=e.target.closest('[data-qc]')?.dataset.qc,p=$('qask');if(k=='fold'||p.classList.contains('fold')){p.classList.toggle('fold');fit();return}if(k=='say'&&W.q){const q=W.q;api.speak(q.q+'. '+q.opts.map((o,i)=>LET[i]+'. '+o).join('. '));return}if(k=='read'&&W.q&&!W.hold){const g=W.q.gone||[];ask(W.q);g.forEach(i=>$('qo'+i)?.classList.add('out'));return}const b=e.target.closest('[data-u]');if(b&&!b.disabled)use(b.dataset.u)};
 addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 new ResizeObserver(size).observe(cv);
