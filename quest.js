@@ -639,7 +639,9 @@ function step(dt){
   for(const s of W.sparks){if(s.got)continue;const dx=f.x-s.x,dy=f.y-24-s.y,m=Math.hypot(dx,dy);
     if(s.vx!=null){s.age=(s.age||0)+dt;s.vy+=900*dt;s.x+=s.vx*dt;s.y+=s.vy*dt;s.vx*=1-dt*2;if(s.y>s.floor){s.y=s.floor;s.vy*=-.4}if(s.age<.35)continue}
     if(m<mag*(s.vx!=null?1.8:1)){s.x+=dx/m*420*dt;s.y+=dy/m*420*dt}
-    if(m<26){s.got=1;if(s.heart){W.hp=Math.min(W.st.hp,W.hp+W.st.hp*.15);puff(s.x,s.y,8,'#ff9a8a');api.fx('heart')}else{W.coins+=Math.max(1,Math.round((s.v?1+W.L*.35:1)*W.st.coin));api.fx('coin')}hud()}}
+    // jumping over a coin collects it: anything in the fox's column, from her head down to ~170px below her feet (owner, Dec 28 2026)
+    const over=Math.abs(dx)<30&&s.y>f.y-HH-24&&s.y<f.y+170;
+    if(m<26||over){s.got=1;if(s.heart){W.hp=Math.min(W.st.hp,W.hp+W.st.hp*.15);puff(s.x,s.y,8,'#ff9a8a');api.fx('heart')}else{W.coins+=Math.max(1,Math.round((s.v?1+W.L*.35:1)*W.st.coin));api.fx('coin')}hud()}}
   for(const a of W.acorns)if(!a.got&&Math.abs(a.x-f.x)<28&&Math.abs(a.y-f.y+24)<40){a.got=1;bump('acorns');puff(a.x,a.y,20,'#f2b23e',200);api.fx('acorn');hud()}
   for(const h of W.chests)if(!h.open&&!(h.inn&&!h.inn.gone)&&Math.abs(h.x-f.x)<30&&Math.abs(h.y-f.y)<34){if(h.eye&&!h.eye.on){if(!(h.say>W.t)){h.say=W.t+3;say(h.x,h.y-50,'Locked. Hit the crystal','#bff0ff',1.4,16);api.fx('block')}continue}h.open=1;if(h.rich){find(h.x,h.y-74,W.L>12?2:1);ore(h.x,h.y-98,1+(W.L>9?1:0));bump('vaults')}bump('chests');const n=Math.round((16+W.L*7)*W.st.coin);W.coins+=n;say(h.x,h.y-44,'+'+n+' coins','#ffe08a',1.2,19);puff(h.x,h.y-20,22,'#ffd25e',220);api.fx('chest');hud()}
   for(const q of W.cages){if(q.j>0)q.j-=dt;if(q.free)q.free+=dt}
