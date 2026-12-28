@@ -31,7 +31,7 @@ A.iso=(x,z,dist,yaw=.785,pitch=.86)=>{cam.position.set(x+Math.sin(yaw)*Math.cos(
 // a still picture of anything, for buttons and cards
 const shots={};
 A.shot=(key,make,{size=200,yaw=.6,pitch=.35,pad=1.12}={})=>{
-  if(shots[key])return shots[key];if(!r3)return'';
+  key+=api.lookKey?.()||'';if(shots[key])return shots[key];if(!r3)return'';
   const s=new THREE.Scene(),o=make();s.environment=A.env;s.add(o);const k=new THREE.DirectionalLight('#ffe2bd',2.8);k.position.set(-50,90,80);s.add(k,new THREE.HemisphereLight('#fff0dc','#4a4468',1));
   const b=new THREE.Box3().setFromObject(o),c=b.getCenter(_v()),q=b.getBoundingSphere(new THREE.Sphere()),cm=new THREE.PerspectiveCamera(24,1,1,20000),d=q.radius/Math.sin(.209)*pad*.86;
   cm.position.set(c.x+Math.sin(yaw)*Math.cos(pitch)*d,c.y+Math.sin(pitch)*d,c.z+Math.cos(yaw)*Math.cos(pitch)*d);cm.lookAt(c);
@@ -94,10 +94,10 @@ A.ask=o=>{
   const show=()=>{if(i&&i%qs.length==0&&(o.free||o.need)){const m=api.qs(12);if(m.length)qs=m;i=0}q=api.deal(qs[i++%qs.length]);shown=false;A.sheet(`<p class="aqt">${esc(o.title)}${res.streak>1?`<b>${res.streak} in a row</b>`:''}</p>${bar()}<h2 class="aqq">${api.bm(q.src)}${esc(q.q)}</h2>${api.cat(q.src)}${api.kid()&&api.speak?'<button class="plain" data-a="say" style="margin:0 0 10px">Read it to me</button>':''}<div class="aqo">${q.opts.map((x,k)=>`<button data-a="o${k}">${esc(x)}</button>`).join('')}</div><div id="aqr" role="status"></div>`);$('asheet').className='ask';asking=me;t0=performance.now();$('say').textContent=q.q};
   const me={res,keep:o.keep,done:(r,left)=>o.done?.(r,left),tap(k){
     if(k=='say'){api.speak(q.q+'. '+q.opts.join('. '));return true}if(k=='afin'){finish();return true}if(k=='anx'){over()?finish():show();return true}
-    if(k[0]!='o'||shown)return false;shown=true;const ok=q.opts[+k.slice(1)]===q.right;res.asked++;res.log.push(ok);if(ok){res.right++;res.streak++;res.best=Math.max(res.best,res.streak)}else res.streak=0;const ms=performance.now()-t0,quick=ok&&api.fast(q,ms);res.fast=quick;if(quick)res.quick=(res.quick||0)+1;api.record(q.src,ok,ms);
+    if(k[0]!='o'||shown)return false;shown=true;const ok=q.opts[+k.slice(1)]===q.right;res.asked++;res.log.push(ok);if(ok){res.right++;res.streak++;res.best=Math.max(res.best,res.streak)}else res.streak=0;const ms=performance.now()-t0,quick=ok&&api.fast(q,ms);res.fast=quick;if(quick)res.quick=(res.quick||0)+1;const pays=api.record(q.src,ok,ms);
     document.querySelectorAll('#asheet .aqo button').forEach((b,j)=>{b.disabled=true;b.className=q.opts[j]===q.right?'good':j==+k.slice(1)?'bad':'dim'});const got=o.each?.(ok,res.streak,res)||'';
     document.querySelector('#asheet .aq0')?.replaceWith(document.createRange().createContextualFragment(bar()));
-    $('aqr').innerHTML=`${api.verdict(ok,quick?'Quick! Bonus earned':'')}${ok&&o.free&&!o.own?api.streakLine(res.streak):''}${got?`<p class="agot">${got}</p>`:''}${ok?'':`<p style="font-weight:800">The right answer is: ${esc(q.right)}</p>`}<p>${esc(q.why||'')}</p>${api.bmw(q.src)}<button class="big" data-a="anx" style="width:100%;margin-top:12px">${over()?o.end||'Done':o.need&&!ok?'Try another one':'Next question'}</button>${o.free?'<button class="plain" data-a="afin" style="width:100%;margin-top:10px">Stop here</button>':''}`;if(api.guessing(ok))api.cool($('aqr').querySelector('.big'));$('aqr').querySelector('.big').focus({preventScroll:true});$('aqr').scrollIntoView({block:'end'});return true}};
+    $('aqr').innerHTML=`${api.verdict(ok,ok&&pays===false?'You knew this one, so no sparks':quick?'Quick! Bonus earned':'')}${ok&&o.free&&!o.own?api.streakLine(res.streak):''}${got?`<p class="agot">${got}</p>`:''}${ok?'':`<p style="font-weight:800">The right answer is: ${esc(q.right)}</p>`}<p>${esc(q.why||'')}</p>${api.bmw(q.src)}<button class="big" data-a="anx" style="width:100%;margin-top:12px">${over()?o.end||'Done':o.need&&!ok?'Try another one':'Next question'}</button>${o.free?'<button class="plain" data-a="afin" style="width:100%;margin-top:10px">Stop here</button>':''}`;if(api.guessing(ok))api.cool($('aqr').querySelector('.big'));$('aqr').querySelector('.big').focus({preventScroll:true});$('aqr').scrollIntoView({block:'end'});return true}};
   if(!qs.length){A.toast('No questions are loaded. Pick some from the Quest tab.');return}show();
 };
 A.asking=()=>!!asking;

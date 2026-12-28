@@ -1,7 +1,7 @@
 // Rooftop Run: an endless dash over the town's rooftops. Swipe to change lane, leap and slide.
 function makeDash(api){
 const R=Math.random,pick=a=>a[Math.floor(R()*a.length)],L=26,FAR=1500,$=i=>document.getElementById(i);
-const RUN=[['fox','Your fox','Ready for anything.',0],['Pip','Pip','Coins are worth 10% more.',900],['Marta','Marta','Jumps a little higher.',1600],['Wren','Wren','Gadgets last 20% longer.',2600],['Bram','Bram','Starts every run with a bubble.',4000]];
+const RUN=[['fox','You','Ready for anything.',0],['Pip','Pip','Coins are worth 10% more.',900],['Marta','Marta','Jumps a little higher.',1600],['Wren','Wren','Gadgets last 20% longer.',2600],['Bram','Bram','Starts every run with a bubble.',4000]];
 const UP={mag:['Coin magnet','Pulls coins in from every lane.','#e0484a'],two:['Double coins','Every coin counts twice.','#f2a81e'],shoe:['Spring shoes','Leap right over the tall things.','#5aa84a'],kite:['Kite','Fly above it all through a stream of coins.','#5a8ad0']},LEN=n=>6+n*1.500,UPC=n=>Math.round(120*1.900**n);
 const THEME=[{n:'Lantern Lane',sky:'#ffb38a',fog:'#ffc6a0',roof:['#8478cc','#766abf'],wall:'#ffe6c4',trim:'#2f8f96',sun:'#ffc890',low:'#8a6a7a',top:'#ffe0d0',glow:1.300},{n:'Market canopies',sky:'#8fd0e8',fog:'#b8e4ec',roof:['#4a9a90','#418a82'],wall:'#fff0d8',trim:'#c0702f',sun:'#fff0c8',low:'#7a9a8a',top:'#ffffff',glow:1},{n:'Snowy steeples',sky:'#a8c0e0',fog:'#c8d8ec',roof:['#e8f0f8','#d8e4f0'],wall:'#8a98b0',trim:'#5a6a8a',sun:'#ffe8d8',low:'#7a8ab0',top:'#f0f6ff',glow:1.300},{n:'Harbour at night',sky:'#26305e',fog:'#34407a',roof:['#4a5a8a','#42507c'],wall:'#6a7098',trim:'#2a3058',sun:'#a8b8ff',low:'#4a4a7a',top:'#a0b0f0',glow:1.900}];
 let A,K,S,GE,G=null,F={},mode='';
@@ -108,7 +108,7 @@ const game={waits:true,
  panel(k,v){
   if(k=='go'||k=='gohead'){const h=k=='gohead'&&S.head;if(h)S.head--;begin(h);if(S.bub){S.bub--;G.bub++;save();pills()}}if(k=='home'){A.close();menu()}if(k=='ups')ups();if(k=='who')who();if(k=='subj')api.subjects();
   if(k=='pause'&&G&&!G.dead){G.pause=1;A.sheet(`<h2>Paused</h2>${A.big('resume','Keep running')}${A.big('done','Finish the run','','plain')}`)}if(k=='resume'){G.pause=0;A.close()}if(k=='done'){done()}
-  if(k=='again'){const n=G.lives;let ok=0;A.ask({need:n,title:'Get back up',end:'Run!',each:o=>{if(o)quizd();return o?'Your fox shakes it off.':''},done:(r,left)=>{if(r.right>=n)up();else over1()}})}
+  if(k=='again'){const n=G.lives;let ok=0;A.ask({need:n,title:'Get back up',end:'Run!',each:o=>{if(o)quizd();return o?'You shake it off.':''},done:(r,left)=>{if(r.right>=n)up();else over1()}})}
   if(k=='up1'){const n=S.up[v]||0,c=UPC(n);if(S.c<c||n>=6)return;S.c-=c;S.up[v]=n+1;save();pills();api.fx('level');ups()}if(k=='bub'&&S.c>=150){S.c-=150;S.bub++;save();pills();api.fx('buy');ups()}
   if(k=='pick'){const r=RUN.find(r=>r[0]==v);if(!S.own.includes(v)){if(S.c<r[3])return;S.c-=r[3];S.own.push(v);api.fx('win')}S.who=v;save();pills();who()}
   if(k=='study')A.study({title:'Studying for coins and gear',base:()=>11+Math.min(20,S.best/200),pay:(n,st,q)=>{S.c+=n;quizd();let t='';if(st%3==0||q.fast&&R()<.25){if(R()<.5){S.bub++;t=' and a bubble'}else{S.head++;t=' and a kite start'}}save();pills();return t},done:()=>menu()});

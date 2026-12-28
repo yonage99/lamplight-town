@@ -154,7 +154,7 @@ function makePass(api){
   }
   function page(){
     const s=season(),kid=api.kid();
-    if(!s){$('body').innerHTML='<h1>Lantern Pass</h1><p style="margin-top:8px">This season is over. Everything you collected is yours to keep, in My fox. A new season is on its way.</p><button class="plain" id="pbk" style="width:100%;margin-top:18px">Back to games</button>';api.show();$('pbk').onclick=api.back;return}
+    if(!s){$('body').innerHTML='<h1>Lantern Pass</h1><p style="margin-top:8px">This season is over. Everything you collected is yours to keep, in My '+api.myName()+'. A new season is on its way.</p><button class="plain" id="pbk" style="width:100%;margin-top:18px">Back to games</button>';api.show();$('pbk').onclick=api.back;return}
     roll();const b=S().bp,t=passTier(b.x),pr=premium(),wait=passWaiting(b,pr),both=pr||!kid,left=$('rail')?.scrollLeft; // children never see an offer to buy
     let cols='';for(let i=1;i<=PASS_TIERS;i++)cols+=card('f',i,FREE_ROW[i])+`<div class="n ${i<=t?'on':''}" id="pt${i}"><b>${i}</b></div>`+(both?card('p',i,PREMIUM_ROW[i]):'');
     const d=daysLeft(s),shown=look||S().look;
@@ -179,12 +179,12 @@ function makePass(api){
       const x=(k[0]=='f'?FREE_ROW:PREMIUM_ROW)[+k.slice(1)];seen=k;look=wearing(x);
       $('pfox').innerHTML=fox('happy',look);$('psee').textContent=seeText();rail.querySelector('.sel')?.classList.remove('sel');c.classList.add('sel');tone(659)};
   }
-  const seeText=()=>{const x=(seen[0]=='f'?FREE_ROW:PREMIUM_ROW)[+seen.slice(1)];return x[0]=='+'?`${name(x)} to spend in My fox`:name(x)+(x[0]=='h'?'':' '+KIND[x[0]])};
+  const seeText=()=>{const x=(seen[0]=='f'?FREE_ROW:PREMIUM_ROW)[+seen.slice(1)];return x[0]=='+'?`${name(x)} to spend in My ${api.myName()}`:name(x)+(x[0]=='h'?'':' '+KIND[x[0]])};
   const offer=()=>acct.on?`<button class="big lpg" id="pbuy">Get premium${cfg.price?', '+E(cfg.price):''}</button><p class="small" style="margin-top:12px">You get the premium rewards for every tier you have already reached, right away.</p>`:'<div class="tell">The premium rewards open soon. The free ones are ready now.</div>';
   function collect(){
     const got=passClaim(S(),premium());if(!got.length)return;api.keep();tone(523,659,784,1047);
     const wear=got.filter(g=>g[2][0]!='+'),last=wear.at(-1)||got.at(-1);seen=last[0]+last[1];look=wearing(last[2]);
-    msg=wear.length?`You got ${wear.map(g=>`${name(g[2])}${g[2][0]=='h'?'':' '+KIND[g[2][0]]}`).join(', ')}. Put ${wear.length==1?'it':'them'} on in My fox.`:`You got ${got.reduce((n,g)=>n+ +g[2].slice(1),0)} sparks.`;page();
+    msg=wear.length?`You got ${wear.map(g=>`${name(g[2])}${g[2][0]=='h'?'':' '+KIND[g[2][0]]}`).join(', ')}. Put ${wear.length==1?'it':'them'} on in My ${api.myName()}.`:`You got ${got.reduce((n,g)=>n+ +g[2].slice(1),0)} sparks.`;page();
   }
   const setOwned=a=>{owned=a;try{localStorage.setItem(OWN,JSON.stringify(a))}catch{}};
   const trouble=e=>e?.status==429?'Too many tries. Wait a minute, then try again.':'That did not work. Check your connection and try again.';

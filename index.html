@@ -271,7 +271,7 @@ html.filmfull{overflow:hidden}.film.full{position:fixed;inset:0;z-index:60;margi
 <div id="say" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 
 <script src="questions.js"></script>
-<script src="more.js"></script>
+<script src="more.js"></script><script src="plenty.js"></script>
 <script src="rooms.js"></script>
 <script src="signs.js"></script>
 <script src="learn.js"></script><script src="arcade.js"></script><script src="hold.js"></script><script src="wild.js"></script><script src="glass.js"></script><script src="burrow.js"></script>
@@ -279,6 +279,7 @@ html.filmfull{overflow:hidden}.film.full{position:fixed;inset:0;z-index:60;margi
 <script src="rpgdata.js"></script>
 <script src="quest.js"></script>
 <script src="pass-config.js"></script><script src="pass.js"></script>
+<script src="looks.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -304,7 +305,7 @@ const HAT=[['No hat',0,''],
  ['Scholar cap',600,'<path d="M44 18h38v13q-19 7-38 0z" fill="#22335c"/><path d="M63 3 101 15 63 27 25 15z" fill="#3a4f86"/><path d="M63 15l31 5v14" fill="none" stroke="#f2b23e" stroke-width="2.500"/><circle cx="94" cy="35" r="3.500" fill="#f2b23e"/>'],
  ['Explorer hat',800,'<ellipse cx="63" cy="26" rx="42" ry="7" fill="#7a5a34"/><path d="M42 25q0-20 13-18 8 5 16 0 13-2 13 18z" fill="#9a7546"/><path d="M42 21q21 6 42 0v5q-21 5-42 0z" fill="#4a3420"/>'],
  ['Golden crown',1500,'<path d="M41 30 38 8l13 9L63 3l12 14 13-9-3 22q-22 6-44 0z" fill="#f2b23e"/><circle cx="63" cy="22" r="4" fill="#d8513b"/><circle cx="49" cy="23" r="3" fill="#23636a"/><circle cx="77" cy="23" r="3" fill="#23636a"/>']];
-HAT.push(...PASS_HAT);SCARF.push(...PASS_SCARF); // the season's looks, in pass.js
+HAT.push(...PASS_HAT,...MORE_HAT);SCARF.push(...PASS_SCARF,...MORE_SCARF); // the season's looks, in pass.js, then more for sparks, in looks.js. New ones go last
 function house(id,L){
   const [art,pal]=ART[id]||['english',0]; let n=0;
   const w=(x,y,a=13,b=17,r=3)=>{const on=n++<L;return (on?`<circle cx="${x+a/2}" cy="${y+b/2}" r="${a*1.15}" fill="url(#glow)"/>`:'')+`<rect class="${on?'on':'off'}" x="${x}" y="${y}" width="${a}" height="${b}" rx="${r}"/>`};
@@ -331,22 +332,11 @@ function house(id,L){
   };
   return `<svg viewBox="0 0 160 142" aria-hidden="true"><ellipse cx="82" cy="136" rx="66" ry="6" fill="#0b343a" opacity=".22"/>${tint((A[art]||A.life)(),pal)}</svg>`;
 }
-function fox(m,k=S.look){
-  const sc=SCARF[k?.s|0]||SCARF[0], ht=(HAT[k?.h|0]||HAT[0])[2];
-  const eyes=m=='happy'?`<path d="M45 50q5-7 10 0M71 50q5-7 10 0" fill="none" stroke="#2c1a16" stroke-width="3.500" stroke-linecap="round"/>`
-    :m=='soft'?`<path d="M45 49q5 5 10 0M71 49q5 5 10 0" fill="none" stroke="#2c1a16" stroke-width="3.500" stroke-linecap="round"/>`
-    :`<g class="eye"><circle cx="50" cy="50" r="4.500" fill="#2c1a16"/><circle cx="76" cy="50" r="4.500" fill="#2c1a16"/><circle cx="51.500" cy="48.500" r="1.500" fill="#fff"/><circle cx="77.500" cy="48.500" r="1.500" fill="#fff"/></g>`;
-  const body=`<svg viewBox="0 0 140 142" role="img" aria-label="A small fox holding a lantern"><ellipse cx="66" cy="136" rx="50" ry="5" fill="#0b343a" opacity=".22"/>
-  <path d="M42 130C6 134-4 100 12 80c3 10 8 14 16 14 12 0 22 14 24 30z" fill="#e56a35"/><path d="M12 80c3 10 8 14 16 14-4 6-12 8-20 6 0-8 1-14 4-20z" fill="#fff6e8"/>
-  <path d="M38 134c-4-26 4-54 25-54s31 28 27 54z" fill="#e56a35"/><path d="M52 134c-3-20 1-40 11-40s15 20 12 40z" fill="#fff6e8"/><path d="M79 86c9 10 14 30 11 48H80c3-18 3-34-1-48z" fill="#c4501f"/>
-  <path d="M84 98q14 2 23 0" stroke="#c4501f" stroke-width="9" stroke-linecap="round"/><ellipse cx="50" cy="133" rx="10" ry="5" fill="#4a2620"/><ellipse cx="77" cy="133" rx="10" ry="5" fill="#4a2620"/>
-  <path d="M30 36 28 6q18 4 26 18zM96 36 98 6Q80 10 72 24z" fill="#e56a35"/><path d="M35 28 34 14q9 3 13 10zM91 28l1-14q-9 3-13 10z" fill="#4a2620"/>
-  <path d="M63 20c24 0 38 14 38 32 0 14-22 30-38 30S25 66 25 52c0-18 14-32 38-32z" fill="#ee7a40"/><path d="M25 52c10-3 26 2 38 18 12-16 28-21 38-18 0 14-22 30-38 30S25 66 25 52z" fill="#fff6e8"/>
-  ${eyes}<ellipse cx="63" cy="66" rx="5.500" ry="4" fill="#2c1a16"/><path d="M57 73q6 5 12 0" fill="none" stroke="#2c1a16" stroke-width="2.500" stroke-linecap="round"/><circle cx="39" cy="61" r="5" fill="#f7a68c" opacity=".8"/><circle cx="87" cy="61" r="5" fill="#f7a68c" opacity=".8"/>
-  <path d="M40 80q23 13 46 0l2 9q-25 13-50 0z" fill="${sc[2]}"/><path d="M46 90l-4 20 11 1 2-18z" fill="${sc[3]}"/><!--hat-->
-  <circle cx="113" cy="112" r="26" fill="url(#glow)"/><path d="M106 101q7-10 14 0" fill="none" stroke="#12383e" stroke-width="2.500"/><rect x="103" y="101" width="20" height="4" rx="2" fill="#12383e"/><rect x="105" y="105" width="16" height="17" fill="#ffd25e"/><path d="M113 109q5 6 0 10-5-4 0-10z" fill="#e8702a"/><rect x="103" y="122" width="20" height="4" rx="2" fill="#12383e"/></svg>`;
-  return lightOn(coatOn(body,k?.c),k?.l).replace('<!--hat-->',()=>ht);
+function fox(m,k=S.look){ // whoever they chose to be; it began as a fox
+  const ht=(HAT[k?.h|0]||HAT[0])[2];
+  return lightOn(inColour(drawAnimal(m,k,SCARF[k?.s|0]||SCARF[0]),k),k?.l).replace('<!--hat-->',()=>ht);
 }
+const myName=()=>animalOf(S.look).n.toLowerCase();
 
 /* ---------- questions ---------- */
 const Q={};
@@ -357,6 +347,8 @@ function load(t,r,i){
   if(r[0]=='M')return{...o,k:'mat',q:r[1],a:r[2],why:r[3]};
   return{...o,k:'mc',q:r[0],a:r[1],w:r.slice(2,5),why:r[5]};
 }
+TOPICS.forEach(t=>t.lit=t.q.length); // windows are counted against the first questions, so new ones never put a light out
+for(const[id,l]of Object.entries(PLENTY))[...TOPICS,...KIDS].find(t=>t.id==id)?.q.push(...l);
 TOPICS.forEach(t=>t.q=t.q.map((r,i)=>{const x=load(t,r,i);return Q[x.id]=x}));
 const T=Object.fromEntries(TOPICS.map(t=>[t.id,t]));
 // rooms outside the town. Their questions never enter the town's games, windows or daily five
@@ -389,18 +381,19 @@ function sum(){ // endless fresh math
 
 /* ---------- progress ---------- */
 // s[id]=[box, last day number, times right]. Missed items come back soon; known ones return after longer gaps.
-const GAP=[0,1,3,7,16,35], BASE='lamplight1', empty=()=>({s:{},xp:0,days:[],best:0,walk:'',era:0,spent:0,own:[],look:{s:0,h:0,at:0},nick:{v:'',at:0},wk:'',w:0,run:0,yr:0,dn:0,hd:null,wl:null,bl:null,gl:null,td:null,fa:null,rr:null,kt:null,mt:null,cb:null,rc:null,bk:null,rg:null,nb:null,lib:[],dp:{d:'',m:[],t:0},q:{},r:null,bp:null,bs:0});
+const GAP=[0,1,3,7,16,35], BASE='lamplight1', empty=()=>({s:{},xp:0,days:[],best:0,walk:'',era:0,spent:0,own:[],look:{s:0,h:0,at:0},nick:{v:'',at:0},wk:'',w:0,run:0,yr:0,dn:0,hd:null,wl:null,bl:null,gl:null,td:null,fa:null,rr:null,kt:null,mt:null,cb:null,rc:null,bk:null,rg:null,nb:null,lib:[],pd:{},dp:{d:'',m:[],t:0},q:{},r:null,bp:null,bs:0});
 let KID=0;try{KID=+localStorage.getItem(BASE+'kid')||0}catch{} // 0 grown-up, 1 ages 5 to 7, 2 ages 8 to 12
 let KEY=BASE+(KID?'k':'');
 let S=empty(), snd=1, store=null, DB=null, me='', owner=false, ready=false, timer=0, busy=false, again=false, posted='', rows=null, boardMsg='';
 try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')};snd=+(localStorage.getItem(BASE+'snd')??1)}catch{}
+for(const b of S.hd?.b||[]){delete b.o;delete b.m;delete b.top} // older saves carried whole 3D models
 function join(a,b){
   a={...empty(),...a};b={...empty(),...b};
   if(a.era!=b.era)return a.era>b.era?a:b; // a reset on any device wins
   const s={...a.s}, max=k=>Math.max(a[k]||0,b[k]||0), both=k=>[...new Set([...a[k],...b[k]])], newer=k=>b[k].at>a[k].at?b[k]:a[k],later=k=>(b[k]?.at||0)>(a[k]?.at||0)?b[k]:a[k];
   for(const k in b.s){const x=s[k],y=b.s[k];if(!x)s[k]=y;else{const n=y[1]>=x[1]?y:x;s[k]=[n[0],n[1],Math.max(x[2],y[2])]}}
   return{s,xp:max('xp'),best:max('best'),days:both('days').sort(),walk:a.walk>b.walk?a.walk:b.walk,era:a.era,spent:max('spent'),bs:max('bs'),bp:passJoin(a.bp,b.bp),own:both('own'),look:newer('look'),nick:newer('nick'),
-    wk:a.wk>b.wk?a.wk:b.wk,w:a.wk==b.wk?max('w'):a.wk>b.wk?a.w:b.w,run:max('run'),q:Object.fromEntries([...new Set([...Object.keys(a.q),...Object.keys(b.q)])].map(k=>[k,Math.max(a.q[k]||0,b.q[k]||0)])),r:!a.r||!b.r?a.r||b.r:{...((b.r.lv-a.r.lv||b.r.xp-a.r.xp||b.r.at-a.r.at)>0?b.r:a.r),asked:[...new Set([...(a.r.asked||[]),...(b.r.asked||[])])]},yr:max('yr'),dn:max('dn'),hd:later('hd'),nb:!a.nb||!b.nb?a.nb||b.nb:Object.fromEntries([...new Set([...Object.keys(a.nb),...Object.keys(b.nb)])].map(k=>[k,(b.nb[k]?.at||0)>(a.nb[k]?.at||0)?b.nb[k]:a.nb[k]])),wl:later('wl'),bl:later('bl'),gl:later('gl'),td:later('td'),fa:later('fa'),rr:later('rr'),kt:later('kt'),mt:later('mt'),cb:later('cb'),rc:later('rc'),bk:later('bk'),rg:later('rg'),lib:both('lib'),
+    wk:a.wk>b.wk?a.wk:b.wk,w:a.wk==b.wk?max('w'):a.wk>b.wk?a.w:b.w,sm:!a.sm||!b.sm?a.sm||b.sm:a.sm.d!=b.sm.d?(a.sm.d>b.sm.d?a.sm:b.sm):{d:a.sm.d,n:Math.max(a.sm.n,b.sm.n),sp:Math.max(a.sm.sp,b.sm.sp),yr:Math.max(a.sm.yr,b.sm.yr)},run:max('run'),q:Object.fromEntries([...new Set([...Object.keys(a.q),...Object.keys(b.q)])].map(k=>[k,Math.max(a.q[k]||0,b.q[k]||0)])),r:!a.r||!b.r?a.r||b.r:{...((b.r.lv-a.r.lv||b.r.xp-a.r.xp||b.r.at-a.r.at)>0?b.r:a.r),asked:[...new Set([...(a.r.asked||[]),...(b.r.asked||[])])]},yr:max('yr'),dn:max('dn'),hd:later('hd'),nb:!a.nb||!b.nb?a.nb||b.nb:Object.fromEntries([...new Set([...Object.keys(a.nb),...Object.keys(b.nb)])].map(k=>[k,(b.nb[k]?.at||0)>(a.nb[k]?.at||0)?b.nb[k]:a.nb[k]])),wl:later('wl'),bl:later('bl'),gl:later('gl'),td:later('td'),fa:later('fa'),rr:later('rr'),kt:later('kt'),mt:later('mt'),cb:later('cb'),rc:later('rc'),bk:later('bk'),rg:later('rg'),lib:both('lib'),pd:Object.fromEntries([...new Set([...Object.keys(a.pd),...Object.keys(b.pd)])].map(k=>[k,Math.max(a.pd[k]||0,b.pd[k]||0)])),
     dp:a.dp.d!=b.dp.d?(a.dp.d>b.dp.d?a.dp:b.dp):a.dp.m.length>=b.dp.m.length?a.dp:b.dp};
 }
 const week=()=>{const d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);return day(d)};
@@ -424,7 +417,7 @@ async function post(){ // the public row, only for people who chose a nickname
   if($('lad'))ladder();
 }
 let sess=0, unsub=null;
-const pass=makePass({$,E,fox,day,HAT,SCARF,tone:(...a)=>tone(...a),kid:()=>KID,save:()=>S,keep:()=>save(),merge(d){S=join(S,d);save()},back:()=>hall(),show(){place=()=>hall();inCamp=1;show('page','quest')}});
+const pass=makePass({$,E,fox,myName,day,HAT,SCARF,tone:(...a)=>tone(...a),kid:()=>KID,save:()=>S,keep:()=>save(),merge(d){S=join(S,d);save()},back:()=>hall(),show(){place=()=>hall();inCamp=1;show('page','quest')}});
 function attach(){ // follow this person's saved game, the grown-up's or the child's
   const db=DB,id=me,my=++sess;unsub?.();store=db.doc('data/users/'+id+'/'+(KID?'kidsave':'save'));xdoc=db.doc('data/users/'+id+'/'+(KID?'kidextra':'extra'));xdoc.get().then(p=>{if(my==sess&&p.exists)mergeX(p.data())}).catch(()=>{});
   unsub=store.onSnapshot(p=>{if(my!=sess)return;
@@ -457,7 +450,7 @@ async function connect(){
 }
 const stars=()=>Object.values(S.q).reduce((a,b)=>a+b,0);
 const right=t=>t.q.filter(q=>S.s[q.id]?.[2]>0).length;
-const lights=t=>Math.floor(right(t)*5/t.q.length);
+const lights=t=>Math.min(5,Math.floor(right(t)*5/(t.lit||t.q.length)));
 const total=()=>TOPICS.reduce((n,t)=>n+lights(t),0);
 const due=q=>{const x=S.s[q.id];return x&&dayNo()-x[1]>=GAP[x[0]]};
 const ALL=TOPICS.flatMap(t=>t.q);
@@ -507,7 +500,7 @@ const sound=makeSound(()=>snd,()=>mus), tone=sound.tone;
 const CREST=['M0 46V28C60 2 130 6 200 24S330 40 400 14V46Z','M0 46V12C70 38 140 36 210 18S340 4 400 30V46Z'];
 const WEB=!window.claude?.use; // running on an ordinary website: no Claude to write quizzes and no shared board
 const NAV=[['games','Games','<rect x="3.500" y="3.500" width="15" height="15" rx="4"/><path d="M8 8h.01M14 8h.01M8 14h.01M14 14h.01M11 11h.01"/>'],['quizzes','Quizzes','<path d="M6 3h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-4l-4 3.500V16H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z"/><path d="M9 7.800a2 2 0 1 1 2.900 1.800c-.6.300-.9.700-.9 1.300M11 13h.01"/>'],['library','Library','<path d="M11 6c-2-2-5-2-8-1.500V17c3-.500 6-.500 8 1.500 2-2 5-2 8-1.500V4.500C16 4 13 4 11 6zM11 6v12.500"/>'],['board','Board','<path d="M3 19v-7h5v7M8 19V5h6v14M14 19V9h5v10M2 19h18"/>'],['mine','My fox','<path d="M4 4l4 3h6l4-3v8c0 4-4 7-7 7s-7-3-7-7zM8.500 11h.01M13.500 11h.01"/>']];
-function nav(){$('nav').innerHTML=NAV.filter(n=>!(WEB||KID)||n[0]!='board').map(n=>`<button data-n="${n[0]}"><svg width="24" height="24" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${n[2]}</svg>${n[1]}</button>`).join('')}
+function nav(){$('nav').innerHTML=NAV.filter(n=>!(WEB||KID)||n[0]!='board').map(n=>n[0]=='mine'?[n[0],'My '+myName(),n[2]]:n).map(n=>`<button data-n="${n[0]}"><svg width="24" height="24" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${n[2]}</svg>${n[1]}</button>`).join('')}
 nav();
 let inCamp=0,fromCamp=false;
 function show(v,tab=v=='town'?'games':inCamp?'quest':''){tab={games:'quizzes',quest:'games'}[tab]||tab;if(film&&!$('fs'))endFilm();
@@ -571,7 +564,7 @@ function dailyDone(fresh){
   $('copy').onclick=async()=>{const t=`Lamplight Town, daily five, ${new Date().toLocaleDateString('en-US',{month:'long',day:'numeric'})}\n${m.map(x=>x?'🟨':'⬛').join('')} ${n}/5 in ${clockText(S.dp.t)}`;try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied'}catch{$('copy').textContent=t}};
 }
 // answer until three lanterns go out; every tenth right answer relights one
-const more1=()=>Math.random()<(KID?.3:.12)?sum():pick((KID?kidBank():ALL).filter(q=>(q.k=='mc'||q.k=='tf')&&!G?.qs.includes(q)));
+const more1=()=>Math.random()<(KID?.3:.12)?sum():pickQs(KID?kidBank():ALL,1,G?.qs)[0]||sum();
 const run=()=>{G=null;start('Lantern run',[more1()],{run:1,lives:3})};
 const KIND={mc:'',tf:'True or false?',ord:'Tap them in order',mat:'Tap a word, then its match'};
 function lamps(){if(G.run){$('prog').className='lamps';$('prog').innerHTML=[0,1,2].map(i=>`<i class="${i<G.lives?'y':'n'}"></i>`).join('');return}const n=G.qs.length-G.redo;if(n>20){$('prog').className='time';$('prog').innerHTML=`<b style="width:${Math.min(100,G.i/n*100)}%"></b>`;return}$('prog').className='lamps';$('prog').innerHTML=Array.from({length:n},(_,i)=>`<i class="${G.marks[i]===1?'y':G.marks[i]===0?'n':i==G.i?'c':''}"></i>`).join('')}
@@ -613,18 +606,18 @@ function ask(){
 }
 const verdict=(ok,x='')=>`<h3 class="vd ${ok?'':'no'}"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ok?'M4 15l7 7L24 6':'M6 6l16 16M22 6 6 22'}"/></svg>${ok?'Correct':'Incorrect'}${x?`<small>${x}</small>`:''}</h3>`;
 function finish(ok){
-  const q=G.qs[G.i], redo=G.i>=G.qs.length-G.redo;
+  const q=G.qs[G.i], redo=G.i>=G.qs.length-G.redo, pays=earns(q,ok)||!!G.daily;if(ok&&!pays)G.old=(G.old||0)+1;
   if(!redo){G.marks[G.i]=ok?1:0;if(ok)G.got++;else{G.miss.push(q);}
     if(q.id){const x=S.s[q.id]||[0,0,0];S.s[q.id]=[ok?Math.min(5,x[0]+1):0,dayNo(),x[2]+(ok?1:0)]}}
   nbMark(q,ok);if(LK)cqMark(q,ok);const quickly=ok&&!redo&&(q.k=='mc'||q.k=='tf')&&fast(q,Date.now()-G.t0);
-  G.row=ok&&!redo?(G.row||0)+1:0;if(G.room!='torah')gain(ok?(redo?5:Math.round((quickly?15:10)*(G.run?mult(G.row):1))):2);
+  G.row=ok&&!redo?(G.row||0)+1:0;if(G.room!='torah'&&pays)gain(ok?(redo?5:Math.round((quickly?15:10)*(G.run?mult(G.row):1))):2);
   if(G.daily){S.dp={d:G.daily,m:[...S.dp.m,ok?1:0],t:S.dp.t+Math.min(12e4,Date.now()-G.t0)};if(S.dp.m.length==5)S.dn++}
   if(G.run){if(!ok)G.lives--;else if(G.got%10==0)G.lives=Math.min(3,G.lives+1);S.run=Math.max(S.run,G.got)}
   save();sound.fx(ok?'yes':'no');
   lamps();stage(ok?'happy':'soft',q.t||'english');
   const last=G.run?G.lives<1:G.i==G.qs.length-1&&(redo||G.daily||!G.miss.length);
   const ans=!ok&&(q.k=='mc'||q.k=='tf')?`<p style="font-weight:800;margin-bottom:6px">The right answer is: ${q.k=='tf'?(q.a?'True':'False'):E(q.a)}</p>`:'';
-  $('out').innerHTML=`<div class="why">${verdict(ok,quickly?(G.room=='torah'?'Quick!':'Quick! 5 extra sparks'):'')}${G.run?streakLine(G.row):''}${ans}<p>${E(q.why)}</p>${bmw(q)}<button class="big" id="next">${last?'Finish':'Next'}</button></div>`;
+  $('out').innerHTML=`<div class="why">${verdict(ok,ok&&!pays&&G.room!='torah'?'You knew this one already, so no sparks':quickly?(G.room=='torah'?'Quick!':'Quick! 5 extra sparks'):'')}${G.run&&pays?streakLine(G.row):''}${ans}<p>${E(q.why)}</p>${bmw(q)}<button class="big" id="next">${last?'Finish':'Next'}</button></div>`;
   $('say').textContent=(ok?'Correct. ':'Incorrect. ')+q.why;
   G.answered=1;
   $('next').onclick=next;if(guessing(ok))cool($('next'));
@@ -646,16 +639,18 @@ function end(){
   G=null;tone(523,659,784,1047);
   const news=fresh(),R1=g.room||(KID?'kid':''),bank=g.side?[...SIDE[g.side].q,...(SIDE[g.side].x||[])]:null;
   if(LK)return deskEnd(g);
+  const nxt=g.old&&(g.t||g.side)&&R1!='torah'?untried(g.t||g.side):null;
   if(g.daily)return dailyDone(news);
   const best=g.run&&g.got>=S.run&&g.got>0;
   const head=g.run?(best?'Your longest run yet':'What a run'):up>0?(up==1?'A new window is glowing':`${up} new windows are glowing`):g.got==n?'A perfect round':'A good stretch of learning';
   $('body').innerHTML=`<div class="hero">${g.t?house(g.t,now):fox('happy')}<h1>${g.exam?(g.got>=n*g.exam?'You passed!':'Not yet. Keep practicing'):R1&&!g.run?(g.got==n?'A perfect round':g.got>=n/2?'Well learned':'A good start'):head}</h1>${g.exam?`<p style="margin-top:8px">You needed ${Math.ceil(n*g.exam)} out of ${n} to pass this one.</p>`:''}</div>
   <div class="nums">${g.run?`<div><b>${g.got}</b>right</div><div><b>${S.run}</b>your best</div>`:`<div><b>${g.got}/${n}</b>right first time</div><div><b>${g.miss.length}</b>new to learn</div>`}${bank?`<div><b>${learned(bank)}/${bank.length}</b>learned here</div>`:R1?'':`<div><b>${now}/${g.t?5:FULL}</b>windows lit</div>`}</div>${news}
-  <button class="big" id="more" style="width:100%;margin-top:16px">${g.own?'Make another quiz':g.run?'Run again':'Keep going'}</button>
+  ${g.old&&R1!='torah'?`<div class="note"><b>${g.old==1?'You knew one of these already':`You knew ${g.old} of these already`}</b><p>A question gives sparks once, then it rests for a month. New ones always pay.</p></div>`:''}${nxt?`<button class="big" id="nxt" style="width:100%;margin-top:16px">Try something new: ${E(nxt.name)}</button>`:''}<button class="${nxt?'plain':'big'}" id="more" style="width:100%;margin-top:16px">${g.own?'Make another quiz':g.run?'Run again':'Keep going'}</button>
   ${!WEB&&(g.t||g.side)&&R1!='sign'&&!(KID&&R1=='lang')?`<button class="plain" id="new" style="width:100%;margin-top:14px">Fresh questions from Claude</button>`:''}${place?`<button class="plain" id="bk" style="width:100%;margin-top:14px">Back to ${R1=='torah'?'the Beis Medrash':['hub','home','lang','ai','biz','sell','think','play','fit'].includes(R1)?(g.mix=='surprise'?'learn anything':g.mix?'the two subjects':g.own?'where I was':'the topic'):R1=='sign'?(g.side=='sgmix'?'all the signs':'this set'):R1=='test'?'the test':R1=='kid'?'the children\'s room':'the library'}</button>`:''}
   ${g.miss.length?`<h2>Worth remembering</h2>${g.miss.map(note).join('')}`:''}`;
   show('page');
   if($('bk'))$('bk').onclick=()=>place?.();
+  if($('nxt'))$('nxt').onclick=()=>SIDE[nxt.id]?side(nxt.id):visit(nxt.id);
   $('more').onclick=()=>g.mix?playMix(g.mix):g.own?maker(g.make||{}):g.side?side(g.side,g.exam):g.run?run():g.t?visit(g.t):walk();
   if($('new'))$('new').onclick=()=>maker(g.side?{room:R1,subj:SIDE[g.side].name,secs:SIDE[g.side].secs}:{subj:T[g.t].name});
 }
@@ -672,8 +667,8 @@ function sprint(){
       if(ok){hit++;row++;pts+=3*mult(row);sound.fx('coin')}else{row=0;sound.fx('no');b.classList.add('bad')}
       [...b.parentNode.children].forEach((x,i)=>{if(list[i]===q.a)x.classList.add('good')});setTimeout(()=>clock&&one(),ok?220:1100)}};
   clearInterval(clock);
-  clock=setInterval(()=>{const l=end-Date.now();const b=$('prog').firstChild;if(b)b.style.width=Math.max(0,l/600)+'%';if(l<=0){stop();const rec=hit>S.best;S.best=Math.max(S.best,hit);if(hit)gain(Math.round(pts));save();tone(523,659,784);
-    $('body').innerHTML=`<div class="hero">${fox('happy')}<h1>${rec?'Your best yet':'Nicely run'}</h1>${hit?`<p style="margin-top:8px">You earned ${Math.round(pts)} sparks.</p>`:''}</div><div class="nums"><div><b>${hit}</b>right</div><div><b>${seen}</b>tried</div><div><b>${S.best}</b>your best</div></div>${fresh()}<button class="big" id="more" style="width:100%;margin-top:16px">Run it again</button>`;show('page');$('more').onclick=sprint}},100);
+  clock=setInterval(()=>{const l=end-Date.now();const b=$('prog').firstChild;if(b)b.style.width=Math.max(0,l/600)+'%';if(l<=0){stop();const rec=hit>S.best;S.best=Math.max(S.best,hit);const paidRun=hit&&today0().sp++<3;if(paidRun)gain(Math.round(pts));save();tone(523,659,784);
+    $('body').innerHTML=`<div class="hero">${fox('happy')}<h1>${rec?'Your best yet':'Nicely run'}</h1>${hit?`<p style="margin-top:8px">${paidRun?`You earned ${Math.round(pts)} sparks.`:'The first three sprints of the day give sparks. This one was for the record.'}</p>`:''}</div><div class="nums"><div><b>${hit}</b>right</div><div><b>${seen}</b>tried</div><div><b>${S.best}</b>your best</div></div>${fresh()}<button class="big" id="more" style="width:100%;margin-top:16px">Run it again</button>`;show('page');$('more').onclick=sprint}},100);
   one();
 }
 function stop(){clearInterval(clock);clock=0}
@@ -700,7 +695,7 @@ function month(){
 }
 function stepYear(){Y.done=0;Y.m++;Y.m<12?month():yearEnd()}
 function yearEnd(){
-  const y=Y;Y=null;S.yr++;gain(80);save();tone(523,659,784,1047);
+  const y=Y;Y=null;S.yr++;if(today0().yr++<1)gain(80);save();tone(523,659,784,1047);
   const low=[['money',y.sav/30],['energy',y.en],['ties',y.ti]].sort((a,b)=>a[1]-b[1])[0];
   const head=low[1]>=60?'A rich year, in every way':y.sav>=2800?'A year of careful saving':y.ti>=80?'A year full of people':y.en>=80?'A year lived gently':'A year of learning';
   const tip={money:'Money was your tightest spot. Small leaks and fast decisions cost more than the big planned things.',energy:'Energy ran lowest. Rest is not a reward for finishing, it is what makes the rest possible.',ties:'Your ties with people needed more care. Ten minutes and an honest word go a long way.'}[low[0]];
@@ -746,12 +741,37 @@ shelveX();
 const kidBank=()=>KIDS.flatMap(t=>[...t.q,...(t.x||[])]), everything=()=>KID?kidBank():DISTRICTS.flatMap(d=>bankOf(d.id));
 const bankOf=d=>KID?kidBank():Object.keys(DISTRICTS.find(x=>x.id==d).a).flatMap(i=>[...T[i].q,...(T[i].x||[])]);
 const quick=q=>q.k=='mc'||q.k=='tf';
-function unasked(list,n){
-  const seen=new Set(hero().asked),fresh=mix(list.filter(q=>!seen.has(q.id)));
-  if(fresh.length>=n)return fresh.slice(0,n);
-  const all=mix(everything().filter(q=>quick(q)==quick(list[0]||{k:'mc'})&&!seen.has(q.id)&&!fresh.includes(q)));
-  const old=[...list].filter(q=>seen.has(q.id)).sort((a,b)=>(S.s[a.id]?.[0]??0)-(S.s[b.id]?.[0]??0)||hero().asked.indexOf(a.id)-hero().asked.indexOf(b.id));
-  return[...fresh,...all,...old].slice(0,n);
+/* A question gives its reward once, then rests for a month. Until then the games ask something else: the rest of the
+   subject first, then the rest of the town, then every other room. Only somebody who has answered it all sees an old one early. */
+const REST=30, isSum=q=>!q.id&&(q.t=='math'||q.t=='kmath');
+const paidOn=q=>S.pd[keyOf(q)]??(q.id&&S.s[q.id]?.[2]>0?S.s[q.id][1]:-99), rests=q=>!isSum(q)&&dayNo()-paidOn(q)<REST;
+const today0=()=>S.sm?.d==day()?S.sm:S.sm={d:day(),n:0,sp:0,yr:0};
+function earns(q,ok){ // does this answer pay? Called once for every answer, before it is written down
+  if(isSum(q))return ok?today0().n++<60:false; // fresh sums never run out, so there is a limit for each day
+  if(!ok)return!!q.id&&!S.s[q.id]&&!rests(q);
+  if(rests(q))return false;S.pd[keyOf(q)]=dayNo();return Q[q.id]?true:today0().n++<60; // home-made questions share the limit of the sums
+}
+const beyond=()=>KID||CQ?.kid?[]:hubTopics().flatMap(t=>bankT(t)).map(inWords).filter(q=>!q.pic&&!q.pics);
+function pickQs(list,n,skip=[],kid=KID||CQ?.kid){
+  const like=quick(list[0]||{k:'mc'}),seen=new Set(hero().asked),not=new Set(skip.map(q=>q.id).filter(Boolean)),out=[];
+  const add=l=>{for(const[,q]of l.filter(q=>quick(q)==like&&!not.has(q.id)&&!rests(q)).map(q=>[(S.s[q.id]||seen.has(q.id)?.8:0)+Math.random(),q]).sort((a,b)=>a[0]-b[0])){if(out.length>=n)return;not.add(q.id);out.push(q)}};
+  add(list);if(out.length<n)add(kid?kidBank():everything());if(out.length<n)add(beyond());
+  return out.length?out:mix(list).sort((a,b)=>paidOn(a)-paidOn(b)).slice(0,n);
+}
+const unasked=(list,n)=>pickQs(list,n);
+// a chosen subject that is running out: say so once, and let the other subjects in
+let tired='';
+function chosen(n,k=quick){
+  const all=cqAsk(999,k);if(LK&&CQ.sid)return all.slice(0,n); // a step in a class plan stays on its own questions until it is finished
+  const c=all.filter(q=>!rests(q)).slice(0,n);if(c.length>=n||!all.length&&k!=quick)return c;
+  const tor=(CQ.ids||[]).length&&CQ.ids.every(torId),at=CQ.title+(c.length?1:2);
+  if(tired!=at&&k==quick&&c.length<all.length/2){tired=at;tell(c.length?`Nearly all of “${CQ.title}” is done. Other subjects are joining in.`:`You know all of “${CQ.title}” for now! Here come new subjects.`)}
+  return[...c,...pickQs(tor?ROOM.torah.flatMap(bankT).filter(k):(CQ.kid?kidBank():everything()).filter(k),n-c.length,c)];
+}
+// the subject with the most new questions, close to the one just finished
+function untried(id){
+  const left=t=>bankT(t).filter(q=>!rests(q)).length,near=T[id]?TOPICS.filter(t=>DISTRICTS.some(d=>d.a[id]&&d.a[t.id])):ROOM[SIDE[id]?.room]||[],far=KID?KIDS:TOPICS;
+  for(const l of[near,far]){const o=mix(l.filter(t=>t.id!=id&&left(t)>0)).sort((a,b)=>left(b)-left(a))[0];if(o)return o}return null;
 }
 const spare=d=>{const s=new Set(hero().asked);return bankOf(d).filter(q=>quick(q)&&!s.has(q.id)).length};
 async function grow(d){
@@ -846,7 +866,7 @@ function smithy(){
   <h2>Gems</h2>${stock.length?stock.map(([k,t,n])=>`<div class="sk"><div><b style="display:flex;gap:9px;align-items:center"><i style="width:15px;height:15px;border-radius:4px;rotate:45deg;background:${RPG.gems[k][1]};box-shadow:0 0 0 1px #12383e66"></i>${RPG.gems[k][0]} ${t}, you have ${n}</b><p>${E(RPG.gems[k][2])}</p></div>${t<3?`<button data-gu="${k}:${t}" ${n<3?'disabled':''}>Join 3</button>`:''}</div>`).join(''):'<div class="note"><b>No gems yet</b><p>Captains, the ones that glow, drop them. So do chests behind rocks, wards and high ledges.</p></div>'}`;
 }
 function forge(id){
-  const c=fee(id),own=CQ?cqAsk(16):[],qs=own.length?own:unasked(everything().filter(quick),16);let i=0,hit=0;
+  const c=fee(id),own=CQ?chosen(16):[],qs=own.length?own:unasked(everything().filter(quick),16);let i=0,hit=0;
   const one=()=>{const q=quest.deal(qs,i++);
     const t0=Date.now();(root?.el||$('body')).innerHTML=`<div class="hero"><img alt="" style="width:170px;height:170px" src="${quest.portrait(id)}"><h1>${hit?hit==1?'One strike in':'Two strikes in':'The metal is hot'}</h1></div><div class="lamps" style="max-width:150px;margin:14px auto">${[0,1,2].map(k=>`<i class="${k<hit?'y':''}"></i>`).join('')}</div><div class="note" style="padding:18px">${bm(q.src)}<h2 style="margin:0;font-size:23px;line-height:1.2">${E(q.q)}</h2>${cat(q.src)}<div class="opts" id="opts">${q.opts.map((o,k)=>`<button class="opt" data-i="${k}">${E(o)}</button>`).join('')}</div><div id="out2"></div></div>`;
     root?$('qmsg').scrollTop=0:(inCamp=1,show('page'));$('opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const ok=q.opts[b.dataset.i]===q.right;[...$('opts').children].forEach((x,k)=>{x.disabled=true;x.classList.add(q.opts[k]===q.right?'good':x==b?'bad':'dim')});
@@ -857,10 +877,10 @@ function forge(id){
   one();
 }
 function magic(){const h=hero();return `<p style="margin-top:14px;font-weight:700">Carry one spell at a time. Hits and right answers refill your magic.</p>${RPG.spells.map((x,i)=>row('',x[0],x[3],`Costs ${x[1]} of 100 magic`,h.lv<x[2]?`<button disabled>Level ${x[2]}</button>`:`<button data-m="${i}" ${h.sp==i?'disabled':''}>${h.sp==i?'Ready':'Use'}</button>`,h.sp==i).replace('<span></span>',`<svg width="66" height="66" viewBox="0 0 66 66" aria-hidden="true"><rect width="66" height="66" rx="15" fill="#2d3366"/>${['<circle cx="38" cy="30" r="17" fill="#ffd25e" opacity=".35"/><circle cx="38" cy="30" r="9" fill="#fff3b5"/><path d="M10 48l18-12M8 38l16-6" stroke="#ffd25e" stroke-width="4" stroke-linecap="round"/>','<path d="M33 53C13 39 12 27 18 20c6-6 13-2 15 4 2-6 9-10 15-4 6 7 5 19-15 33z" fill="#8fe0a8"/>','<path d="M33 10v46M13 21l40 24M53 21 13 45" stroke="#cdeefc" stroke-width="5" stroke-linecap="round"/>','<path d="M38 8 18 37h13l-5 21 22-31H34z" fill="#ffd25e"/>'][i]}</svg>`)).join('')}`}
-function pets(){const h=hero();return Object.entries(RPG.pets).map(([id,x])=>{const own=h.own.includes(id),l=h.pl[id]||1,c=60*l;return row(id,x[0],x[2],own?`Level ${l}`:'',own?`<div style="display:grid;gap:6px"><button data-e="${id}" ${h.p==id?'disabled':''}>${h.p==id?'With you':'Take along'}</button>${l<10?`<button class="buy" data-t2="${id}" ${h.coins<c?'disabled':''}>Treat: ${c}</button>`:''}</div>`:x[1]?`<button class="buy" data-e="${id}" ${h.coins<x[1]?'disabled':''}>${x[1]} coins</button>`:'<button disabled>Prize</button>',h.p==id)}).join('')+'<p class="small">Treats raise a pet one level. Hats and scarves from the My fox page are worn by your hero and by Ember.</p>'}
+function pets(){const h=hero();return Object.entries(RPG.pets).map(([id,x])=>{const own=h.own.includes(id),l=h.pl[id]||1,c=60*l;return row(id,x[0],x[2],own?`Level ${l}`:'',own?`<div style="display:grid;gap:6px"><button data-e="${id}" ${h.p==id?'disabled':''}>${h.p==id?'With you':'Take along'}</button>${l<10?`<button class="buy" data-t2="${id}" ${h.coins<c?'disabled':''}>Treat: ${c}</button>`:''}</div>`:x[1]?`<button class="buy" data-e="${id}" ${h.coins<x[1]?'disabled':''}>${x[1]} coins</button>`:'<button disabled>Prize</button>',h.p==id)}).join('')+'<p class="small">Treats raise a pet one level. Hats and scarves from the My ${myName()} page are worn by your hero and by Ember.</p>'}
 function looks(first){
   const h=hero(),dot=(k,list)=>`<div class="sw">${list.map((c,i)=>`<button data-l2="${k}${i}" class="${h.look[k]==i?'sel':''}" style="background:${c}" aria-label="${k=='sk'?'Fur':'Eyes'} ${i+1}"></button>`).join('')}</div>`;
-  return `<h2>Fur</h2>${dot('sk',RPG.skin)}<h2>Style</h2><div class="chips" style="margin-top:8px">${RPG.hair.map((x,i)=>`<button data-l2="hs${i}" class="${h.look.hs==i?'sel':''}">${x}</button>`).join('')}</div><h2>Eyes</h2>${dot('hc',RPG.hairCol)}`;
+  return `${coloursOf(S.look)?'':`<h2>Fur</h2>${dot('sk',RPG.skin)}`}<h2>Style</h2><div class="chips" style="margin-top:8px">${RPG.hair.map((x,i)=>`<button data-l2="hs${i}" class="${h.look.hs==i?'sel':''}">${x}</button>`).join('')}</div><h2>Eyes</h2>${dot('hc',RPG.hairCol)}`;
 }
 let draft='';
 function create(){
@@ -899,14 +919,14 @@ const guessing=ok=>{missRow=ok?0:missRow+1;if(missRow<5)return false;missRow=0;r
 const mult=n=>1+Math.min(8,Math.max(0,n-1))*.25; // what a run of right answers pays: a quarter more each time, up to three times as much
 const streakLine=n=>n<2?'':`<p class="stk"><b>${n} in a row.</b> You get ${mult(n)} times the reward${n<9?`. The next one pays ${mult(n+1)} times.`:', the most there is!'}</p>`;
 function cool(b,secs=10){if(!b)return;const t=b.textContent;b.disabled=true;const p=document.createElement('p');p.className='cool';p.setAttribute('role','status');p.textContent='That was five misses in a row. Slow down, read what the answer was, and think before the next one.';b.before(p);const tick=()=>{if(!b.isConnected)return;if(secs<1){b.disabled=false;b.textContent=t;b.focus({preventScroll:true});return}b.textContent=`Ready in ${secs--}`;setTimeout(tick,1000)};tick()}
-function recordQ(q,ok,ms){cqMark(q,ok);nbMark(q,ok);if(ok&&ms&&fast(q,ms))gain(5);if(!q.id){gain(ok?10:2);save();sound.fx(ok?'yes':'no');return}const x=S.s[q.id]||[0,0,0];S.s[q.id]=[ok?Math.min(5,x[0]+1):0,dayNo(),x[2]+(ok?1:0)];gain(ok?10:2);save();sound.fx(ok?'yes':'no')}
+function recordQ(q,ok,ms){const pays=earns(q,ok),h=hero();cqMark(q,ok);nbMark(q,ok);if(pays)gain(ok?(ms&&fast(q,ms)?15:10):2);if(q.id){if(!h.asked.includes(q.id))h.asked.push(q.id);const x=S.s[q.id]||[0,0,0];S.s[q.id]=[ok?Math.min(5,x[0]+1):0,dayNo(),x[2]+(ok?1:0)]}save();sound.fx(ok?'yes':'no');return pays}
 // questions for any game: the chosen set if there is one, otherwise ones not asked before
-function gameQs(id,n){if(CQ){const c=cqAsk(n);if(c.length)return c}const q=unasked((id?bankOf(id):everything()).filter(quick),n);return KID?q.map((x,i)=>i%4==2?sum():x):q}
+function gameQs(id,n){if(CQ){const c=chosen(n);if(c.length)return c}const q=unasked((id?bankOf(id):everything()).filter(quick),n);return KID?q.map((x,i)=>i%4==2?sum():x):q}
 const quest=makeQuest({mult,cat:q=>cat(q),bmw:q=>bmw(q),verdict,districts:DISTRICTS,house,mix,esc:E,fx:sound.fx,music:sound.play,set:setting,hero,save:keep,
-  look:()=>{const a=SCARF[S.look.s|0]||SCARF[0];return{scarf:[a[2],a[3]],hat:(HAT[S.look.h|0]||HAT[0])[2],n:[S.look.s,S.look.h]}},
+  look:()=>{const a=SCARF[S.look.s|0]||SCARF[0];return{scarf:[a[2],a[3]],hat:(HAT[S.look.h|0]||HAT[0])[2],n:[S.look.s,S.look.h,S.look.a|0,S.look.c|0],kind:animalOf(S.look),pal:coloursOf(S.look)}},
   kid:()=>KID||(CQ?.kid?1:0),speak:canSpeak?speak:null,
   questions:gameQs,
-  orders:id=>CQ?cqAsk(2,q=>q.k=='ord'):unasked(bankOf(id).filter(q=>q.k=='ord'),2),asked(q){const h=hero();if(q.id&&!h.asked.includes(q.id)){h.asked.push(q.id);keep()}},
+  orders:id=>CQ?cqAsk(9,q=>q.k=='ord').filter(q=>LK||!rests(q)).slice(0,2):unasked(bankOf(id).filter(q=>q.k=='ord'),2),asked(q){const h=hero();if(q.id&&!h.asked.includes(q.id)){h.asked.push(q.id);keep()}},
   record:recordQ,bm:q=>bm(q),fast,guessing,cool,
   stand(k,el){root={k,el};prepK='';$('body').innerHTML='';el.onclick=campTap;camp()},leave(){root=null},
   done(x){const k=x.id+x.stage,was=S.q[k]||0,h=hero();S.q[k]=Math.max(was,x.stars);gain(x.stars*10);keep();const d=DISTRICTS.findIndex(y=>y.id==x.id),nx=x.stage<3?x.id+(x.stage+1):DISTRICTS[d+1]?DISTRICTS[d+1].id+1:'';
@@ -921,8 +941,8 @@ const quest=makeQuest({mult,cat:q=>cat(q),bmw:q=>bmw(q),verdict,districts:DISTRI
 const script=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=no;document.head.append(e)});
 let art3=null;const load3d=()=>art3??=script('three.min.js').then(()=>script('gfx.js')).then(()=>quest.use3d(makeGfx)).catch(()=>false);
 /* ---------- the other games: they share one stage, one question sheet and one save ---------- */
-const box={art:()=>quest.art,load:load3d,esc:E,mix,fx:sound.fx,tone:sound.tone,kid:()=>KID||(CQ?.kid?1:0),speak:canSpeak?speak:null,verdict,stars:starRow,stat:()=>quest.stats(),
-  qs(n){const q=gameQs('',n),h=hero();for(const x of q)if(x.id&&!h.asked.includes(x.id))h.asked.push(x.id);return q},
+const box={lookKey:()=>[S.look.s,S.look.h,S.look.a,S.look.c].join(),myName,art:()=>quest.art,load:load3d,esc:E,mix,fx:sound.fx,tone:sound.tone,kid:()=>KID||(CQ?.kid?1:0),speak:canSpeak?speak:null,verdict,stars:starRow,stat:()=>quest.stats(),
+  qs:n=>gameQs('',n),
   deal(q){const tf=q.k=='tf',right=tf?(q.a?'True':'False'):q.a;return{src:q,q:q.q,right,opts:tf?['True','False']:mix([right,...q.w.slice(0,3)]),why:q.why}},
   record:recordQ,gain(n){gain(n);save()},fast,guessing,cool,bm:q=>bm(q),cat:q=>cat(q),sparks:()=>S.xp,setting,music:sound.play,hero:()=>hero().lv,heroName:()=>hero().name,mult,streakLine,bmw:q=>bmw(q),subjects(){place=null;loader()},quiz:k=>{place=null;LK?practice():PLAY[k]()}};
 // other players' villages, where the shared database is there. Each person can only write their own row
@@ -954,7 +974,7 @@ function hall(){if(LK)return desk(); // every game in one place
   ${c('lane','art-lane.webp','Burrow Lane','Decorate a home, look after a pet, and earn coins with study games.',S.bl?`${S.bl.c.toLocaleString('en-US')} coins`:'Cosy')}
   ${c('moth','art-moth.webp','Mothlight','Guard the lantern. Plant clever defenders along the path and stop the night moths.',S.td?`${Object.values(S.td.st).reduce((a,b)=>a+b,0)} stars`:'Tower defence')}
   ${c('farm','art-farm.webp','Clover Acre','Grow crops, keep animals, bake and brew, and fill your neighbours’ orders.',S.fa?`Level ${S.fa.lv}`:'Farm')}
-  ${c('dash','art-dash.webp','Rooftop Run','Leap, slide and dodge across the rooftops. How far can your fox get?',S.rr?.best?`Best ${S.rr.best.toLocaleString('en-US')} m`:'Endless runner')}
+  ${c('dash','art-dash.webp','Rooftop Run','Leap, slide and dodge across the rooftops. How far can you get?',S.rr?.best?`Best ${S.rr.best.toLocaleString('en-US')} m`:'Endless runner')}
   ${c('kart','art-kart.webp','Acorn Cup','Drift, boost and outsmart five rivals, then build a faster kart.',S.kt?`${Object.values(S.kt.cups).filter(x=>x==1).length} wins`:'Kart racing')}
   ${c('jam','art-jam.webp','Jam Orchard','Swap fruit, set off sweet chain reactions and fill the jam jars.',S.mt?`Level ${S.mt.lv}`:'Match three')}
   ${c('toys','art-toys.webp','Toy Box Battle','Collect wind-up toys, build a deck and take the tabletop.',S.cb?`${S.cb.cups} cups`:'Card battles')}
@@ -1918,14 +1938,14 @@ let lq='';
 function loader(){if(LK)return desk();
   place=()=>loader();const mineQ=sets.filter(x=>x.quest&&(x.room=='kid')==!!KID),quiz=mySets(KID?'kid':'').filter(x=>x.qs?.some(quick)&&!x.quest).slice(0,12);
   $('body').innerHTML=`<h1>What should the games ask?</h1><p style="margin-top:8px">Pick subjects, or bring your own questions. Every game will use them.</p>
-  ${CQ?`<div class="note"><b>Now asking: ${E(CQ.title)}</b>${CQ.qs?`<p>${cqDone()} of ${CQ.qs.length} learned.</p>`:''}${wide('lgo','Keep playing','big')}${CQ.qs?wide('lres','See my results'):''}${wide('lall','Go back to everything')}</div>`:''}
+  ${CQ?`<div class="note"><b>Now asking: ${E(CQ.title)}</b>${CQ.qs?`<p>${cqDone()} of ${CQ.qs.length} learned.</p>`:''}${cqPool().filter(quick).every(rests)?'<p>You know all of these for now, so the games ask about other subjects too.</p>':''}${wide('lgo','Keep playing','big')}${CQ.qs?wide('lres','See my results'):''}${wide('lall','Go back to everything')}</div>`:''}
   <label class="lab" for="lf">What do you want to learn?</label><input class="field" id="lf" maxlength="120" autocomplete="off" placeholder="For example, money" value="${E(lq)}"><div id="lh"></div>
   ${wide('lown','Write my own questions')}
   ${mineQ.length?`<h2>My question sets</h2>${mineQ.map(tRow).join('')}`:''}
   ${quiz.length?`<h2>Use a saved quiz</h2><div class="chips">${quiz.map(x=>`<button type="button" data-uz="${x.id}">${E(Up(x.title))}</button>`).join('')}</div>`:''}
   <h2>Ready-made subjects</h2><p class="small" style="margin-top:4px">Free, with no waiting. Pick as many as you like.</p>${readyGroups().map(g=>`<details class="adv" ${KID?'open':''}><summary>${E(g[0])}</summary><div class="chips">${g[1].map(chip).join('')}</div></details>`).join('')}
   <div id="lbar" hidden><button class="big" id="lplay" style="width:100%"></button><button class="plain" id="lsh" style="width:100%;margin-top:10px" ${KID?'hidden':''}>Copy a link to send</button><textarea class="field" id="lbox" rows="2" readonly hidden aria-label="Link" style="margin-top:10px"></textarea></div>`;
-  function chip(t){return`<button type="button" data-rd="${t.id}" aria-pressed="${picked.has(t.id)}" class="${picked.has(t.id)?'sel':''}">${E(t.name)}</button>`}
+  function chip(t){return`<button type="button" data-rd="${t.id}" aria-pressed="${picked.has(t.id)}" class="${picked.has(t.id)?'sel':''}">${E(t.name)} <small style="opacity:.7;font-weight:600">${(n=>n?n+' new':'done for now')(bankT(t).filter(q=>quick(q)&&!rests(q)).length)}</small></button>`}
   show('page','quest');
   const all=readyGroups().flatMap(g=>g[1]),flat=()=>{const l=lq.trim().toLowerCase();if(l.length<2){$('lh').innerHTML='';return}const m=all.filter((t,i)=>all.indexOf(t)==i&&t.name.toLowerCase().includes(l)).slice(0,12);$('lh').innerHTML=`${m.length?`<div class="chips">${m.map(chip).join('')}</div>`:''}${WEB?(m.length?'':'<p class="small">Nothing ready-made by that name. Try a shorter word, or write your own questions.</p>'):wide('lai',`Have Claude write questions on ${E(lq.trim())}`,m.length?'plain':'big')}`;if($('lai'))$('lai').onclick=()=>makeQuest1({subj:lq.trim(),room:KID?'kid':'',n:15},loader)};
   const names=()=>[...picked].map(i=>topicOf(i).name),cur=()=>{const n=names();return{title:n.length<4?n.join(', ').replace(/, ([^,]*)$/,' and $1'):`${n[0]} and ${n.length-1} more`,ids:[...picked]}};
@@ -2091,14 +2111,14 @@ let view='week';
 function ladder(){
   const box=$('lad'); if(!box)return; const v=VIEW[box.dataset.v];
   const list=(rows||[]).filter(r=>v[1](r)>0||(box.dataset.v=='day'&&r.dd==day())).sort((a,b)=>v[1](b)-v[1](a)), mine=list.findIndex(r=>r.id==me);
-  const line=(r,i)=>`<li class="${r.id==me?'me':''}"><span class="rk">${i+1}</span><span>${fox('',{s:num(r.ls),h:num(r.lh)}).replace('role="img" aria-label="A small fox holding a lantern"','aria-hidden="true"')}</span><span class="nm">${E(String(r.name||'Someone').slice(0,16))}<small>${num(r.lit)} windows${owner&&r.id!=me?` <button data-x="${E(r.id)}">Remove</button>`:''}</small></span><span>${v[2](r)}</span></li>`;
+  const line=(r,i)=>`<li class="${r.id==me?'me':''}"><span class="rk">${i+1}</span><span>${fox('',{s:num(r.ls),h:num(r.lh),a:r.id==me?S.look.a:0}).replace(/role="img" aria-label="[^"]*"/,'aria-hidden="true"')}</span><span class="nm">${E(String(r.name||'Someone').slice(0,16))}<small>${num(r.lit)} windows${owner&&r.id!=me?` <button data-x="${E(r.id)}">Remove</button>`:''}</small></span><span>${v[2](r)}</span></li>`;
   box.innerHTML=rows===null?'<p class="small">Fetching the board…</p>':list.length?`<ol class="lad">${list.slice(0,50).map(line).join('')}${mine>=50?line(list[mine],mine):''}</ol>`:`<div class="note"><b>Nobody here yet</b><p>${S.nick.v?'Play a round to be the first name on it.':'Join the board and be the first name on it.'}</p></div>`;
   const all=(rows||[]).filter(r=>r.wk==week()).reduce((n,r)=>n+num(r.w),0);
   if($('all'))$('all').textContent=boardMsg||(all?`Together, the town has earned ${all.toLocaleString('en-US')} sparks this week.`:'');
 }
 function board(){if(LK)return desk();
   $('body').innerHTML=`<h1>The board</h1><p class="small" id="all" style="margin-top:8px;font-weight:700" role="status"></p>
-  ${S.nick.v?'':`<form id="nk" class="note"><b>Join the board</b><p>Pick a nickname. Others will see it with your scores and your fox, and nothing else from this game.</p><input class="field" id="nick" maxlength="16" aria-label="Nickname" placeholder="Nickname" autocomplete="off"><button class="big" style="width:100%;margin-top:14px">Join</button></form>`}
+  ${S.nick.v?'':`<form id="nk" class="note"><b>Join the board</b><p>Pick a nickname. Others will see it with your scores, hat and scarf, and nothing else from this game.</p><input class="field" id="nick" maxlength="16" aria-label="Nickname" placeholder="Nickname" autocomplete="off"><button class="big" style="width:100%;margin-top:14px">Join</button></form>`}
   <div class="chips" id="vw">${Object.entries(VIEW).map(([k,v])=>`<button data-v="${k}" class="${k==view?'sel':''}">${v[0]}</button>`).join('')}</div><div id="lad" data-v="${view}"></div>
   ${S.nick.v?`<p class="small">You're on the board as ${E(S.nick.v)}. <button id="off" style="text-decoration:underline;min-height:44px">Leave the board</button></p>`:''}`;
   show('page','board');ladder();
@@ -2126,17 +2146,17 @@ const badges=()=>BB().filter(b=>b[2]()>=b[3]).map(b=>b[0]);
 let had=badges();
 const medal=on=>`<svg viewBox="0 0 52 52" aria-hidden="true"><path d="M16 26 10 50l9-4 6 6 3-22zM36 26l6 24-9-4-6 6-3-22z" fill="${on?'#d8432c':'#9fb3b0'}"/><circle cx="26" cy="21" r="19" fill="${on?'#f2b23e':'#bccac7'}"/><circle cx="26" cy="21" r="14" fill="${on?'#ffe08a':'#d3dddb'}"/><path d="M26 11q8 9 0 18-8-9 0-18z" fill="${on?'#e8702a':'#9fb3b0'}"/></svg>`;
 function mine(){if(LK)return desk();
-  const cash=S.xp+S.bs-S.spent, item=(kind,x,i)=>{const key=kind+i,own=!x[1]||S.own.includes(key),on=(S.look[kind]|0)==i;if(x[1]=='pass'&&!own)return'';return `<button data-w="${key}" class="${on?'sel':''}" aria-label="${x[0]}, ${on?'wearing':own?'owned':x[1]+' sparks'}">${fox('',{...S.look,[kind]:i})}${x[0]}<small>${on?'Wearing':own?'Yours':`${x[1]} sparks`}</small></button>`};
-  $('body').innerHTML=`<h1>My fox</h1><div class="hero">${fox('happy')}</div><p class="tell" id="shopmsg" role="status">${cash.toLocaleString('en-US')} sparks to spend. Every right answer earns 10, or 15 when you're quick.</p>
+  const cash=S.xp+S.bs-S.spent, item=(kind,x,i)=>{const key=kind+i,own=!x[1]||S.own.includes(key),on=(S.look[kind]|0)==i;if(x[1]=='pass'&&!own)return'';return `<button data-w="${key}" class="${on?'sel':''}" aria-label="${x[0]}, ${on?(kind=='a'?'chosen':'wearing'):own?'owned':x[1]+' sparks'}">${fox('',{...S.look,[kind]:i})}${x[0]}<small>${on?(kind=='a'?'This is you':'Wearing'):own?'Yours':`${x[1]} sparks`}</small></button>`};
+  $('body').innerHTML=`<h1>My ${myName()}</h1><div class="hero">${fox('happy')}</div><p class="tell" id="shopmsg" role="status">${cash.toLocaleString('en-US')} sparks to spend. Every right answer earns 10, or 15 when you're quick.</p>
   <button class="plain" id="nb" style="width:100%;margin-top:14px">Open my notebook</button>
-  <h2>Hats</h2><div class="shop">${HAT.map((x,i)=>item('h',x,i)).join('')}</div><h2>Scarves</h2><div class="shop">${SCARF.map((x,i)=>item('s',x,i)).join('')}</div>${[['Coats','c',COAT],['Lantern lights','l',LIGHT]].map(([t,k,a])=>a.some((x,i)=>S.own.includes(k+i))?`<h2>${t}</h2><div class="shop">${a.map((x,i)=>i&&!S.own.includes(k+i)?'':item(k,[x[0],0],i)).join('')}</div>`:'').join('')}${LK?'':'<button class="plain" data-gm="pass" style="width:100%;margin-top:14px">Get more looks from the Lantern Pass</button>'}
+  <h2>Characters</h2><p class="small" style="margin-top:4px">Whoever you pick is you in every game.</p><div class="shop">${ANIMAL.map((x,i)=>item('a',[x.n,x.p],i)).join('')}</div><h2>Hats</h2><div class="shop">${HAT.map((x,i)=>item('h',x,i)).join('')}</div><h2>Scarves</h2><div class="shop">${SCARF.map((x,i)=>item('s',x,i)).join('')}</div>${[['Coats','c',COAT],['Lantern lights','l',LIGHT]].map(([t,k,a])=>a.some((x,i)=>S.own.includes(k+i))?`<h2>${t}</h2><div class="shop">${a.map((x,i)=>i&&!S.own.includes(k+i)?'':item(k,[x[0],0],i)).join('')}</div>`:'').join('')}${LK?'':'<button class="plain" data-gm="pass" style="width:100%;margin-top:14px">Get more looks from the Lantern Pass</button>'}
   <h2>Badges, ${badges().length} of ${BB().length}</h2>${BB().map(b=>{const v=Math.min(b[3],b[2]()),on=v>=b[3];return `<div class="bdg ${on?'':'no'}">${medal(on)}<div><b>${E(b[0])}</b><span>${E(b[1])}${on||b[3]==1?'':`, ${v} so far`}</span>${on||b[3]==1?'':`<div class="track"><i style="width:${v/b[3]*100}%"></i></div>`}</div></div>`}).join('')}`;
   $('nb').onclick=()=>book();
 }
 function wear(key){
-  const k=key[0],i=+key.slice(1),x={h:HAT,s:SCARF}[k]?.[i]||['',0];
+  const k=key[0],i=+key.slice(1),x=k=='a'?[ANIMAL[i].n,ANIMAL[i].p]:{h:HAT,s:SCARF}[k]?.[i]||['',0];
   if(x[1]&&!S.own.includes(key)){if(x[1]=='pass')return;if(S.xp+S.bs-S.spent<x[1]){$('shopmsg').textContent=`${x[0]} needs ${x[1]-(S.xp+S.bs-S.spent)} more sparks. A round or two should do it.`;$('shopmsg').scrollIntoView({block:'center'});return}S.spent+=x[1];S.own.push(key);tone(523,659,784)}
-  S.look={...S.look,[k]:i,at:Date.now()};save();const y=scrollY;mine();scrollTo(0,y);
+  S.look={...S.look,[k]:i,at:Date.now()};save();if(k=='a'){const b=$('nav').querySelector('[data-n=mine]');if(b)b.lastChild.textContent='My '+myName();quest.regear?.()}const y=scrollY;mine();scrollTo(0,y);
 }
 
 /* ---------- wiring ---------- */

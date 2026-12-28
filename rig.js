@@ -4,7 +4,7 @@ function makeRig(api){
 const R=Math.random,PI=Math.PI,T=10,GW=7,GH=5,GR=300,SUB=1/240,pick=a=>a[Math.floor(R()*a.length)],clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 // letter: name, weight, what it does, and the numbers the physics uses (b floats that well, r wheel size, mu grip, pw push, th thrust)
 const PT={
- s:{n:'Seat',m:1.2,b:1,line:'Your fox sits here. Everything has to join on to it.'},
+ s:{n:'Seat',m:1.2,b:1,line:'You sit here. Everything has to join on to it.'},
  w:{n:'Wood block',m:.6,b:1.300,line:'Light and strong. Good for joining parts together.'},
  o:{n:'Wheel',m:.5,b:.3,r:6,mu:1.050,line:'Rolls along. Engines turn every wheel you have.'},
  e:{n:'Engine',m:1.400,b:.3,pw:950,line:'Turns the wheels. Two engines climb steeper hills.'},
