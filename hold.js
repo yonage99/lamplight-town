@@ -130,6 +130,8 @@ function world(gloom,night){
   V.b=[];V.g=new THREE.Group();s.add(V.g);V.links=null;return s;
 }
 function raise(b){ // the picture of one building
+  // the 3D parts hang on the building but must never be written into the save: they are megabytes each
+  for(const k of['o','m','top'])if(!Object.hasOwn(b,k)||Object.prototype.propertyIsEnumerable.call(b,k)){const v=b[k]?.isObject3D?b[k]:null;Object.defineProperty(b,k,{value:v,writable:true,configurable:true,enumerable:false})}
   if(b.o){V.g.remove(b.o)}const s=B[b.k].s,o=b.o=new THREE.Group(),l=Math.max(1,b.l);o.position.set(cx(b),0,cz(b));V.g.add(o);
   if(b.dead){if(!B[b.k].deco)o.add(mk(rubble(s)));return}
   const m=mk(body(b.k,l,V.gloom));o.add(m);b.m=m;const t=TOPS[b.k];if(t){const[y,f]=t(l);b.top=new THREE.Group();b.top.position.y=y;b.top.add(mk(geo('t'+b.k,f)));o.add(b.top)}

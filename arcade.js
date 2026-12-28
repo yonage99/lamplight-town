@@ -5,9 +5,14 @@ const $=id=>document.getElementById(id), esc=api.esc;
 let K=null, r3=null, game=null, run=false, last=0, W=0, H=0, px=1, slow=0, scene=null, cam=null, onSheet=null, asking=null;
 const cv=()=>$('a3d'), ov=()=>$('a2d');
 const A={api,esc,get K(){return K},get r3(){return r3},get scene(){return scene},get cam(){return cam},get W(){return W},get H(){return H},t:0};
+// The usual film curve turns bright paint grey-brown. This one keeps each colour as it was painted, softens only the very brightest light, and lifts the shy colours a little
+const paint=()=>{THREE.ShaderChunk.tonemapping_pars_fragment=THREE.ShaderChunk.tonemapping_pars_fragment.replace('vec3 CustomToneMapping( vec3 color ) { return color; }',`vec3 CustomToneMapping( vec3 c ) {
+  c*=toneMappingExposure;float x=min(c.r,min(c.g,c.b));c-=(x<.08?x-6.25*x*x:.04)*.45;float p=max(c.r,max(c.g,c.b));
+  if(p>.72){float n=1.-.0784/(p-.44);c*=n/p;c=mix(c,vec3(n),1.-1./(.12*(p-n)+1.));}
+  float l=dot(c,vec3(.2126,.7152,.0722)),s=max(c.r,max(c.g,c.b))-min(c.r,min(c.g,c.b));return clamp(mix(vec3(l),c,1.+.16*(1.-s)),0.,1.);}`);};
 function stage(){
   K=api.art();if(!K)return false;
-  if(!r3){r3=new THREE.WebGLRenderer({canvas:cv(),antialias:true,powerPreference:'high-performance',stencil:false});r3.shadowMap.enabled=true;r3.shadowMap.type=THREE.PCFSoftShadowMap;r3.toneMapping=THREE.ACESFilmicToneMapping;r3.toneMappingExposure=1.05;A.env=K.envFor(r3)}
+  if(!r3){paint();r3=new THREE.WebGLRenderer({canvas:cv(),antialias:true,powerPreference:'high-performance',stencil:false});r3.shadowMap.enabled=true;r3.shadowMap.type=THREE.PCFSoftShadowMap;r3.toneMapping=THREE.CustomToneMapping;r3.toneMappingExposure=.98;A.env=K.envFor(r3)}
   return true;
 }
 // a fresh scene with a sky, one sun and soft fill light
@@ -26,7 +31,7 @@ A.iso=(x,z,dist,yaw=.785,pitch=.86)=>{cam.position.set(x+Math.sin(yaw)*Math.cos(
 // a still picture of anything, for buttons and cards
 const shots={};
 A.shot=(key,make,{size=200,yaw=.6,pitch=.35,pad=1.12}={})=>{
-  if(shots[key])return shots[key];if(!r3)return'';
+  key+=api.lookKey?.()||'';if(shots[key])return shots[key];if(!r3)return'';
   const s=new THREE.Scene(),o=make();s.environment=A.env;s.add(o);const k=new THREE.DirectionalLight('#ffe2bd',2.8);k.position.set(-50,90,80);s.add(k,new THREE.HemisphereLight('#fff0dc','#4a4468',1));
   const b=new THREE.Box3().setFromObject(o),c=b.getCenter(_v()),q=b.getBoundingSphere(new THREE.Sphere()),cm=new THREE.PerspectiveCamera(24,1,1,20000),d=q.radius/Math.sin(.209)*pad*.86;
   cm.position.set(c.x+Math.sin(yaw)*Math.cos(pitch)*d,c.y+Math.sin(pitch)*d,c.z+Math.cos(yaw)*Math.cos(pitch)*d);cm.lookAt(c);
@@ -67,9 +72,9 @@ addEventListener('keydown',e=>{if(!run||!$('asheet').hidden||!k[e.key])return;if
 /* touch: a tap, a drag, or two fingers to zoom */
 const T=new Map();let moved=0,pinch0=0,downAt=0;
 const xy=e=>{const r=$('astage').getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
-$('a2d').addEventListener('pointerdown',e=>{if(!run)return;e.preventDefault();try{e.target.setPointerCapture(e.pointerId)}catch{}const p=xy(e);T.set(e.pointerId,p);if(T.size==1){moved=0;downAt=performance.now();game.drag?.(0,0,'start',...p)}else{moved=99;game.drag?.(0,0,'end',...p);const[a,b]=[...T.values()];pinch0=Math.hypot(a[0]-b[0],a[1]-b[1])}});
-$('a2d').addEventListener('pointermove',e=>{const o=T.get(e.pointerId);if(!o||!run)return;const p=xy(e),dx=p[0]-o[0],dy=p[1]-o[1];T.set(e.pointerId,p);if(T.size==2){const[a,b]=[...T.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch0>10&&d>10)game.pinch?.(pinch0/d);pinch0=d;return}if(T.size>2)return;moved+=Math.hypot(dx,dy);if(moved>9)game.drag?.(dx,dy,'move',...p)});
-for(const n of['pointerup','pointercancel'])$('a2d').addEventListener(n,e=>{if(!T.delete(e.pointerId)||!run)return;const p=xy(e);if(T.size)return;game.drag?.(0,0,'end',...p);if(n=='pointerup'&&moved<=9)game.tap?.(...p)});
+$('a2d').addEventListener('pointerdown',e=>{if(!run)return;e.preventDefault();try{e.target.setPointerCapture(e.pointerId)}catch{}const p=xy(e);T.set(e.pointerId,p);if(T.size==1){moved=0;downAt=performance.now();game.drag?.(0,0,'start',...p)}else if(game.thumbs?.()){moved=99;game.drag(0,0,'start',...p)}else{moved=99;game.drag?.(0,0,'end',...p);const[a,b]=[...T.values()];pinch0=Math.hypot(a[0]-b[0],a[1]-b[1])}});
+$('a2d').addEventListener('pointermove',e=>{const o=T.get(e.pointerId);if(!o||!run)return;const p=xy(e),dx=p[0]-o[0],dy=p[1]-o[1];T.set(e.pointerId,p);if(T.size>1&&game.thumbs?.())return;if(T.size==2){const[a,b]=[...T.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch0>10&&d>10)game.pinch?.(pinch0/d);pinch0=d;return}if(T.size>2)return;moved+=Math.hypot(dx,dy);if(moved>9)game.drag?.(dx,dy,'move',...p)});
+for(const n of['pointerup','pointercancel'])$('a2d').addEventListener(n,e=>{if(!T.delete(e.pointerId)||!run)return;const p=xy(e);if(T.size){if(game.thumbs?.())game.drag(0,0,'start',...[...T.values()].at(-1));return}game.drag?.(0,0,'end',...p);if(n=='pointerup'&&moved<=9)game.tap?.(...p)});
 $('a2d').addEventListener('wheel',e=>{if(run){e.preventDefault();game.pinch?.(e.deltaY>0?1.1:.9)}},{passive:false});
 $('a2d').addEventListener('contextmenu',e=>e.preventDefault());
 /* panels */
@@ -86,13 +91,13 @@ A.ask=o=>{
   const bar=()=>o.free||o.need==1&&!o.of?'<div class="aq0"></div>':o.need?`<div class="aq0">${Array.from({length:o.of||o.need},(_,k)=>`<i class="${k<(o.of?o.of-o.need:0)+res.right?'y':''}"></i>`).join('')}</div>`:`<div class="aq0">${Array.from({length:o.n},(_,k)=>`<i class="${k<res.log?.length?(res.log[k]?'y':'n'):''}"></i>`).join('')}</div>`;res.log=[];
   const over=()=>o.free?false:o.need?res.right>=o.need:res.asked>=o.n;
   const finish=()=>{asking=null;A.close();o.done?.(res)};
-  const show=()=>{if(i&&i%qs.length==0&&(o.free||o.need)){const m=api.qs(12);if(m.length)qs=m;i=0}q=api.deal(qs[i++%qs.length]);shown=false;A.sheet(`<p class="aqt">${esc(o.title)}${res.streak>1?`<b>${res.streak} in a row</b>`:''}</p>${bar()}<h2 class="aqq">${api.bm(q.src)}${esc(q.q)}</h2>${api.kid()&&api.speak?'<button class="plain" data-a="say" style="margin:0 0 10px">Read it to me</button>':''}<div class="aqo">${q.opts.map((x,k)=>`<button data-a="o${k}">${esc(x)}</button>`).join('')}</div><div id="aqr" role="status"></div>`);$('asheet').className='ask';asking=me;t0=performance.now();$('say').textContent=q.q};
+  const show=()=>{if(i&&i%qs.length==0&&(o.free||o.need)){const m=api.qs(12);if(m.length)qs=m;i=0}q=api.deal(qs[i++%qs.length]);shown=false;A.sheet(`<p class="aqt">${esc(o.title)}${res.streak>1?`<b>${res.streak} in a row</b>`:''}</p>${bar()}<h2 class="aqq">${api.bm(q.src)}${esc(q.q)}</h2>${api.cat(q.src)}${api.kid()&&api.speak?'<button class="plain" data-a="say" style="margin:0 0 10px">Read it to me</button>':''}<div class="aqo">${q.opts.map((x,k)=>`<button data-a="o${k}">${esc(x)}</button>`).join('')}</div><div id="aqr" role="status"></div>`);$('asheet').className='ask';asking=me;t0=performance.now();$('say').textContent=q.q};
   const me={res,keep:o.keep,done:(r,left)=>o.done?.(r,left),tap(k){
     if(k=='say'){api.speak(q.q+'. '+q.opts.join('. '));return true}if(k=='afin'){finish();return true}if(k=='anx'){over()?finish():show();return true}
-    if(k[0]!='o'||shown)return false;shown=true;const ok=q.opts[+k.slice(1)]===q.right;res.asked++;res.log.push(ok);if(ok){res.right++;res.streak++;res.best=Math.max(res.best,res.streak)}else res.streak=0;const ms=performance.now()-t0,quick=ok&&api.fast(q,ms);res.fast=quick;if(quick)res.quick=(res.quick||0)+1;api.record(q.src,ok,ms);
+    if(k[0]!='o'||shown)return false;shown=true;const ok=q.opts[+k.slice(1)]===q.right;res.asked++;res.log.push(ok);if(ok){res.right++;res.streak++;res.best=Math.max(res.best,res.streak)}else res.streak=0;const ms=performance.now()-t0,quick=ok&&api.fast(q,ms);res.fast=quick;if(quick)res.quick=(res.quick||0)+1;const pays=api.record(q.src,ok,ms);
     document.querySelectorAll('#asheet .aqo button').forEach((b,j)=>{b.disabled=true;b.className=q.opts[j]===q.right?'good':j==+k.slice(1)?'bad':'dim'});const got=o.each?.(ok,res.streak,res)||'';
     document.querySelector('#asheet .aq0')?.replaceWith(document.createRange().createContextualFragment(bar()));
-    $('aqr').innerHTML=`${api.verdict(ok,quick?'Quick! Bonus earned':'')}${ok&&o.free&&!o.own?api.streakLine(res.streak):''}${got?`<p class="agot">${got}</p>`:''}${ok?'':`<p style="font-weight:800">The right answer is: ${esc(q.right)}</p>`}<p>${esc(q.why||'')}</p>${api.bmw(q.src)}<button class="big" data-a="anx" style="width:100%;margin-top:12px">${over()?o.end||'Done':o.need&&!ok?'Try another one':'Next question'}</button>${o.free?'<button class="plain" data-a="afin" style="width:100%;margin-top:10px">Stop here</button>':''}`;if(api.guessing(ok))api.cool($('aqr').querySelector('.big'));$('aqr').querySelector('.big').focus({preventScroll:true});$('aqr').scrollIntoView({block:'end'});return true}};
+    $('aqr').innerHTML=`${api.verdict(ok,ok&&pays===false?'You knew this one, so no sparks':quick?'Quick! Bonus earned':'')}${ok&&o.free&&!o.own?api.streakLine(res.streak):''}${got?`<p class="agot">${got}</p>`:''}${ok?'':`<p style="font-weight:800">The right answer is: ${esc(q.right)}</p>`}<p>${esc(q.why||'')}</p>${api.bmw(q.src)}<button class="big" data-a="anx" style="width:100%;margin-top:12px">${over()?o.end||'Done':o.need&&!ok?'Try another one':'Next question'}</button>${o.free?'<button class="plain" data-a="afin" style="width:100%;margin-top:10px">Stop here</button>':''}`;if(api.guessing(ok))api.cool($('aqr').querySelector('.big'));$('aqr').querySelector('.big').focus({preventScroll:true});$('aqr').scrollIntoView({block:'end'});return true}};
   if(!qs.length){A.toast('No questions are loaded. Pick some from the Quest tab.');return}show();
 };
 A.asking=()=>!!asking;

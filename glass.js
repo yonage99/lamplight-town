@@ -65,9 +65,9 @@ const shot=(x,s=4)=>A.shot('g'+[x.p,x.col||'',s,x.pot||0],()=>{const g=new THREE
 const COLS=3,SP=56,at=i=>[(i%COLS-1)*SP,Math.floor(i/COLS)*SP*1.16-40];
 function room(){
   const rows=Math.max(3,Math.ceil(S.size/COLS)),h=new Date().getHours(),night=h<6||h>19,s=A.world(night?{sky:'#24366a',fog:['#34477c',900,2200],top:'#8fa6e0',low:'#4a4a5a',sun:'#c0ccff',power:2,fill:1.9,span:240,fov:30,glow:1.6}:{sky:'#a8dcec',fog:['#cdeee8',900,2200],top:'#fff6e0',low:'#8a7a5a',sun:'#ffe2ae',power:2.7,fill:1.15,span:240,fov:30,dir:[-.6,1,.5]}),k=K.kit(),D=rows*SP*1.16,z0=-90,z1=z0+D+70;
-  for(let i=0;i<14;i++)for(let j=0;j<Math.ceil((z1-z0+120)/26);j++)k.add('b',(i+j)%2?'#d9b48a':'#c9a076',[-169+i*26,-46,z0-20+j*26],[12.6,2,12.6],[0,0,0],0,.75);
-  for(let r=0;r<rows;r++){const z=at(r*COLS)[1];k.add('b','#a8744a',[0,-22.5,z],[88,2.4,20],[0,0,0],0,.7).add('b','#8a5a38',[0,-26,z+18],[88,3,1.6]);for(const x of[-84,84])k.add('b','#8a5a38',[x,-35,z-14],[2.4,11,2.4]).add('b','#8a5a38',[x,-35,z+14],[2.4,11,2.4])}
-  const fr='#f4faf4';for(const x of[-120,-60,0,60,120])k.add('b',fr,[x,34,z0-34],[2.2,80,2.2]);for(const y of[-6,44,94])k.add('b',fr,[0,y,z0-34],[122,1.8,1.8]);k.add('b','#c8704a',[0,-38,z0-34],[124,8,5]);k.add('o',fr,[0,94,z0-34],[62,34,9]);
+  for(let i=0;i<14;i++)for(let j=0;j<Math.ceil((z1-z0+120)/26);j++)k.add('b',(i+j)%2?'#ffd9b8':'#f2b99a',[-169+i*26,-46,z0-20+j*26],[12.6,2,12.6],[0,0,0],0,.75);
+  for(let r=0;r<rows;r++){const z=at(r*COLS)[1];k.add('b','#5fc0ae',[0,-22.5,z],[88,2.4,20],[0,0,0],0,.7).add('b','#2f8a84',[0,-26,z+18],[88,3,1.6]);for(const x of[-84,84])k.add('b','#2f8a84',[x,-35,z-14],[2.4,11,2.4]).add('b','#2f8a84',[x,-35,z+14],[2.4,11,2.4])}
+  const fr='#f4faf4';for(const x of[-120,-60,0,60,120])k.add('b',fr,[x,34,z0-34],[2.2,80,2.2]);for(const y of[-6,44,94])k.add('b',fr,[0,y,z0-34],[122,1.8,1.8]);k.add('b','#f0705c',[0,-38,z0-34],[124,8,5]);k.add('o',fr,[0,94,z0-34],[62,34,9]);
   for(let i=0;i<9;i++)k.add('i',['#5f9f5a','#7ab85a','#4a8a50'][i%3],[-150+i*37,-30,z0-70-i%2*22],[22,26,18],[i,i,0],0,.95);for(const x of[-112,112]){k.add('t','#c8704a',[x,-38,z0+6],[10,7,10],[3.14,0,0]);for(let i=0;i<7;i++)k.add('m','#5fa05a',[x+Math.sin(i*2.4)*9,-20+i%3*8,z0+6+Math.cos(i*2.4)*9],[4,11,2],[Math.cos(i)*.5,i,Math.sin(i)*.5])}
   // a string of lights
   for(let i=0;i<=12;i++){const x=-114+i*19,y=86-Math.sin(i/12*3.14)*20;k.add('m',['#ffe08a','#ffb0a0','#a8e4ff'][i%3],[x,y-4,z0-26],2.8,[0,0,0],0,.3,1.7).add('c','#5a6a60',[x,y,z0-26],[.4,3,.4])}
