@@ -500,7 +500,7 @@ const sound=makeSound(()=>snd,()=>mus), tone=sound.tone;
 const CREST=['M0 46V28C60 2 130 6 200 24S330 40 400 14V46Z','M0 46V12C70 38 140 36 210 18S340 4 400 30V46Z'];
 const WEB=!window.claude?.use; // running on an ordinary website: no Claude to write quizzes and no shared board
 const NAV=[['games','Games','<rect x="3.500" y="3.500" width="15" height="15" rx="4"/><path d="M8 8h.01M14 8h.01M8 14h.01M14 14h.01M11 11h.01"/>'],['quizzes','Quizzes','<path d="M6 3h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-4l-4 3.500V16H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z"/><path d="M9 7.800a2 2 0 1 1 2.900 1.800c-.6.300-.9.700-.9 1.300M11 13h.01"/>'],['library','Library','<path d="M11 6c-2-2-5-2-8-1.500V17c3-.500 6-.500 8 1.500 2-2 5-2 8-1.500V4.500C16 4 13 4 11 6zM11 6v12.500"/>'],['board','Board','<path d="M3 19v-7h5v7M8 19V5h6v14M14 19V9h5v10M2 19h18"/>'],['mine','My fox','<path d="M4 4l4 3h6l4-3v8c0 4-4 7-7 7s-7-3-7-7zM8.500 11h.01M13.500 11h.01"/>']];
-function nav(){$('nav').innerHTML=NAV.filter(n=>!(WEB||KID)||n[0]!='board').map(n=>n[0]=='mine'?[n[0],'My '+myName(),n[2]]:n).map(n=>`<button data-n="${n[0]}"><svg width="24" height="24" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${n[2]}</svg>${n[1]}</button>`).join('')}
+function nav(){$('nav').innerHTML=NAV.filter(n=>!(WEB||KID)||n[0]!='board').map(n=>n[0]=='mine'?[n[0],'My Pet',n[2]]:n).map(n=>`<button data-n="${n[0]}"><svg width="24" height="24" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${n[2]}</svg>${n[1]}</button>`).join('')}
 nav();
 let inCamp=0,fromCamp=false;
 function show(v,tab=v=='town'?'games':inCamp?'quest':''){tab={games:'quizzes',quest:'games'}[tab]||tab;if(film&&!$('fs'))endFilm();
@@ -2147,7 +2147,7 @@ let had=badges();
 const medal=on=>`<svg viewBox="0 0 52 52" aria-hidden="true"><path d="M16 26 10 50l9-4 6 6 3-22zM36 26l6 24-9-4-6 6-3-22z" fill="${on?'#d8432c':'#9fb3b0'}"/><circle cx="26" cy="21" r="19" fill="${on?'#f2b23e':'#bccac7'}"/><circle cx="26" cy="21" r="14" fill="${on?'#ffe08a':'#d3dddb'}"/><path d="M26 11q8 9 0 18-8-9 0-18z" fill="${on?'#e8702a':'#9fb3b0'}"/></svg>`;
 function mine(){if(LK)return desk();
   const cash=S.xp+S.bs-S.spent, item=(kind,x,i)=>{const key=kind+i,own=!x[1]||S.own.includes(key),on=(S.look[kind]|0)==i;if(x[1]=='pass'&&!own)return'';return `<button data-w="${key}" class="${on?'sel':''}" aria-label="${x[0]}, ${on?(kind=='a'?'chosen':'wearing'):own?'owned':x[1]+' sparks'}">${fox('',{...S.look,[kind]:i})}${x[0]}<small>${on?(kind=='a'?'This is you':'Wearing'):own?'Yours':`${x[1]} sparks`}</small></button>`};
-  $('body').innerHTML=`<h1>My ${myName()}</h1><div class="hero">${fox('happy')}</div><p class="tell" id="shopmsg" role="status">${cash.toLocaleString('en-US')} sparks to spend. Every right answer earns 10, or 15 when you're quick.</p>
+  $('body').innerHTML=`<h1>My Pet</h1><div class="hero">${fox('happy')}</div><p class="tell" id="shopmsg" role="status">${cash.toLocaleString('en-US')} sparks to spend. Every right answer earns 10, or 15 when you're quick.</p>
   <button class="plain" id="nb" style="width:100%;margin-top:14px">Open my notebook</button>
   <h2>Characters</h2><p class="small" style="margin-top:4px">Whoever you pick is you in every game.</p><div class="shop">${ANIMAL.map((x,i)=>item('a',[x.n,x.p],i)).join('')}</div><h2>Hats</h2><div class="shop">${HAT.map((x,i)=>item('h',x,i)).join('')}</div><h2>Scarves</h2><div class="shop">${SCARF.map((x,i)=>item('s',x,i)).join('')}</div>${[['Coats','c',COAT],['Lantern lights','l',LIGHT]].map(([t,k,a])=>a.some((x,i)=>S.own.includes(k+i))?`<h2>${t}</h2><div class="shop">${a.map((x,i)=>i&&!S.own.includes(k+i)?'':item(k,[x[0],0],i)).join('')}</div>`:'').join('')}${LK?'':'<button class="plain" data-gm="pass" style="width:100%;margin-top:14px">Get more looks from the Lantern Pass</button>'}
   <h2>Badges, ${badges().length} of ${BB().length}</h2>${BB().map(b=>{const v=Math.min(b[3],b[2]()),on=v>=b[3];return `<div class="bdg ${on?'':'no'}">${medal(on)}<div><b>${E(b[0])}</b><span>${E(b[1])}${on||b[3]==1?'':`, ${v} so far`}</span>${on||b[3]==1?'':`<div class="track"><i style="width:${v/b[3]*100}%"></i></div>`}</div></div>`}).join('')}`;
@@ -2156,7 +2156,7 @@ function mine(){if(LK)return desk();
 function wear(key){
   const k=key[0],i=+key.slice(1),x=k=='a'?[ANIMAL[i].n,ANIMAL[i].p]:{h:HAT,s:SCARF}[k]?.[i]||['',0];
   if(x[1]&&!S.own.includes(key)){if(x[1]=='pass')return;if(S.xp+S.bs-S.spent<x[1]){$('shopmsg').textContent=`${x[0]} needs ${x[1]-(S.xp+S.bs-S.spent)} more sparks. A round or two should do it.`;$('shopmsg').scrollIntoView({block:'center'});return}S.spent+=x[1];S.own.push(key);tone(523,659,784)}
-  S.look={...S.look,[k]:i,at:Date.now()};save();if(k=='a'){const b=$('nav').querySelector('[data-n=mine]');if(b)b.lastChild.textContent='My '+myName();quest.regear?.()}const y=scrollY;mine();scrollTo(0,y);
+  S.look={...S.look,[k]:i,at:Date.now()};save();if(k=='a'){const b=$('nav').querySelector('[data-n=mine]');if(b)b.lastChild.textContent='My Pet';quest.regear?.()}const y=scrollY;mine();scrollTo(0,y);
 }
 
 /* ---------- wiring ---------- */
