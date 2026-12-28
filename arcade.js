@@ -51,6 +51,19 @@ function puffs(c,dt){
   P=P.filter(p=>(p.t+=dt)<p.l);for(const p of P){p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;p.vy-=140*dt;const q=A.project(p.x,Math.max(0,p.y),p.z);if(!q[2])continue;c.globalAlpha=1-p.t/p.l;c.fillStyle=p.c;c.beginPath();c.arc(q[0],q[1],p.s*(1-p.t/p.l*.6),0,7);c.fill()}
   F=F.filter(p=>(p.t+=dt)<1.2);c.textAlign='center';c.lineJoin='round';for(const p of F){const q=A.project(p.x,p.y+p.t*26,p.z);c.globalAlpha=Math.min(1,2.4-p.t*2);c.font=`800 ${p.s}px Nunito,system-ui,sans-serif`;c.lineWidth=4;c.strokeStyle='#12283acc';c.strokeText(p.w,q[0],q[1]);c.fillStyle=p.c;c.fillText(p.w,q[0],q[1])}c.globalAlpha=1;
 }
+/* things most games use: many copies of one shape, a coin, simple icons, buttons that can be held, and studying for pay */
+A.pool=(geo,n,mat,sh=1)=>{const m=new THREE.InstancedMesh(geo,mat||K.M,n),o=new THREE.Object3D();m.castShadow=!!sh;m.receiveShadow=true;m.frustumCulled=false;m.count=0;scene.add(m);let i=0;return{m,begin(){i=0},put(x,y,z,s=1,ry=0,rx=0,rz=0){if(i>=n)return;o.position.set(x,y,z);o.rotation.set(rx,ry,rz);typeof s=='number'?o.scale.setScalar(s):o.scale.set(...s);o.updateMatrix();m.setMatrixAt(i++,o.matrix)},end(){m.count=i;m.instanceMatrix.needsUpdate=true}}};
+A.geos=F=>{const G={};return k=>G[k]??=(()=>{const q=K.kit();F[k](q);const g=q.geo();return g})()};
+A.coin=(z=18)=>`<svg width="${z}" height="${z}" viewBox="0 0 20 20" style="display:inline;vertical-align:-3px" aria-hidden="true"><circle cx="10" cy="10" r="8.500" fill="#f2a81e"/><circle cx="10" cy="10" r="5.800" fill="#ffd25e"/></svg>`;
+const IC={book:'<path d="M4 5c5-1 8 0 10 2 2-2 5-3 10-2v17c-5-1-8 0-10 2-2-2-5-3-10-2zM14 7v17"/>',shop:'<path d="M5 10h18l-2 14H7zM10 10c0-8 8-8 8 0"/>',up:'<path d="M14 24V5M6 13l8-8 8 8"/>',play:'<path d="M9 5l13 9-13 9z"/>',map:'<path d="m3 7 7-3 8 3 7-3v17l-7 3-8-3-7 3zM10 4v17M18 7v17"/>',cards:'<rect x="4" y="7" width="12" height="17" rx="2"/><path d="m12 4 11 3-4 16"/>',turn:'<path d="M23 8v6h-6M22 14a9 9 0 1 0-2 6"/>',list:'<path d="M10 7h14M10 14h14M10 21h14M4 7h.01M4 14h.01M4 21h.01"/>',home:'<path d="m3 14 11-10 11 10M7 12v12h14V12"/>',star:'<path d="m14 3 3.500 7 7.500 1-5.500 5 1.500 8-7-4-7 4 1.500-8-5.500-5 7.500-1z"/>',bag:'<path d="M7 10h14l2 14H5zM10 10V7a4 4 0 0 1 8 0v3"/>',hammer:'<path d="m13 11 9 9-3 3-9-9M5 11l7-7 6 5-7 7z"/>',pick:'<path d="M5 8c6-5 13-4 18 2M14 8 7 24"/>',eye:'<path d="M3 14c5-8 17-8 22 0-5 8-17 8-22 0z"/><circle cx="14" cy="14" r="3"/>'};
+A.ic=k=>`<svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]||''}</svg>`;
+A.big=(a,t,v='',c='big',dis=0)=>`<button class="${c}" data-a="${a}" data-v="${v}" style="width:100%;margin-top:12px" ${dis?'disabled':''}>${t}</button>`;
+A.buy=(a,v,t,d,price,{img='',own='',off=0,lv}={})=>`<div class="aco" ${img?'':'style="grid-template-columns:1fr auto"'}>${img?`<img alt="" src="${img}">`:''}<span><b>${t}</b><small>${d}</small>${lv!=null?`<em>${Array.from({length:lv[1]},(_,i)=>`<em class="spk" style="margin:0;background:${i<lv[0]?'#d8901e':'#12383e22'}"></em>`).join('')}</em>`:''}</span><button class="big" data-a="${a}" data-v="${v}" style="padding:8px 14px;font-size:16px;min-height:48px;margin:0" ${own||off?'disabled':''}>${own||price}</button></div>`;
+A.study=o=>A.ask({free:1,title:o.title,each:(ok,st,q)=>{if(!ok)return'';const n=Math.max(1,Math.round(o.base()*api.mult(st)*(q.fast?1.5:1))),x=o.pay(n,st,q)||'';return`${o.icon??A.coin(20)} +${n} ${o.unit||'coins'}${x}`},done:o.done||(()=>{})});
+A.held=new Set();{const b=$('abar'),off=()=>{A.held.clear();b.querySelectorAll('.dn1').forEach(x=>x.classList.remove('dn1'))},P=new Map(),k={ArrowLeft:'left',ArrowRight:'right',a:'left',d:'right',ArrowUp:'up',w:'up',' ':'drift',ArrowDown:'down',s:'down'};A.letgo=()=>{P.clear();off()};
+b.addEventListener('pointerdown',e=>{const x=e.target.closest('[data-hold]');if(!x)return;e.preventDefault();P.set(e.pointerId,[x.dataset.hold,x]);A.held.add(x.dataset.hold);x.classList.add('dn1');try{x.setPointerCapture(e.pointerId)}catch{}});
+for(const n of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(n,e=>{const p=P.get(e.pointerId);if(!p)return;P.delete(e.pointerId);if(![...P.values()].some(q=>q[0]==p[0]))A.held.delete(p[0]);p[1].classList.remove('dn1')});b.addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('keydown',e=>{if(!run||!$('asheet').hidden||!k[e.key])return;if(!e.repeat)game?.key?.(k[e.key]);A.held.add(k[e.key]);if(e.key==' '||e.key.startsWith('Arrow'))e.preventDefault()});addEventListener('keyup',e=>A.held.delete(k[e.key]));addEventListener('blur',()=>A.letgo())}
 /* touch: a tap, a drag, or two fingers to zoom */
 const T=new Map();let moved=0,pinch0=0,downAt=0;
 const xy=e=>{const r=$('astage').getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
@@ -60,7 +73,7 @@ for(const n of['pointerup','pointercancel'])$('a2d').addEventListener(n,e=>{if(!
 $('a2d').addEventListener('wheel',e=>{if(run){e.preventDefault();game.pinch?.(e.deltaY>0?1.1:.9)}},{passive:false});
 $('a2d').addEventListener('contextmenu',e=>e.preventDefault());
 /* panels */
-A.sheet=(html,on)=>{const s=$('asheet');s.innerHTML=`<button class="ax" data-a="close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M4 4 16 16M16 4 4 16"/></svg></button>${html}`;s.hidden=false;s.scrollTop=0;onSheet=on||null;$('abar').hidden=true;$('say').textContent='';game?.covered?.(true)};
+A.sheet=(html,on)=>{const s=$('asheet');s.innerHTML=`<button class="ax" data-a="close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M4 4 16 16M16 4 4 16"/></svg></button>${html}`;s.hidden=false;s.className='';s.scrollTop=0;onSheet=on||null;$('abar').hidden=true;$('say').textContent='';game?.covered?.(true)};
 A.close=()=>{if($('asheet').hidden)return;$('asheet').hidden=true;$('asheet').className='';onSheet=null;asking=null;$('abar').hidden=false;game?.covered?.(false)};
 $('hopq').onclick=e=>{const b=e.target.closest('[data-h]');if(b&&!b.disabled)game?.test.jump(+b.dataset.h)};
 $('asheet').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const k=b.dataset.a;if(k=='close'){const a=asking;if(a?.keep)return;A.close();a?.done?.(a.res,true);game?.closed?.();return}api.fx('tap');if(asking?.tap(k))return;(onSheet||game.panel)?.(k,b.dataset.v,b)};
@@ -89,7 +102,7 @@ A.open=async g=>{
   try{if(!stage())throw 0}catch{box.innerHTML='<h2>This game needs 3D</h2><p>Your browser couldn\'t start it. Try another browser or a newer phone.</p>';return}
   await new Promise(r=>setTimeout(r,30));game=g;P=[];F=[];T.clear();A.game=g;slow=slow||0;size();g.start(A);size();r3.compile(scene,cam);box.hidden=true;run=true;last=performance.now();seen=0;bad=0;requestAnimationFrame(frame);
 };
-A.stop=()=>{if(!run&&!game)return;run=false;A.close();game?.stop?.();game=null;A.game=null};
+A.stop=()=>{if(!run&&!game)return;run=false;A.letgo();A.close();game?.stop?.();game=null;A.game=null};
 A.swap=g=>{A.close();game?.stop?.();game=g;A.game=g;P=[];F=[];g.start(A);size()};
 new ResizeObserver(()=>{if(run)size()}).observe($('astage'));
 Object.defineProperty(A,'running',{get:()=>run});Object.defineProperty(A,'info',{get:()=>r3?.info.render});
