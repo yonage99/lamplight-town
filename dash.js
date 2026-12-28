@@ -47,7 +47,7 @@ function lay(){
 }
 const coinAt=(l,z,y)=>G.co.push({l,x:(l-1)*L,z,y});
 function begin(head){
-  A.close();mode='run';S.runs++;const st={jump:0,slide:0,coin:0,gad:0,top:0};G={d:0,sp:185,l:1,x:0,y:0,vy:0,sl:0,next:420,gapAt:1500,gaps:[],ob:[],co:[],pu:[],on:{},c:0,st,inv:0,ph:0,lives:0,shake:0,bub:S.who=='Bram'?1:0,t:0,air:0,sq:0};theme(0);if(head){G.on.kite=7;G.sp=260}lay();save();bar();pills();api.music('dash');if(S.runs<3)A.toast('Swipe left or right to dodge, up to jump, down to slide.',4200);
+  A.close();mode='run';S.runs++;const st={jump:0,slide:0,coin:0,gad:0,top:0};G={d:0,sp:185,l:1,x:0,y:0,vy:0,sl:0,next:420,gapAt:1500,gaps:[],ob:[],co:[],pu:[],on:{},c:0,st,inv:0,ph:0,lives:0,shake:0,bub:S.who=='Bram'?1:0,t:0,air:0,sq:0};theme(0);if(head){G.on.kite=7;G.sp=260}lay();save();bar();pills();api.music('scholars');if(S.runs<3)A.toast('Swipe left or right to dodge, up to jump, down to slide.',4200);
 }
 const long=k=>LEN(S.up[k]||0)*(S.who=='Wren'?1.200:1);
 function act(k){if(!G||G.dead||G.pause)return;if(k=='left'||k=='right'){const n=Math.max(0,Math.min(2,G.l+(k=='left'?-1:1)));if(n!=G.l){G.l=n;api.fx('swing')}}
@@ -65,7 +65,7 @@ function done(){
   A.sheet(`<div class="amid"><h2>${rec?'Your longest run yet!':'Good run'}</h2><p style="font-size:34px;font-weight:800;margin:6px 0">${m.toLocaleString('en-US')} m</p><p>${A.coin(20)} ${g.c} coins, and ${bonus} more for the distance.</p>${out.map(t=>`<div class="note"><b>Goal done: ${t}</b><p>60 coins, and your distance bonus grew.</p></div>`).join('')}${A.big('go','Run again')}${A.big('home','Back to the start','','plain')}</div>`);A.top('');A.bar('');
 }
 function menu(){
-  mode='menu';G={d:0,sp:0,l:1,x:0,y:0,vy:0,sl:0,next:420,gapAt:9999,gaps:[],ob:[],co:[],pu:[],on:{},st:{},inv:0,ph:0,t:0,air:0,menu:1,bub:0,shake:0};theme(0);S.mi??=[];while(S.mi.length<3)S.mi.push(newMi());pills();A.bar('');api.music('dash');
+  mode='menu';G={d:0,sp:0,l:1,x:0,y:0,vy:0,sl:0,next:420,gapAt:9999,gaps:[],ob:[],co:[],pu:[],on:{},st:{},inv:0,ph:0,t:0,air:0,menu:1,bub:0,shake:0};theme(0);S.mi??=[];while(S.mi.length<3)S.mi.push(newMi());pills();A.bar('');api.music('market');
   A.sheet(`<h2>Rooftop Run</h2><p>${S.best?`Your best is <b>${S.best.toLocaleString('en-US')} m</b>.`:'Run, leap and slide as far as you can.'}</p>${A.big('go','Start running')}${S.head?A.big('gohead',`Start with a kite (${S.head} left)`,'','plain'):''}${A.big('study','Study for coins and gear','','plain')}<div class="two2" style="margin-top:12px">${A.big('ups','Gadgets','','plain')}${A.big('who','Runners','','plain')}</div><h3>Goals</h3>${S.mi.map(m=>`<p style="font-weight:700">${miTxt(m)} <small>(${Math.min(m.d,m.n)} of ${m.n})</small></p>`).join('')}<p class="small">Each goal pays 60 coins and grows your distance bonus, now ${S.mult} times.</p>${A.big('subj','Choose what it asks','','plain')}`);
 }
 const ups=()=>A.sheet(`<h2>Gadgets</h2><p>${A.coin()} <b>${S.c}</b>. You find these on the roofs. Make them last longer.</p>${Object.entries(UP).map(([k,u])=>{const n=S.up[k]||0,c=UPC(n);return A.buy('up1',k,u[0],`${u[1]} ${LEN(n)} seconds.`,`${A.coin(16)} ${c}`,{img:pic(k),own:n>=6?'Full':'',off:S.c<c,lv:[n,6]})}).join('')}${A.buy('bub','','Bubble','Saves you from one bonk. Used by itself at the start of a run.',`${A.coin(16)} 150`,{img:pic('bub'),off:S.c<150})}<p class="small">You have ${S.bub} ${S.bub==1?'bubble':'bubbles'}.</p>${A.big('home','Back','','plain')}`);
@@ -91,7 +91,7 @@ const game={waits:true,
    if(g.on.kite&&Math.floor(g.d/26)!=g.ks){g.ks=Math.floor(g.d/26);const l=Math.round(Math.sin(g.d/420)+1);g.co.push({l,x:(l-1)*L,z:g.d+520,y:104})}
    const mg=g.on.mag;for(const c of g.co){const dz=c.z-g.d,dy=c.y-g.y-14,dx=c.x-g.x;if(mg&&dz<130&&dz>-10&&Math.abs(dy)<80){const k=Math.min(1,dt*11);c.x-=dx*k;c.y-=dy*k;c.z-=dz*k*.6}if(Math.abs(c.z-g.d)<13&&Math.abs(c.x-g.x)<13&&Math.abs(c.y-g.y-14)<22){c.got=1;const n=(g.on.two?2:1);g.cf=(g.cf||0)+n*(S.who=='Pip'?1.100:1);g.c=Math.floor(g.cf);api.fx('coin')}}
    for(const p of g.pu)if(Math.abs(p.z-g.d)<16&&Math.abs((p.l-1)*L-g.x)<15&&Math.abs(p.y-g.y-12)<34){p.got=1;g.st.gad++;if(p.k=='bub')g.bub=Math.min(3,g.bub+1);else g.on[p.k]=long(p.k);api.fx('magic');A.word(g.x,60,0,p.k=='bub'?'Bubble!':UP[p.k][0]+'!','#fff0a0',20);A.puff(g.x,24,0,18,'#fff0a0',110,5)}
-   g.co=g.co.filter(c=>!c.got&&c.z>g.d-40);g.pu=g.pu.filter(c=>!c.got&&c.z>g.d-40);g.ob=g.ob.filter(o=>o.z1>g.d-90);g.gaps=g.gaps.filter(o=>o[1]>g.d-160);lay();const th=Math.floor(g.d/9000);if(th!=g.th){const keep=F.fox;theme(th);A.toast(THEME[th%4].n,2200);}pills()}
+   g.co=g.co.filter(c=>!c.got&&c.z>g.d-40);g.pu=g.pu.filter(c=>!c.got&&c.z>g.d-40);g.ob=g.ob.filter(o=>o.z1>g.d-90);g.gaps=g.gaps.filter(o=>o[1]>g.d-160);lay();const th=Math.floor(g.d/9000);if(th!=g.th){const keep=F.fox;theme(th);A.toast(THEME[th%4].n,2200);api.music(['scholars','market','star','harbour'][th%4])}pills()}
   if(g.dead){g.dt+=dt;if(g.fall)g.y-=260*dt}
   // draw it: the world slides toward you
   const P=F.p,z=q=>g.d-q;for(const k in P)P[k].begin();const c0=Math.floor((g.d-160)/100);for(let i=c0;i<c0+17;i++){const a=i*100,b=a+100;let segs=[[a,b]];for(const q of g.gaps)segs=segs.flatMap(([u,v])=>q[1]<=u||q[0]>=v?[[u,v]]:[[u,Math.max(u,q[0])],[Math.min(v,q[1]),v]].filter(s=>s[1]-s[0]>1));for(const[u,v]of segs)P.roof.put(0,0,z((u+v)/2),[1,1,(v-u)/100])}

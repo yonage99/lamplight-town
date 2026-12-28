@@ -148,7 +148,7 @@ function glade(gi,keepPos){
   const k=K.kit().add('d','#b8b4a8',[0,3,0],[26,4,26],[0,0,0],0,.9).add('b','#a8a498',[0,30,0],[15,28,6],[-.06,0,0],0,.85).add('h','#a8a498',[0,56,-1],[15,10,6],[-.06,0,0],0,.85).add('o','#ffe08a',[0,38,6.5],[8,8,6],[-.06,0,0],0,.3,1.6).add('x','#fff6d0',[0,38,7],[3,5,2],[0,0,0],0,.2,2.2);for(const i of[-1,1])k.add('t','#8a8678',[i*20,8,10],[4,6,4]).add('k','#ff9a3c',[i*20,19,10],[3,6,3],[0,0,0],0,.4,2.4);const st=K.grp([190,W.hgt(190,-170),-170],k.mesh());st.rotation.y=-.75;s.add(st);W.block.push([190,-170,27]);
   W.spots=[{k:'stone',x:190,z:-170,r:62,n:'Study stone',h:88}];
   const sh=()=>{for(let i=0;i<60;i++){const q=R()*6.283,d=130+R()*250,x=Math.sin(q)*d,z=Math.cos(q)*d;if(!W.block.some(b=>Math.hypot(x-b[0],z-b[1])<b[2]+24)&&Math.hypot(x-W.x,z-W.z)>110&&!W.vis.some(v=>Math.hypot(x-v.x,z-v.z)<90))return[x,z]}return[-60,-240]};W.free=sh;
-  for(let i=0;i<4+Math.min(4,S.gear.boots);i++)visitor();shade();save();bar();pills();cam(1);api.music('wild');
+  for(let i=0;i<4+Math.min(4,S.gear.boots);i++)visitor();shade();save();bar();pills();cam(1);api.music(['market','wood','harbour','hearth','scholars','star','scholars','arts'][gi]);
 }
 function visitor(sp){const s=sp||roll(S.gl),[x,z]=W.free(),gold=R()<.03+S.gear.lamp*.006?1:0,m=critter(s,0,gold,0,1),h=K.halo(gold?'#ffd860':RAR[s.r][1],s.r>1||gold?110:70,s.r>1||gold?.7:.3);h.material.depthTest=false;A.scene.add(m.root,h);W.vis.push({s,x,z,hx:x,hz:z,m,h,gold,t:R()*9,a:R()*6,go:0,lv:Math.max(1,Math.round(2+S.gl*4.4+R()*3+s.r))})}
 function shade(){const[x,z]=W.free(),s=pick(SP.filter(q=>q.gl==S.gl&&q.r<3)),m=critter(s,1,0,1,0),h=K.halo('#8a3ad8',130,.6);h.material.depthTest=false;A.scene.add(m.root,h);W.vis.push({s,x,z,hx:x,hz:z,m,h,shade:1,t:0,a:0,go:0})}
@@ -186,7 +186,7 @@ function duel(kind,lvl,back){
   A.close();mode='duel';const gi=S.gl,team=S.team.filter(i=>S.own[i]).slice(0,3),pool=SP.filter(s=>s.gl==gi&&s.r<3),n=kind=='gate'?3:Math.min(3,team.length,1+Math.floor(gi/2+R()*1.3));W={...W,x0:W.x,z0:W.z};land(gi,1);D={kind,back,q:0,spark:0,round:0,busy:0,me:[],em:[],proj:[]};
   const add=(l,s,lv,i,m,foe,gold)=>{const st=stat(s,lv,gold),k=foe?(kind=='gate'?1.05:.82):1+S.gear.satchel*.08,mm=critter(s,foe?kind=='gate'?1:0:stage(lv),gold,foe,!foe||n<2),x=(i-(m-1)/2)*46+(foe?14:-14)*(m<3),z=(foe?-74:58)+(i%2&&m>2?(foe?-26:18):0);mm.root.position.set(x,0,z);mm.root.rotation.y=foe?-.25:2.55;A.scene.add(mm.root);l.push({s,lv,m:mm,foe,x:mm.root.position.x,z,hp:Math.round(st.hp*k),max:Math.round(st.hp*k),pow:st.pow*(foe?.8:1),act:0,hurt:0,sh:0,st:0,done:0,i})};
   team.forEach((id,i)=>add(D.me,BY[id],S.own[id].lv,i,team.length,0,S.own[id].gold));const base=lvl??Math.max(1,Math.round(2+gi*4.4+R()*2));for(let i=0;i<n;i++)add(D.em,pick(pool),base+(kind=='gate'?2:0),i,n,1);plan();
-  view();api.music('duel');A.toast(kind=='gate'?`The shades guard the path to ${GL[gi+1][0]}.`:'The shades want your light!');dtop();turn();
+  view();api.music('boss');A.toast(kind=='gate'?`The shades guard the path to ${GL[gi+1][0]}.`:'The shades want your light!');dtop();turn();
 }
 const alive=l=>l.filter(c=>c.hp>0);
 function plan(){for(const e of alive(D.em)){const r=R();e.plan=r<.2&&D.round?'big':r<.34?'all':'hit';e.at=pick(alive(D.me))}}
