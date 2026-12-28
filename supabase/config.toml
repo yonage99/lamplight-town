@@ -1,0 +1,9 @@
+project_id = "lamplight-town"
+
+# Both functions check their caller themselves: checkout asks Supabase who the player is,
+# and stripe-webhook checks Stripe's signature.
+[functions.checkout]
+verify_jwt = false
+
+[functions.stripe-webhook]
+verify_jwt = false

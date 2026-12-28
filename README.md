@@ -1,6 +1,6 @@
 # Lamplight Town
 
-A learning RPG for your phone. You play a fox hero in Lantern Quest: fight monsters, solve puzzles, upgrade your gear and light the lamps with what you know. There are twelve more games: village building, creature collecting, plants, a home to decorate, tower defence, farming, running, karting, match three, toy battles, cooking and block building. Right answers power everything. The Quizzes tab has the town, a daily five, a math sprint and more.
+A learning RPG for your phone. You play a fox hero in Lantern Quest: fight monsters, solve puzzles, upgrade your gear and light the lamps with what you know. There are thirteen more games: village building, creature collecting, plants, a home to decorate, tower defence, farming, running, karting, match three, toy battles, cooking, block building and vehicle building. Right answers power everything. The Quizzes tab has the town, a daily five, a math sprint and more.
 
 **Play it:** https://yonage99.github.io/lamplight-town/
 
