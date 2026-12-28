@@ -982,13 +982,13 @@ const asnd=()=>{$('asnd').setAttribute('aria-pressed',!!snd);$('asnd').style.opa
 const PLAYS={quest:()=>{if(LK&&!(opened()&&LK.c.games.includes('quest')))return desk();prepK='';camp()},hold:()=>openGame('hd'),wild:()=>openGame('wl'),glass:()=>openGame('gl'),lane:()=>openGame('bl'),town:()=>town(),pass:()=>pass.page(),...Object.fromEntries(Object.entries(NEWG).map(([k,v])=>[v[0],()=>openGame(k)]))};
 function hall(){if(LK)return desk(); // every game in one place
   place=null;const h=S.r,nm=h?.name,c=(k,art,t,d,x)=>`<button class="gcard" data-gm="${k}" style="background-image:url(${art})"><span><b>${t}</b><em>${d}</em><i>${x}</i></span></button>`;
-  $('body').innerHTML=`<h1 id="ghub">Games</h1><p style="margin-top:8px">Pick a world. Everything in it runs on what you know.</p>
+  $('body').innerHTML=`<h1 id="ghub">Games</h1><p style="margin-top:8px">Pick a world and play. Right answers are always a bonus.</p>
   ${pass.banner()}
-  ${c('quest','art-quest.webp','Lantern Quest','A fox, a sword and a dark road. Fight, solve and light the lamps.',nm?`${E(nm)}, level ${h.lv}`:'Adventure')}
-  <div class="gg">${c('hold','art-hold.webp','Hearthhold','Build a village, raid the gloom, and hold on through the night.',S.hd?`Great Lantern level ${S.hd.b.find(b=>b.k=='hq').l}`:'Strategy')}
+  ${c('lane','art-lane.webp','Burrow Town','Walk around town, meet the neighbours, go fishing, sledding and dancing, and decorate your home.',S.bl?`${S.bl.c.toLocaleString('en-US')} coins`:'Cosy')}
+  <div class="gg">${c('quest','art-quest.webp','Lantern Quest','A fox, a sword and a dark road. Fight, solve and light the lamps.',nm?`${E(nm)}, level ${h.lv}`:'Adventure')}
+  ${c('hold','art-hold.webp','Hearthhold','Build a village, raid the gloom, and hold on through the night.',S.hd?`Great Lantern level ${S.hd.b.find(b=>b.k=='hq').l}`:'Strategy')}
   ${c('wild','art-wild.webp','Wildlight','Walk the glades, earn the trust of shy creatures, and duel with light.',S.wl?`${Object.keys(S.wl.own).length} of 36 friends`:'Collecting')}
   ${c('glass','art-glass.webp','The Glasshouse','Grow curious flowers for coins, and blend them into new ones.',S.gl?`${S.gl.pots.filter(Boolean).length} growing`:'Relaxing')}
-  ${c('lane','art-lane.webp','Burrow Lane','Decorate a home, look after a pet, and earn coins with study games.',S.bl?`${S.bl.c.toLocaleString('en-US')} coins`:'Cosy')}
   ${c('moth','art-moth.webp','Mothlight','Guard the lantern. Plant clever defenders along the path and stop the night moths.',S.td?`${Object.values(S.td.st).reduce((a,b)=>a+b,0)} stars`:'Tower defence')}
   ${c('farm','art-farm.webp','Clover Acre','Grow crops, keep animals, bake and brew, and fill your neighbours’ orders.',S.fa?`Level ${S.fa.lv}`:'Farm')}
   ${c('dash','art-dash.webp','Rooftop Run','Leap, slide and dodge across the rooftops. How far can you get?',S.rr?.best?`Best ${S.rr.best.toLocaleString('en-US')} m`:'Endless runner')}
@@ -1846,7 +1846,7 @@ async function fromLink(){
 /* ---------- class plans: a teacher or parent picks the steps and the games, and a link puts a student's device in student mode ---------- */
 // LK is the plan this device follows: c the plan, r what was answered in each step, n right answers in each step, f steps finished, d today's count
 let LK=null;
-const GAMES5=[['quest','Lantern Quest','art-quest.webp'],['hold','Hearthhold','art-hold.webp'],['wild','Wildlight','art-wild.webp'],['glass','The Glasshouse','art-glass.webp'],['lane','Burrow Lane','art-lane.webp'],['moth','Mothlight','art-moth.webp'],['farm','Clover Acre','art-farm.webp'],['dash','Rooftop Run','art-dash.webp'],['kart','Acorn Cup','art-kart.webp'],['jam','Jam Orchard','art-jam.webp'],['toys','Toy Box Battle','art-toys.webp'],['cook','The Copper Pot','art-cook.webp'],['cubs','Little Isle','art-cubs.webp'],['rig','Tinker Trail','art-rig.webp'],['lily','Lily Letters','art-lily.webp']],AG3=['Grown-up and teen','Ages 5 to 7','Ages 8 to 12'];
+const GAMES5=[['lane','Burrow Town','art-lane.webp'],['quest','Lantern Quest','art-quest.webp'],['hold','Hearthhold','art-hold.webp'],['wild','Wildlight','art-wild.webp'],['glass','The Glasshouse','art-glass.webp'],['moth','Mothlight','art-moth.webp'],['farm','Clover Acre','art-farm.webp'],['dash','Rooftop Run','art-dash.webp'],['kart','Acorn Cup','art-kart.webp'],['jam','Jam Orchard','art-jam.webp'],['toys','Toy Box Battle','art-toys.webp'],['cook','The Copper Pot','art-cook.webp'],['cubs','Little Isle','art-cubs.webp'],['rig','Tinker Trail','art-rig.webp'],['lily','Lily Letters','art-lily.webp']],AG3=['Grown-up and teen','Ages 5 to 7','Ages 8 to 12'];
 const keepLK=()=>{try{LK?localStorage.setItem(BASE+'lock',JSON.stringify(LK)):localStorage.removeItem(BASE+'lock')}catch{}};
 const pinOf=(id,p)=>{let h=2166136261;for(let k=0;k<4e3;k++)for(const c of id+p)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return h.toString(36)};
 const torId=i=>topicOf(i)?.room=='torah'||ROOM.torah.some(t=>t.id==i);
