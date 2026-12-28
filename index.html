@@ -390,26 +390,37 @@ let KID=0;try{KID=+localStorage.getItem(BASE+'kid')||0}catch{} // 0 grown-up, 1 
 let KEY=BASE+(KID?'k':'');
 let S=empty(), snd=1, store=null, DB=null, me='', owner=false, ready=false, timer=0, busy=false, again=false, posted='', rows=null, boardMsg='';
 try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')};snd=+(localStorage.getItem(BASE+'snd')??1)}catch{}
+const GK=['hd','wl','bl','gl','td','fa','rr','kt','mt','cb','rc','bk'],copy=o=>o==null?o:JSON.parse(JSON.stringify(o)); // what comes from the database is read-only, so always work on a copy
+const played=x=>x?x.n??(x.at?1000:0):-1; // saves from before the counter are treated as well played
+let OLD={},dirty=new Set(),savedAt=0,fails=0,cloud='off',cloudDone=null,cloudP=Promise.resolve(),lastMain='',gcol=null;
+const loadOld=()=>{try{OLD=JSON.parse(localStorage.getItem(KEY+'old')||'{}')}catch{OLD={}}},keepOld=(k,x)=>{if(!x||played(x)<8||OLD[k]&&played(OLD[k])>played(x))return;OLD[k]=copy(x);try{localStorage.setItem(KEY+'old',JSON.stringify(OLD))}catch{}};loadOld();
+function better(k,a,b){if(!a||!b)return a||b||null;const w=played(b)>played(a)||played(b)==played(a)&&(b.at||0)>(a.at||0)?b:a,l=w==a?b:a;if((l.at||0)!=(w.at||0)&&Math.abs(played(w)-played(l))>3)keepOld(k,l);return w}
 function join(a,b){
   a={...empty(),...a};b={...empty(),...b};
   if(a.era!=b.era)return a.era>b.era?a:b; // a reset on any device wins
-  const s={...a.s}, max=k=>Math.max(a[k]||0,b[k]||0), both=k=>[...new Set([...a[k],...b[k]])], newer=k=>b[k].at>a[k].at?b[k]:a[k],later=k=>(b[k]?.at||0)>(a[k]?.at||0)?b[k]:a[k];
+  const s={...a.s}, max=k=>Math.max(a[k]||0,b[k]||0), both=k=>[...new Set([...a[k],...b[k]])], newer=k=>b[k].at>a[k].at?b[k]:a[k],later=k=>better(k,a[k],b[k]);
   for(const k in b.s){const x=s[k],y=b.s[k];if(!x)s[k]=y;else{const n=y[1]>=x[1]?y:x;s[k]=[n[0],n[1],Math.max(x[2],y[2])]}}
   return{s,xp:max('xp'),best:max('best'),days:both('days').sort(),walk:a.walk>b.walk?a.walk:b.walk,era:a.era,spent:max('spent'),own:both('own'),look:newer('look'),nick:newer('nick'),
     wk:a.wk>b.wk?a.wk:b.wk,w:a.wk==b.wk?max('w'):a.wk>b.wk?a.w:b.w,run:max('run'),q:Object.fromEntries([...new Set([...Object.keys(a.q),...Object.keys(b.q)])].map(k=>[k,Math.max(a.q[k]||0,b.q[k]||0)])),r:!a.r||!b.r?a.r||b.r:{...((b.r.lv-a.r.lv||b.r.xp-a.r.xp||b.r.at-a.r.at)>0?b.r:a.r),asked:[...new Set([...(a.r.asked||[]),...(b.r.asked||[])])]},yr:max('yr'),dn:max('dn'),hd:later('hd'),nb:!a.nb||!b.nb?a.nb||b.nb:Object.fromEntries([...new Set([...Object.keys(a.nb),...Object.keys(b.nb)])].map(k=>[k,(b.nb[k]?.at||0)>(a.nb[k]?.at||0)?b.nb[k]:a.nb[k]])),wl:later('wl'),bl:later('bl'),gl:later('gl'),td:later('td'),fa:later('fa'),rr:later('rr'),kt:later('kt'),mt:later('mt'),cb:later('cb'),rc:later('rc'),bk:later('bk'),lib:both('lib'),
     dp:a.dp.d!=b.dp.d?(a.dp.d>b.dp.d?a.dp:b.dp):a.dp.m.length>=b.dp.m.length?a.dp:b.dp};
 }
 const week=()=>{const d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);return day(d)};
-function gain(n){if(S.bl&&n>4){S.bl.c+=Math.ceil(n/2);S.bl.at=Date.now()}if(S.wk!=week()){S.wk=week();S.w=0}S.xp+=n;S.w+=n;if(!S.days.includes(day()))S.days.push(day())}
+function gain(n){if(S.bl&&n>4){S.bl.c+=Math.ceil(n/2);S.bl.at=Date.now();S.bl.n=(S.bl.n??1000)+1;dirty.add('bl')}if(S.wk!=week()){S.wk=week();S.w=0}S.xp+=n;S.w+=n;if(!S.days.includes(day()))S.days.push(day())}
 function save(){
   try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}
-  if(ready){clearTimeout(timer);timer=setTimeout(push,900)}
+  if(ready&&!timer)timer=setTimeout(()=>{timer=0;push()},900); // at most every 0.9 seconds, and never put off by the next save
 }
-async function push(){
+async function push(){ // each game has its own document, so trouble with one can't hold up the rest
   if(!store||!ready)return; if(busy){again=true;return}
-  busy=true; try{await store.set(JSON.parse(JSON.stringify(S)))}catch{} await post(); busy=false;
+  busy=true;let bad=0;const st=store,gc=gcol,todo=[...dirty];dirty.clear();
+  for(const k of todo){const x=S[k];if(!x)continue;try{await DB.doc(gc+'/'+k).set({j:JSON.stringify(x),n:played(x),at:x.at||0,era:S.era})}catch{bad=1;dirty.add(k)}if(st!=store)break}
+  if(st==store){const m=copy(S);for(const k of GK)delete m[k];const j=JSON.stringify(m);if(j!=lastMain&&!bad)try{await st.set(m);lastMain=j}catch{bad=1}}
+  await post(); busy=false;
+  if(st!=store)return;
+  if(bad){fails++;if(fails==3)arcade.toast?.('Your progress is safe on this device, but it isn\'t reaching your account yet. Still trying.',3500);if(!timer)timer=setTimeout(()=>{timer=0;push()},Math.min(60000,3000*2**Math.min(fails,5)))}else{fails=0;savedAt=Date.now()}
   if(again){again=false;push()}
 }
+const flush=()=>{if(!ready)return;clearTimeout(timer);timer=0;push()};addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
 async function post(){ // the public row, only for people who chose a nickname
   if(KID||!DB||!me||!S.nick.v)return;
   const row={name:S.nick.v,xp:S.xp,wk:S.wk,w:S.w,lit:total(),dd:S.dp.m.length==5?S.dp.d:'',ds:S.dp.m.filter(x=>x).length,dt:Math.round(S.dp.t/1000),run:S.run,qs:stars(),hl:S.r?.lv||0,sp:S.best,ls:S.look.s,lh:S.look.h}, j=JSON.stringify(row);
@@ -419,35 +430,40 @@ async function post(){ // the public row, only for people who chose a nickname
   if($('lad'))ladder();
 }
 let sess=0, unsub=null;
+const openKey=()=>arcade.game?Object.keys(GM).find(k=>GM[k]==arcade.game)||'':'';
+const reopen=k=>{if(openKey()!=k)return;arcade.stop();openGame(k);setTimeout(()=>arcade.toast('Found your saved game.',2200),900)};
+function takeGames(docs){ // bring in the games from the account; an open one starts again if its save was replaced
+  for(const d of docs){const k=d.id,v=d.data();if(!GK.includes(k)||!v||(v.era||0)<S.era)continue;let x=null;try{x=JSON.parse(v.j)}catch{}if(!x)continue;x.n??=v.n;const o=S[k],w=better(k,o,x);if(w!=o){S[k]=w;dirty.delete(k);reopen(k)}}
+}
 function attach(){ // follow this person's saved game, the grown-up's or the child's
-  const db=DB,id=me,my=++sess;unsub?.();store=db.doc('data/users/'+id+'/'+(KID?'kidsave':'save'));xdoc=db.doc('data/users/'+id+'/'+(KID?'kidextra':'extra'));xdoc.get().then(p=>{if(my==sess&&p.exists)mergeX(p.data())}).catch(()=>{});
-  unsub=store.onSnapshot(p=>{if(my!=sess)return;
-    if(p.metadata?.fromCache)return;
-    const first=!ready, old=JSON.stringify(S);
-    if(p.exists)S=join(S,p.data());
-    ready=true;
-    if(JSON.stringify(S)!=old){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{} if(first&&!root&&$('page').hidden==false&&$('nav').querySelector('[data-n=games][aria-current]'))$('ghub')?hall():camp();else if(!$('town').hidden&&first)town()}
-    if(first){had=badges();if(S.xp||S.era)save()}
-  },()=>{});
-  db.collection('data/users/'+id+'/lists/'+(KID?'kidquizzes':'quizzes')).get().then(q=>{if(my==sess)mergeSets(q.docs.map(d=>d.data()))}).catch(()=>{});
+  const db=DB,id=me,my=++sess,base='data/users/'+id+'/';unsub?.();store=db.doc(base+(KID?'kidsave':'save'));gcol=base+'lists/'+(KID?'kidgames':'games');lastMain='';xdoc=db.doc(base+(KID?'kidextra':'extra'));xdoc.get().then(p=>{if(my==sess&&p.exists)mergeX(copy(p.data()))}).catch(()=>{});
+  const keepLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}},main=p=>{if(p.exists)S=join(S,copy(p.data()))};
+  const first=async(n=0)=>{ // nothing is written until both answers have really come from the account
+    try{const[p,q]=await Promise.all([store.get(),db.collection(gcol).get()]);if(my!=sess)return;if(p.metadata?.fromCache||q.metadata?.fromCache)throw 0;const open0=openKey(),o0=S[open0];main(p);takeGames(q.docs);if(open0&&S[open0]!=o0)reopen(open0)}
+    catch{if(my==sess)setTimeout(()=>first(n+1),Math.min(15000,700*2**Math.min(n,5)));return}
+    ready=true;cloud='on';keepLocal();had=badges();for(const k of GK)if(S[k])dirty.add(k);if(S.xp||S.era||dirty.size)save();cloudDone?.();
+    if(!root&&$('page').hidden==false&&$('nav').querySelector('[data-n=games][aria-current]'))$('ghub')?hall():camp();else if(!$('town').hidden)town();
+    const a=store.onSnapshot(p=>{if(my!=sess||p.metadata?.fromCache||!p.exists)return;const old=JSON.stringify(S);main(p);if(JSON.stringify(S)!=old)keepLocal()},()=>{}),b=db.collection(gcol).onSnapshot(q=>{if(my!=sess||q.metadata?.fromCache)return;takeGames(q.docs);keepLocal()},()=>{});unsub=()=>{a?.();b?.()};
+  };first();
+  db.collection(base+'lists/'+(KID?'kidquizzes':'quizzes')).get().then(q=>{if(my==sess)mergeSets(q.docs.map(d=>copy(d.data())))}).catch(()=>{});
 }
 async function profile(k){ // move between the grown-up's game and children's mode
-  clearTimeout(timer);save();clearTimeout(timer);for(let i=0;busy&&i<40;i++)await new Promise(f=>setTimeout(f,100));if(ready)await push();
+  clearTimeout(timer);timer=0;save();clearTimeout(timer);timer=0;for(let i=0;busy&&i<40;i++)await new Promise(f=>setTimeout(f,100));if(ready)await push();
   sess++;unsub?.();unsub=null;const was=!!KID;KID=k;try{localStorage.setItem(BASE+'kid',k)}catch{}
-  if(was!=!!k){KEY=BASE+(k?'k':'');ready=false;store=null;xdoc=null;S=empty();try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
+  if(was!=!!k){KEY=BASE+(k?'k':'');ready=false;store=null;xdoc=null;dirty.clear();loadOld();for(const q in GM)delete GM[q];if(cloud=='on'){cloud='wait';cloudP=new Promise(f=>cloudDone=f)}S=empty();try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
     X={};try{X=JSON.parse(localStorage.getItem(KEY+'x')||'{}')}catch{}shelveX();loadSets();loadCQ();picked.clear();aiOff=false;draft='';prepK='';tab='map';posted=''}
   had=badges();nav();if(DB&&me)attach();
 }
 async function connect(){
-  if(!window.claude?.use){rows=[];return}
+  if(!window.claude?.use){rows=[];return}cloud='wait';cloudP=new Promise(f=>cloudDone=f);const none=()=>{cloud='off';cloudDone()};
   try{
     const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
-    if(!db||!user){rows=[];boardMsg='Sign in to Claude to see and join the board.';if($('lad'))ladder();return}
+    if(!db||!user){none();rows=[];boardMsg='Sign in to Claude to see and join the board.';if($('lad'))ladder();return}
     const id=await user.id(); DB=db; me=id||''; owner=await user.isOwner().catch(()=>false)||false;
     db.collection('board').limit(500).onSnapshot(q=>{rows=q.docs.map(d=>({...d.data(),id:d.id}));if($('lad'))ladder()},()=>{rows??=[];boardMsg='The board can\'t be reached right now.';if($('lad'))ladder()});
-    if(!id)return;
+    if(!id)return none();
     attach();
-  }catch{rows??=[]}
+  }catch{none();rows??=[]}
 }
 const stars=()=>Object.values(S.q).reduce((a,b)=>a+b,0);
 const right=t=>t.q.filter(q=>S.s[q.id]?.[2]>0).length;
@@ -926,11 +942,12 @@ const net={ok:()=>!!DB&&!!me&&!KID&&!LK,name:()=>S.nick.v,setName(n){S.nick={v:n
   async say(e){const r=DB.doc('holdlog/'+me),p=await r.get(),l=p.exists&&Array.isArray(p.data().l)?p.data().l:[];await r.set({l:[...l,e].slice(-20)})},
   async log(){const q=await DB.collection('holdlog').limit(300).get();return q.docs.flatMap(d=>(Array.isArray(d.data().l)?d.data().l:[]).map(e=>({to:e.to,st:Math.round(+e.st)||0,at:+e.at||0,n:String(e.n||'A player').slice(0,20)}))).filter(e=>e.to==me)}};
 let guest=null;Object.assign(box,{net,guest(k='hold'){if(guest?.k!=k)return null;const g=guest.v;guest=null;return g},link:async(k,o)=>SITE+'#'+k+'='+await pack(o),copy:copyOut});
-const boxFor=k=>({...box,load(f){return S[k]??=f()},save(o){S[k]=o;save()}});
+const boxFor=k=>({...box,load(f){return S[k]??={n:0,...f()}},save(o){const c=S[k];if(c&&c!==o&&played(c)>played(o)){keepOld(k,o);setTimeout(()=>reopen(k));return}o.n=(o.n??(o.at?1000:0))+1;S[k]=o;dirty.add(k);save()}});
 const arcade=makeArcade(box);let GM={};
 const NEWG={td:['moth','makeMoth'],fa:['farm','makeFarm'],rr:['dash','makeDash'],kt:['kart','makeKart'],mt:['jam','makeJam'],cb:['toys','makeToys'],rc:['cook','makeCook'],bk:['cubs','makeCubs']}; // these load only when somebody opens them
 const GAMEKEY={hold:'hd',wild:'wl',glass:'gl',lane:'bl',...Object.fromEntries(Object.entries(NEWG).map(([k,v])=>[v[0],k]))};
 const openGame=async k=>{if(LK&&!(opened()&&LK.c.games.some(g=>GAMEKEY[g]==k)))return desk();place=null;show('arc');
+  if(cloud=='wait'){const b=$('aload');b.hidden=false;b.innerHTML='<h2>Finding your saved game</h2><p>This takes a moment.</p>';$('abar').innerHTML='';$('asheet').hidden=true;$('apills').innerHTML='';$('apills').dataset.h='';await Promise.race([cloudP,new Promise(f=>setTimeout(f,9000))]);if($('arc').hidden)return;b.hidden=true}
   if(NEWG[k]&&!GM[k]){const[f,m]=NEWG[k],b=$('aload');b.hidden=false;b.innerHTML='<h2>Lighting the lanterns</h2><p>One moment while the place is painted.</p>';$('abar').innerHTML='';$('asheet').hidden=true;$('apills').innerHTML='';$('apills').dataset.h='';
     try{if(!window[m])await script(f+'.js');GM[k]=window[m](boxFor(k))}catch{b.innerHTML='<h2>This game did not load</h2><p>Check your connection, then try again.</p>';return}if($('arc').hidden)return}
   arcade.open(GM[k]??=({hd:()=>makeHold(boxFor('hd')),wl:()=>makeWild(boxFor('wl')),gl:()=>makeGlass(boxFor('gl')),bl:()=>makeBurrow(boxFor('bl'))})[k]())};
@@ -2103,13 +2120,24 @@ const BB=()=>KID?KBADGE:BADGE;
 const badges=()=>BB().filter(b=>b[2]()>=b[3]).map(b=>b[0]);
 let had=badges();
 const medal=on=>`<svg viewBox="0 0 52 52" aria-hidden="true"><path d="M16 26 10 50l9-4 6 6 3-22zM36 26l6 24-9-4-6 6-3-22z" fill="${on?'#d8432c':'#9fb3b0'}"/><circle cx="26" cy="21" r="19" fill="${on?'#f2b23e':'#bccac7'}"/><circle cx="26" cy="21" r="14" fill="${on?'#ffe08a':'#d3dddb'}"/><path d="M26 11q8 9 0 18-8-9 0-18z" fill="${on?'#e8702a':'#9fb3b0'}"/></svg>`;
+const GNAME=k=>GAMES5.find(g=>GAMEKEY[g[0]]==k)?.[1]||k;
+function saves(msg=''){ // where the progress is, a backup to keep, and earlier copies
+  place=()=>mine();const ol=Object.keys(OLD).filter(k=>GK.includes(k)),t=savedAt?new Date(savedAt).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):'';if(typeof msg!='string')msg='';
+  $('body').innerHTML=`<h1>Saves and backup</h1><p style="margin-top:8px">${WEB?'On the website, your progress is saved in this browser only. Clearing the browser clears it, so keep a backup.':cloud=='on'?(fails?'Your progress is safe on this device. It is still trying to reach your account.':`Your progress is saved to your Claude account${t?`, last at ${t}`:''}.`):cloud=='wait'?'Looking for your account. Until then, progress is saved on this device.':'Your progress is saved on this device only.'}</p><p role="status" style="font-weight:800">${E(msg)}</p>
+  ${ol.length?`<h2>Other copies</h2><p class="small">When two copies of a game don't match, the one you played more is used and the other is kept here.</p>${ol.map(k=>`<div class="stpl" style="grid-template-columns:1fr auto"><span><b>${GNAME(k)}</b><small>${OLD[k].at?`Last played ${new Date(OLD[k].at).toLocaleString([],{month:'long',day:'numeric',hour:'numeric',minute:'2-digit'})}`:''}</small></span><button type="button" class="plain" data-old="${k}">Use this one</button></div>`).join('')}`:''}
+  <h2>Backup</h2><p class="small">A backup holds every game. It also moves your progress between the website and the Claude app.</p>${wide('bkc','Copy a backup','big')}<textarea class="field" id="bkt" rows="4" readonly hidden aria-label="Backup" style="margin-top:10px"></textarea><label class="lab" for="bkr">Paste a backup here to bring it back</label><textarea class="field" id="bkr" rows="3" autocomplete="off"></textarea>${wide('bkg','Bring it back')}${wide('bt','Back')}`;show('page','mine');
+  $('bt').onclick=()=>mine();$('bkc').onclick=async()=>{$('bkc').disabled=true;const m=copy(S);await copyOut($('bkc'),$('bkt'),'LT1.'+await pack(m),'Backup copied. Paste it somewhere safe.');$('bkc').disabled=false};
+  $('body').querySelectorAll('[data-old]').forEach(b=>b.onclick=()=>{const k=b.dataset.old,x=OLD[k],cur=S[k];delete OLD[k];x.n=Math.max(played(x),played(cur))+5;x.at=Date.now();S[k]=x;if(cur)keepOld(k,cur);try{localStorage.setItem(KEY+'old',JSON.stringify(OLD))}catch{}delete GM[k];dirty.add(k);save();saves(`${GNAME(k)} now uses that copy.`)});
+  $('bkg').onclick=async()=>{const v=$('bkr').value.trim();if(!v.startsWith('LT1.'))return saves('That does not look like a backup. It starts with LT1.');let o=null;try{o=await unpack(v.slice(4),1)}catch{}if(!o||typeof o!='object'||!o.s||!Array.isArray(o.days))return saves('That backup is not complete. Copy the whole thing and try again.');
+    const now=Date.now();for(const k of GK){const x=o[k],c=S[k];if(!x||typeof x!='object')continue;if(c)keepOld(k,c);x.n=Math.max(played(x),played(c))+5;x.at=now;S[k]=x;dirty.add(k);delete GM[k]}const m={...empty(),...o,era:S.era};for(const k of GK)m[k]=S[k];S=join(S,m);had=badges();save();saves('Your backup is back.')};
+}
 function mine(){if(LK)return desk();
   const cash=S.xp-S.spent, item=(kind,x,i)=>{const key=kind+i,own=!x[1]||S.own.includes(key),on=S.look[kind]==i;return `<button data-w="${key}" class="${on?'sel':''}" aria-label="${x[0]}, ${on?'wearing':own?'owned':x[1]+' sparks'}">${fox('',{...S.look,[kind]:i})}${x[0]}<small>${on?'Wearing':own?'Yours':`${x[1]} sparks`}</small></button>`};
   $('body').innerHTML=`<h1>My fox</h1><div class="hero">${fox('happy')}</div><p class="tell" id="shopmsg" role="status">${cash.toLocaleString('en-US')} sparks to spend. Every right answer earns 10, or 15 when you're quick.</p>
-  <button class="plain" id="nb" style="width:100%;margin-top:14px">Open my notebook</button>
+  <button class="plain" id="nb" style="width:100%;margin-top:14px">Open my notebook</button>${wide('svs','Saves and backup')}
   <h2>Hats</h2><div class="shop">${HAT.map((x,i)=>item('h',x,i)).join('')}</div><h2>Scarves</h2><div class="shop">${SCARF.map((x,i)=>item('s',x,i)).join('')}</div>
   <h2>Badges, ${badges().length} of ${BB().length}</h2>${BB().map(b=>{const v=Math.min(b[3],b[2]()),on=v>=b[3];return `<div class="bdg ${on?'':'no'}">${medal(on)}<div><b>${E(b[0])}</b><span>${E(b[1])}${on||b[3]==1?'':`, ${v} so far`}</span>${on||b[3]==1?'':`<div class="track"><i style="width:${v/b[3]*100}%"></i></div>`}</div></div>`}).join('')}`;
-  $('nb').onclick=()=>book();
+  $('svs').onclick=saves;$('nb').onclick=()=>book();
 }
 function wear(key){
   const k=key[0],i=+key.slice(1),x=(k=='h'?HAT:SCARF)[i];
@@ -2128,7 +2156,7 @@ $('body').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b
 $('quit').onclick=$('home').onclick=()=>{const c=fromCamp;stop();ctl?.abort();G=null;Y=null;c?hall():place?place():games()};
 $('snd').onclick=()=>{snd=snd?0:1;try{localStorage.setItem(BASE+'snd',snd)}catch{}sndIcon();tone(659)};
 let sure=0;
-$('reset').onclick=()=>{if(!sure){sure=1;$('reset').textContent='Tap again to clear all progress';setTimeout(()=>{sure=0;$('reset').textContent='Start over'},4000);return}sure=0;$('reset').textContent='Start over';S={...empty(),era:Date.now(),nick:S.nick,look:{s:0,h:0,at:Date.now()}};had=badges();save();town()};
+$('reset').onclick=()=>{if(!sure){sure=1;$('reset').textContent='Tap again to clear all progress';setTimeout(()=>{sure=0;$('reset').textContent='Start over'},4000);return}sure=0;$('reset').textContent='Start over';S={...empty(),era:Date.now(),nick:S.nick,look:{s:0,h:0,at:Date.now()}};for(const q in GM)delete GM[q];OLD={};dirty.clear();try{localStorage.removeItem(KEY+'old')}catch{}had=badges();save();town()};
 const boot=d=>{sndIcon();hall();if(/^#(play|hold|home|class)=/.test(location.hash)){fromLink();connect();return}if(d?.Z&&S.r?.name){go(d.Z.id+d.Z.stage,d.Z.from);connect();return}if(d?.G?.qs?.length&&!LK){G=d.G;if(G.answered)next();else ask()}else if(d?.Y){Y=d.Y;Y.done?stepYear():month()}connect()};
 window.claude?.hot?.snapshot?.(()=>({G,Y,Z:quest.save()}));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
