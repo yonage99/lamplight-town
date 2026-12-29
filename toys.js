@@ -138,6 +138,7 @@ for(const u of g.u){if(u.born>0)continue;const y=u.tower?(u.id=='clock'?50:60):u
   if(k=='lvl'){const o=S.own[v],n=need(o[0]),f=fee(o[0],BY[v].ra);if(o[1]<n||S.c<f||o[0]>=MAXL)return;o[1]-=n;S.c-=f;o[0]++;save();pills();api.fx('level');toy(v)}
   if(k=='open'&&S.box){S.box--;const g=loot();api.fx('chest');A.sheet(`<h2>Inside the box</h2>${lootHtml(g)}${S.box?A.big('open',`Open another (${S.box})`):''}${A.big('deck','My deck','',S.box?'plain':'big')}${A.big('home','Back','','plain')}`)}
   if(k=='study')A.ask({free:1,own:1,title:'Every right answer opens a toy box',each:(ok,st,q)=>{if(!ok)return'';const n=1+Math.min(2,Math.floor(st/4))+(q.fast&&R()<.3?1:0),g=loot(n),c=Math.round(6*api.mult(st));S.c+=c;save();pills();return`<span style="flex:1">${n>1?`${n} boxes${st>3?` for ${st} in a row`:''}! `:''}${A.coin(18)} ${c} coins${lootHtml(g)}</span>`},done:()=>menu()})},
+ power(){S.box+=2;save();setTimeout(()=>{if(document.querySelector('#asheet [data-a=fight]'))menu()},30);return'Two toy boxes are waiting on the front page.'},
  test:{get S(){return S},get G(){return G},begin,put,step,menu,deck,toy,CD,area}
 };
 return game;

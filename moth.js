@@ -186,6 +186,7 @@ return{waits:true,
   if(k=='up'&&G.sel){const t=G.sel,c=upc(t,v);if(G.dew<c||t[v]>2||t.a+t.b>=5)return;G.dew-=c;t.paid+=c;t[v]++;t.pop=.3;auras();ring(t);api.fx('level');A.puff(t.x,20,t.z,18,'#ffe08a',90,5);bar();pills()}
   if(k=='sell'&&G.sel){const t=G.sel;if(G.sure!=t){G.sure=t;api.fx('tap');bar();setTimeout(()=>{if(G&&G.sure==t){G.sure=null;if(G.sel==t)bar()}},4000);return}G.dew+=worth(t);A.scene.remove(t.g);G.tw=G.tw.filter(q=>q!=t);unsel();auras();api.fx('coin');bar();pills()}},
  covered(v){if(!v&&G)G.pause=0},
+ power(){if(!G||G.won||G.lost)return'!Start a map first.';const n=150+G.wave*10;G.dew+=n;pills();bar();return`Moon dew! +${n} dew.`},
  test:{get S(){return S},get G(){return G},begin,plant,go,TW,at,auras,MAPS,cells,menu,upc,price}
 };
 function refresh(){const y=document.querySelector('.arow')?.scrollLeft;if(G.sel||!G.put||G.dew<price(TB[G.put])){if(G.put&&G.dew<price(TB[G.put]))G.put=null;bar();const r=document.querySelector('.arow');if(r&&y)r.scrollLeft=y}else document.querySelectorAll('.arow [data-a=pick]').forEach(b=>b.disabled=G.dew<price(TB[b.dataset.v]))}

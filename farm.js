@@ -152,6 +152,7 @@ const game={waits:true,
   if(k=='coins')A.study({title:'Studying for coins',base:()=>7+S.lv*2.500,pay:(n,st)=>{S.c+=n;S.ans++;let t='';if(st%4==0){const g=Math.min(3,st/4);S.gem+=g;t=` and ${gem(20)} ${g} ${g==1?'clover':'clovers'}`}xp(2);save();pills();return t}});
   if(k=='sun')A.study({title:'Studying for sunshine',icon:'',unit:'minutes of sunshine',base:()=>2.500,pay:n=>{sun(n);S.ans++;xp(2);save();crops();pills();return' for the whole farm'},done:()=>crops()});
  },
+ power(){if(!W)return'!Not just now.';sun(6000);save();crops();pills();return'Everything on the farm is ready!'},
  test:{get S(){return S},get W(){return W},world,bar,pills,sun,crops,pen,shopUi,board,barn,build,xp,plotAt,IT,SHOP,pic}
 };
 return game;

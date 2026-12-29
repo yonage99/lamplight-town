@@ -113,6 +113,7 @@ const game={waits:true,
   if(k=='pick'){const r=RUN.find(r=>r[0]==v);if(!S.own.includes(v)){if(S.c<r[3])return;S.c-=r[3];S.own.push(v);api.fx('win')}S.who=v;save();pills();who()}
   if(k=='study')A.study({title:'Studying for coins and gear',base:()=>11+Math.min(20,S.best/200),pay:(n,st,q)=>{S.c+=n;quizd();let t='';if(st%3==0||q.fast&&R()<.25){if(R()<.5){S.bub++;t=' and a bubble'}else{S.head++;t=' and a kite start'}}save();pills();return t},done:()=>menu()});
  },
+ power(){S.head++;S.bub++;save();setTimeout(()=>{if(document.querySelector('#asheet [data-a=ups]'))menu()},30);return'One kite start and one bubble are waiting for your next run.'},
  test:{get S(){return S},get G(){return G},begin,act,lay,menu,done,crash}
 };
 const quizd=()=>{for(const m of S.mi||[])if(m.k=='quiz')m.d++},over1=()=>{G.lives--;over()};

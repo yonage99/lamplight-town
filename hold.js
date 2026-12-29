@@ -400,6 +400,7 @@ return{waits:true,
   if(k=='march'){save();foe?battle('pvp',0,foe):battle('raid',aim)}if(k=='hold')battle('night',+v);
  },
  // for checks
+ power(){if(mode!='home')return'!Go back to your village first.';const l=S.b.filter(b=>b.up),m=mg();for(const q in MAG)m[q]=Math.min(20,(m[q]||0)+2);l.forEach(b=>built(b,0));save();pills();return l.length?'All the building is done, and you have more magic.':'You have two more of every magic.'},
  test:{hall,get S(){return S},set S(v){S=v},get F(){return F},get C(){return C},B,U,cost,asks,prize,cap,camp,loot,battle,sim,home,unit,hq,room,rate,hpOf,waves,okDrop,cast,info,magic,free,add,save,show,get V(){return V},goalsN:GOALS.length}
 };
 function wbar(){A.bar(`<p class="abn">Tap or drag to lay walls, ${B.wall.st} stone each. ${left('wall')} left. Tap a wall to take it back.</p><button data-a="wdone" class="hot">Done</button>`)}

@@ -101,6 +101,7 @@ const game={
   if(k=='help'){if(!G||G.busy)return;tool=tool==v?'':v;from=null;bar()}if(k=='usenow'){v=tool;if(!G||G.busy||!S.h[v]||HOW[v])return;tool='';if(v=='stir'){S.h.stir--;save();mix();G.g.flat().forEach(p=>p&&(p.s=.4));bar()}else if(v=='moves'){S.h.moves--;G.mv+=5;save();pills();bar();api.fx('heart')}}
   if(k=='hbuy'&&S.c>=60){S.c-=60;S.h[v]=(S.h[v]||0)+1;save();api.fx('buy');const y=document.getElementById('asheet').scrollTop;menu();document.getElementById('asheet').scrollTop=y}if(k=='jar'){S.h.moves--;save();more(5)}if(k=='plus'){const n=G.plus+1;A.ask({need:n,title:'Five more moves',end:'Back to the tray',each:ok=>ok?(quiz(),''):'',done:r=>{if(r.right>=n){G.plus++;more(5)}else out()}})}
   if(k=='study'){const back=G;A.ask({free:1,own:1,title:'Studying for helpers',each:(ok,st,q)=>{if(!ok)return'';quiz();const n=1+(q.fast&&R()<.4?1:0)+Math.min(3,Math.floor(st/3)*(st%3==0?1:0)),l=Array.from({length:n},()=>pick(['spoon','stir','row','moves','spoon']));for(const x of l)S.h[x]=(S.h[x]||0)+1;save();return`You earned: ${l.map(x=>HELP[x][0].toLowerCase()).join(', ')}${st>1?`. ${st} in a row${st%3?`, ${3-st%3} more for extra`:', so you got extra!'}`:''}`},done:()=>back?(bar(),pills()):menu()})}},
+ power(){for(const q of['spoon','stir','row'])S.h[q]=(S.h[q]||0)+2;save();if(G&&!G.over)bar?.();return'Two more of every helper.'},
  test:{get S(){return S},get G(){return G},begin,play,moves,level,menu,runs}
 };
 const quiz=()=>{S.ans++},more=n=>{A.close();G.mv+=n;G.over=0;G.busy=0;pills();bar();api.fx('heart')};

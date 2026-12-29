@@ -46,7 +46,7 @@ let bad=0,seen=0;
 function frame(now){
   if(!run)return;requestAnimationFrame(frame);const raw=Math.min(.25,(now-last)/1000||0);last=now;const dt=Math.min(.05,raw);A.t+=dt;K.uT.value=A.t;
   if(document.hidden)return;seen++;if(seen>60&&slow<2){bad=raw>.034?bad+1:Math.max(0,bad-.5);if(bad>70){slow++;bad=0;seen=0;if(slow>1)A.sun.shadow.mapSize.setScalar(1024),A.sun.shadow.map?.dispose(),A.sun.shadow.map=null;size()}}
-  game.tick(asking&&game.waits?0:dt);r3.render(scene,cam);const c=ov().getContext('2d');c.clearRect(0,0,W,H);game.draw?.(c);puffs(c,dt);
+  game.tick(froz||asking&&game.waits?0:dt);r3.render(scene,cam);const c=ov().getContext('2d');c.clearRect(0,0,W,H);game.draw?.(c);puffs(c,dt);
 }
 /* little floating words and sparks, drawn over the picture */
 let P=[],F=[];
@@ -79,12 +79,16 @@ $('a2d').addEventListener('wheel',e=>{if(run){e.preventDefault();game.pinch?.(e.
 $('a2d').addEventListener('contextmenu',e=>e.preventDefault());
 /* panels */
 A.sheet=(html,on)=>{const s=$('asheet');s.innerHTML=`<button class="ax" data-a="close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M4 4 16 16M16 4 4 16"/></svg></button>${html}`;s.hidden=false;s.className='';s.scrollTop=0;onSheet=on||null;$('abar').hidden=true;$('say').textContent='';game?.covered?.(true)};
-A.close=()=>{if($('asheet').hidden)return;$('asheet').hidden=true;$('asheet').className='';onSheet=null;asking=null;$('abar').hidden=false;game?.covered?.(false)};
+A.close=()=>{if($('asheet').hidden)return;$('asheet').hidden=true;$('asheet').className='';onSheet=null;asking=null;froz=null;$('abar').hidden=false;game?.covered?.(false)};
 $('hopq').onclick=e=>{const b=e.target.closest('[data-h]');if(b&&!b.disabled)game?.test.jump(+b.dataset.h)};
-$('asheet').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const k=b.dataset.a;if(k=='close'){const a=asking;if(a?.keep)return;A.close();a?.done?.(a.res,true);game?.closed?.();return}api.fx('tap');if(asking?.tap(k))return;(onSheet||game.panel)?.(k,b.dataset.v,b)};
+$('asheet').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const k=b.dataset.a;if(froz){if(k=='close')return thaw();if(k=='gbuy'){const p=api.power();if(api.glints()<p[2])return;const t=game.power?.()||'!Not in this game yet.';if(t[0]=='!'){thaw();return A.toast(t.slice(1),2600)}api.glintPay(p[2]);thaw();api.fx('win');A.toast(t,3600)}return}if(k=='close'){const a=asking;if(a?.keep)return;A.close();a?.done?.(a.res,true);game?.closed?.();return}api.fx('tap');if(asking?.tap(k))return;(onSheet||game.panel)?.(k,b.dataset.v,b)};
 A.bar=html=>{$('abar').innerHTML=html};$('abar').onclick=e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled){api.fx('tap');game.panel(b.dataset.a,b.dataset.v,b)}};
 A.top=html=>{if($('apills').dataset.h!=html){$('apills').dataset.h=html;$('apills').innerHTML=html}};$('apills').onclick=e=>{const b=e.target.closest('[data-a]');if(b){api.fx('tap');game.panel(b.dataset.a,b.dataset.v,b)}};
-let tt=0;A.toast=(t,ms=2600)=>{const e=$('atoast');e.textContent=t;e.hidden=!t;$('say').textContent=t;clearTimeout(tt);if(t)tt=setTimeout(()=>e.hidden=true,ms)};
+// glints: one purse for every game, and one special power in each
+let froz=null;const thaw=()=>{const f=froz;froz=null;const s=$('asheet');s.innerHTML=f.h;s.className=f.c;onSheet=f.o;s.hidden=!f.on;$('abar').hidden=f.on;s.scrollTop=f.y;if(!f.on)game?.covered?.(false);A.purse()};
+A.purse=()=>{$('aglt').innerHTML=api.glintIc(20)+`<i>${api.glints()}</i>`};
+$('aglt').onclick=()=>{if(!run||froz||asking)return;const s=$('asheet'),keep={h:s.innerHTML,c:s.className,o:onSheet,on:!s.hidden,y:s.scrollTop},p=api.power();if(!p)return;A.letgo();api.fx('tap');A.sheet(api.powerHtml(p));froz=keep};
+A.top0=1;let tt=0;A.toast=(t,ms=2600)=>{const e=$('atoast');e.textContent=t;e.hidden=!t;$('say').textContent=t;clearTimeout(tt);if(t)tt=setTimeout(()=>e.hidden=true,ms)};
 /* questions: n of them, or until `need` are right, or `free` for as many as you like, each paying as it goes. each(ok,streak,k) says what an answer earned */
 A.ask=o=>{
   let qs=api.qs(o.need?o.need*3+6:o.free?12:o.n),res={right:0,asked:0,streak:0,best:0};let i=0,q=null,shown=false,t0=0;
@@ -105,7 +109,7 @@ A.open=async g=>{
   const box=$('aload');box.hidden=false;box.innerHTML='<h2>Lighting the lanterns</h2><p>One moment while the place is painted.</p>';$('asheet').hidden=true;$('abar').hidden=false;$('abar').innerHTML='';$('apills').innerHTML='';$('apills').dataset.h='';$('atoast').hidden=true;
   await Promise.race([api.load(),new Promise(r=>setTimeout(r,15000))]);if($('arc').hidden)return;
   try{if(!stage())throw 0}catch{box.innerHTML='<h2>This game needs 3D</h2><p>Your browser couldn\'t start it. Try another browser or a newer phone.</p>';return}
-  await new Promise(r=>setTimeout(r,30));game=g;P=[];F=[];T.clear();A.game=g;slow=slow||0;size();g.start(A);size();r3.compile(scene,cam);box.hidden=true;run=true;last=performance.now();seen=0;bad=0;requestAnimationFrame(frame);
+  await new Promise(r=>setTimeout(r,30));game=g;P=[];F=[];T.clear();A.game=g;slow=slow||0;size();g.start(A);size();r3.compile(scene,cam);box.hidden=true;run=true;A.purse();last=performance.now();seen=0;bad=0;requestAnimationFrame(frame);
 };
 A.stop=()=>{if(!run&&!game)return;run=false;A.letgo();A.close();game?.stop?.();game=null;A.game=null};
 A.swap=g=>{A.close();game?.stop?.();game=g;A.game=g;P=[];F=[];g.start(A);size()};

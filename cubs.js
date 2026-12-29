@@ -92,6 +92,7 @@ const game={waits:true,
   if(k=='night'){night=1-night;A.close();world();bar();pills()}if(k=='view'){C.a=.7;C.p=.72;A.close();look()}if(k=='new'){if(!S.sure){S.sure=1;return this.panel('more')}delete S.sure;for(const c of V.values())if(!NAT.includes(c))S.inv[c]=have(c)+1;island();ghost=null;S.plan=null;undo=[];save();A.close();world();bar();pills()}else if(k!='more')delete S.sure;
   if(k=='study')A.ask({free:1,own:1,title:'Studying for blocks',each:(ok,st,q)=>{if(!ok)return'';S.ans++;const want=ghost?[...new Set(ghost.l.filter(b=>at(b[0],b[1],b[2])!=b[3]).map(b=>b[3]))].filter(c=>have(c)<ghost.l.filter(b=>b[3]==c&&at(b[0],b[1],b[2])!=c).length):[],l=KEYS.filter(opened),n=Math.round(8*api.mult(st)*(q.fast?1.500:1)),k1=want.length?pick(want):pick(l.filter(c=>!'gds'.includes(c))),k2=st%3==0?pick(l.filter(c=>BL[c][4])):'';S.inv[k1]=have(k1)+n;if(k2)S.inv[k2]=have(k2)+Math.ceil(n/2);save();return`<img alt="" src="${pic(k1)}" style="width:44px;height:44px"> +${n} ${BL[k1][0].toLowerCase()}${k2?`, and ${Math.ceil(n/2)} ${BL[k2][0].toLowerCase()} for ${st} in a row`:''}`},done:()=>{bar();pills()}})},
  closed(){setTimeout(()=>A.running&&S&&boat(),200)},
+ power(){for(const q of KEYS)if(opened(q))S.inv[q]=have(q)+('gds'.includes(q)?5:20);save();bar();pills();return'The big ship came in with every kind of block!'},
  test:{get S(){return S},get V(){return V},get ghost(){return ghost},startPlan,fill,check,ray,PL,BL,draw,world,pack,unpack,plans,set night(v){night=v},C,cam,at,id}
 };
 let place=0;return game;

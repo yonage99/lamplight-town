@@ -67,7 +67,7 @@ function land(t){
 }
 function race(t,c,extra={}){
   A.close();view='';land(t);const P=F.P,N=F.N;G={t,c,time:0,go:-3.200,ks:[],sh:[],pud:[],sel:0,extra,end:0,fx:0};
-  const order=[...RIV.map((r,i)=>({n:r[0],col:r[1],body:r[2],ai:1,sk:.885+i*.026+c*.062+t*.006})),{n:'You',me:1,body:S.body,col:PAINT[S.paint][0]}];order.forEach((o,i)=>{const j=(N-4-i*2)%N,l=(i%3-1)*52,p=P[j],q=kart(o.body,o.col,o.me?S.wheel:i%4,o.me?'fox':o.n);q.g.scale.setScalar(KS);A.scene.add(q.g);G.ks.push({...o,...q,x:p.x+p.c*l,z:p.z-p.s*l,a:p.a,va:p.a,v:0,i:j,lap:-1,lat:l,tl:l,item:'',spin:0,boost:0,bub:0,slow:0,dr:0,ch:0,roll:0,cool:4+R()*6,ph:R()*6,done:0,y:0,vy:0,dft:0,rank:i+1})});G.me=G.ks.at(-1);if(extra.item)G.me.item=extra.item;
+  const order=[...RIV.map((r,i)=>({n:r[0],col:r[1],body:r[2],ai:1,sk:.885+i*.026+c*.062+t*.006})),{n:'You',me:1,body:S.body,col:PAINT[S.paint][0]}];order.forEach((o,i)=>{const j=(N-4-i*2)%N,l=(i%3-1)*52,p=P[j],q=kart(o.body,o.col,o.me?S.wheel:i%4,o.me?'fox':o.n);q.g.scale.setScalar(KS);A.scene.add(q.g);G.ks.push({...o,...q,x:p.x+p.c*l,z:p.z-p.s*l,a:p.a,va:p.a,v:0,i:j,lap:-1,lat:l,tl:l,item:'',spin:0,boost:0,bub:0,slow:0,dr:0,ch:0,roll:0,cool:4+R()*6,ph:R()*6,done:0,y:0,vy:0,dft:0,rank:i+1})});G.me=G.ks.at(-1);if(extra.item)G.me.item=extra.item;if(S.gold){S.gold--;G.extra={...extra,boost:1};save()}
   rank();cam(1);bar();pills();api.music('boss');api.fx('lamp');
 }
 const topOf=k=>k.me?372*CL[G.c][1]*(1+lv('eng')*.028+Math.min(10,G.nut||0)*.006):372*CL[G.c][1]*k.sk*(G.t>1?1.020:1);
@@ -159,6 +159,7 @@ const game={waits:true,
   if(k=='body'){const b=BODY.find(b=>b[0]==v);if(!S.own.includes(v)){if(S.c<b[2])return;S.c-=b[2];S.own.push(v);api.fx('win')}S.body=v;save();look();pills();garage('body')}if(k=='paint'){S.paint=+v;save();look();api.fx('page');garage('look')}
   if(k=='wheel'){const i=+v;if(!S.ow.includes(i)){if(S.c<WHEEL[i][3])return;S.c-=WHEEL[i][3];S.ow.push(i);api.fx('buy')}S.wheel=i;save();look();pills();garage('look')}
   if(k=='study'){const b=view;A.study({title:'Studying for coins',base:()=>12+Object.keys(S.cups).length*1.500,pay:n=>{S.c+=n;save();pills();return''},done:()=>b=='garage'?garage(garage.t):menu()})}},
+ power(){S.gold=(S.gold||0)+2;save();return'Your next two races start with a rocket start.'},
  test:{get S(){return S},get G(){return G},get F(){return F},race,garage,menu,use}
 };
 return game;

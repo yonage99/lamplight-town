@@ -88,6 +88,7 @@ const game={waits:true,
  panel(k,v){if(k=='ing'&&G&&!G.over)ing(v);if(k=='day')begin(+v);if(k=='home'){A.close();menu()}if(k=='shop')shop();if(k=='subj')api.subjects();if(k=='up'){const c=cost(v);if(S.c<c||up(v)>=UP[v][2])return;S.c-=c;S.up[v]=up(v)+1;save();if(!G||G.over){G=null;room(S.day)}pills();api.fx('forge');shop()}
   if(k=='help'&&S.h[v]&&G&&!G.over){if(v=='tray'){G.gs.forEach(q=>{if(q?.st=='wait'){q.p=q.max;A.puff(q.px,40,-80,8,'#ff9ab0',60,5)}});api.fx('heart')}if(v=='fire'){let n=0;for(const p of G.pans)if(p&&!p.st){p.t=G.k.cook[2]*.88**up('heat');n++}if(!n)return A.toast('Put something in a pan first.',1100);api.fx('spring')}if(v=='hand'){const q=G.gs.filter(q=>q?.st=='wait').sort((a,b)=>a.p-b.p)[0];if(!q)return;for(const o of q.o)if(!o.ok)serve(q,o);api.fx('magic')}S.h[v]--;save();bar()}
   if(k=='study'){const b=view;A.study({title:'Studying for coins and helpers',base:()=>12+S.day*1.200,pay:(n,st)=>{S.c+=n;let t='';if(st%3==0){const h=pick(Object.keys(HP));S.h[h]++;t=` and a helper: ${HP[h][0].toLowerCase()}`}save();pills();return t},done:()=>b=='shop'?shop():menu()})}},
+ power(){for(const q in HP)S.h[q]=(S.h[q]||0)+2;save();if(G&&!G.over)bar();return'Two more of every kitchen helper.'},
  test:{get S(){return S},get G(){return G},begin,ing,tapPan,tapPlate,tapJug,openOrders,menu,shop,wants,done}
 };
 return game;

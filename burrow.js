@@ -290,7 +290,7 @@ const stampSheet=()=>{stamps();A.sheet(`<h2>Stamp book</h2><p>${Object.keys(S.sb
 const saySheet=()=>A.sheet(`<h2>Say something</h2><p>Anyone nearby will answer.</p><div class="two2">${SAY.map((s,i)=>`<button class="plain" data-a="tsp" data-v="${i}">${s[0]}</button>`).join('')}</div><h3>Show how you feel</h3><div class="two2">${EMO.map(e=>`<button class="plain" data-a="tem" data-v="${e[0]}">${EB[e[0]]} ${e[1]}</button>`).join('')}</div>`);
 /* small games. Each ends here: coins for playing, and one question doubles them if you like */
 let OV=null;
-function over(k,title,text,n){OV={k,n,pl:W.pl||OV?.pl||'sq',dbl:0};S.c+=n;save();pills();api.fx('win');mode='';W.g=null;overUi(title,text)}
+function over(k,title,text,n){const fe=S.fest>Date.now();if(fe){n*=2;text+=' Festival pay: doubled!'}OV={k,n,pl:W.pl||OV?.pl||'sq',dbl:0};S.c+=n;save();pills();api.fx('win');mode='';W.g=null;overUi(title,text)}
 function overUi(t,x){OV.t=t;OV.x=x;A.sheet(`<div class="amid"><h2>${t}</h2><p>${x}</p><p style="font-weight:800;font-size:20px">${coin(22)} +${OV.dbl?OV.n*2:OV.n} coins</p>${A.big('tagain','Play again')}${OV.dbl||!OV.n?'':A.big('tdbl',`Answer one to win ${OV.n} more`,'','plain')}${A.big('tback','Back to '+(PLS[OV.pl]?.in||'town'),'','plain')}</div>`)}
 const PLAY={fish:()=>fish(),sled:()=>sled(),dance:()=>{town('barn');dance()},fly:()=>{town('wood');flies()}};
 const wall=()=>{const t=performance.now()/1e3;return t};
@@ -434,6 +434,7 @@ const game={waits:true,
   if(k=='dig')dig();if(k=='digq')A.ask({n:1,title:'One right answer, one dig',end:'To the sandpit',each:(ok,s,q)=>{D.row=ok?D.row+1:0;if(!ok)return'';const n=1+(q.fast?1:0)+Math.min(3,Math.floor(D.row/3));D.digs+=n;return`${n} ${n==1?'dig':'digs'}!${D.row>1?` ${D.row} in a row${D.row<9?', and every third one adds a dig':''}.`:''}`},done:()=>digUi()});
   if(k=='spot'&&D?.digs&&!D.open[v]){D.digs--;D.open[v]=1;const g=DG[D.spots[v]],n=Math.round(g[1]*bonus());D.sum+=n;S.c+=n;save();pills();api.fx(g[1]>40?'chest':'wood');digUi(`${g[2]}! ${n} coins.`)}
   if(k=='pairs')pairs();if(k=='card')card(v)},
+ power(){S.fest=Date.now()+9e5;save();return'Festival time! The town games pay double for 15 minutes.'},
  test:{get S(){return S},get H(){return H},get W(){return W},get P(){return P},home,lane,town,fish,sled,dance,flies,jobs,get mode(){return mode},hop,dig,pairs,games,door,FU,shot,jump,set vis(v){vis=v}}
 };
 return game;

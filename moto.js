@@ -57,7 +57,7 @@ function lay(){
 const say=(t,c='#ffe08a',s=22)=>{G.msg.push({t,c,s,a:0});if(G.msg.length>3)G.msg.shift()};
 function reward(n,t,c,s){G.combo++;G.ct=3.600;G.best=Math.max(G.best,G.combo);const m=Math.min(8,1+Math.floor(G.combo/3))*(S.two?2:1),p=Math.round(n*m);G.score+=p;say(`${t} +${p}`,c,s)}
 function fall(v){
-  if(G.inv>0||G.dn)return;G.dn=1;G.dt=0;G.fv=G.v*.8;G.fr=R()<.5?-1:1;G.shake=1;G.wh=0;api.fx('slam');api.fx('hurt');A.letgo();for(let i=0;i<3;i++)A.puff(G.x,14,-8,18,['#ffd25e','#ffffff','#ff8a5c'][i],170,6)}
+  if(G.inv>0||G.dn)return;if(S.guard){S.guard--;save();G.inv=2.400;G.shake=.6;api.fx('spring');A.puff(G.x,16,0,30,'#8ae8e0',170,6);return say('Saved by the light!','#8ae8e0',25)}G.dn=1;G.dt=0;G.fv=G.v*.8;G.fr=R()<.5?-1:1;G.shake=1;G.wh=0;api.fx('slam');api.fx('hurt');A.letgo();for(let i=0;i<3;i++)A.puff(G.x,14,-8,18,['#ffd25e','#ffffff','#ff8a5c'][i],170,6)}
 function down(){G.falls++;const n=G.falls,st=`${fmt(G.score)} points and ${G.c} coins so far.`;G.pause=1;if(n<=3)A.sheet(`<div class="amid"><h2>Down you go!</h2><p>The helmet did its job. ${st}</p>${A.big('up',n==1?'Answer one to get back on':`${n} right answers: get back on`)}${A.big('done','Finish the ride','','plain')}</div>`);else done()}
 function up(){A.close();G.pause=0;G.dn=0;G.x=clamp(G.x,-W2+10,W2-10);if(S.two&&G.x<0)G.x=LN;G.vx=0;G.v=260;G.combo=0;G.inv=2.600+(S.up.hel||0)*.6;G.veh=G.veh.filter(q=>q.z<G.d-30||q.z>G.d+330);api.fx('level');bar()}
 function done(){
@@ -119,6 +119,7 @@ const game={waits:true,
   if(k=='bike'){const b=BIKES.find(b=>b[0]==v);if(!S.own.includes(v)){if(S.c<b[3])return;S.c-=b[3];S.own.push(v);api.fx('buy')}S.bike=v;save();bikes()}
   if(k=='up1'){const n=S.up[v]||0;if(S.c<UPC(n)||n>=6)return;S.c-=UPC(n);S.up[v]=n+1;save();api.fx('forge');ups()}
   if(k=='study')A.study({title:'Answering for coins',base:()=>12,pay:n=>{S.c+=n;save();return''},done:()=>menu()})},
+ power(){S.guard=(S.guard||0)+1;save();return'Your next fall will not count.'},
  test:{get S(){return S},get G(){return G},get mode(){return mode},begin,menu,done,fall,up,bikes,LN}
 };
 return game;

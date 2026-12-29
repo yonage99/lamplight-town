@@ -135,6 +135,7 @@ return{
   if(k=='packet'){const r=+v,c=[60,220,800][r];if(S.c<c)return;S.c-=c;const p=seed(r),nw=!S.seen[p.id];S.bag.push({p:p.id});S.seen[p.id]=1;save();pills();api.fx(p.r>1?'win':'chest');A.sheet(`<div class="amid"><img alt="" src="${shot({p:p.id})}" style="width:190px;height:190px"><h2>${p.n}</h2><p>${tag(p.r)}${nw?' New!':''}</p><p>${esc(p.line)}</p><button class="big" data-a="bag" style="width:100%;margin-top:14px">Plant it</button><button class="plain" data-a="shop" style="width:100%;margin-top:10px">Back to the shop</button></div>`)}
   if(k=='shelf'&&S.c>=shelf()){S.c-=shelf();S.size+=3;save();room();G.y=999;look();pills();api.fx('forge');A.close()}if(k=='tool'&&S.c>=TOOLS[v][2]&&!S.tool[v]){S.c-=TOOLS[v][2];S.tool[v]=1;save();room();pills();api.fx('buy');shop()}if(k=='pot'&&S.c>=POTS[v][3]&&!S.potOwn.includes(+v)){S.c-=POTS[v][3];S.potOwn.push(+v);S.last=+v;save();pills();api.fx('buy');shop()}},
  closed(){sel=-1},
+ power(){let n=0;for(let i=0;i<S.size;i++){const x=S.pots[i];if(x&&x.s<4){x.s++;x.t=Date.now();x.w=0;put(i);n++}}if(!n)return'!Everything is already in bloom.';save();pills();return'Warm rain! Every plant grew a stage.'},
  test:{get S(){return S},get G(){return G},PL,BY,room,put,seed,info,bag,shop,album,at,look,pile}
 };
 }

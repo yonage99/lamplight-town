@@ -264,6 +264,7 @@ return{waits:false,
   if(k=='lesson'){A.ask({free:1,title:`Studying with ${BY[v].n}`,each:(ok,st,r)=>{if(!ok)return'';const n=Math.round((9+S.own[v].lv*2.6)*api.mult(st)*(r.fast?1.5:1)),u=feed(v,n);save();return`+${n} experience${u?`. ${BY[v].n} is level ${S.own[v].lv}!`:''}`},done:()=>one(v)})}
   if(k=='buyg'){const c=gearCost(S.gear[v]);if(S.p>=c){S.p-=c;S.gear[v]++;save();api.fx('forge');pills();gear()}}
   if(k=='go'){C.x=C.z=undefined;glade(+v)}if(k=='gate'){if(S.gl!=S.open){C.x=undefined;glade(S.open)}duel('gate',Math.round(2+(S.open+1)*4.1))}},
+ power(){if(mode!='walk')return'!Finish the duel first.';S.p+=40;visitor(pick(SP.filter(q=>q.gl==S.gl&&q.r>1)));save();pills();return'A rare creature has come to the glade, and you have 40 more petals.'},
  test:{get S(){return S},get W(){return W},get D(){return D},glade,duel,visitor,SP,critter,face,stat,feed,meet,join,act,foes,home,BY,beats,moves,get C(){return C}}
 };
 }
