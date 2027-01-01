@@ -7,3 +7,7 @@ A learning RPG for your phone. You play a fox hero in Lantern Quest: fight monst
 Progress is saved in your own browser. There is nothing to install or build: it is plain HTML and JavaScript, with [three.js](https://threejs.org) for the 3D graphics.
 
 Word meanings in Lily Letters are based on WordNet 3.1, simplified. WordNet 3.1 Copyright 2011 by Princeton University. All rights reserved.
+
+## Accounts
+
+Teachers, tutors and parents join with an invite link and log in with an email and password. They add students by nickname, and each student logs in with a code, so children never need an email. Limits, play time, answers and saved games are kept on a server, and each teacher can see only their own students. Deleting a student deletes everything kept about them. The games stay open to guests without an account.
