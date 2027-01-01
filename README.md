@@ -10,4 +10,4 @@ Word meanings in Lily Letters are based on WordNet 3.1, simplified. WordNet 3.1 
 
 ## Accounts
 
-Teachers, tutors and parents join with an invite link and sign in with an email and password. They add students by nickname, and each student logs in with a code, so children never need an email. Limits, play time, answers and saved games are kept on a server, and each teacher can see only their own students. Deleting a student deletes everything kept about them. The games stay open to guests without an account.
+Teachers, tutors and parents make an account and sign in with an email and password. They add students by nickname, and each student logs in with a code, so children never need an email. Limits, play time, answers and saved games are kept on a server, and each teacher can see only their own students. Deleting a student deletes everything kept about them. The games stay open to guests without an account.
